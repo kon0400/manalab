@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#0A1E3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MANALAB" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <title>BoSC 参考文献まとめポータル | ゼミ発表リファレンス（1997・2015 → 2026）</title>
+  <style>
+    /* =====================================================================
+       0. 統合ポータル共通トップナビゲーション
+       ===================================================================== */
+    .hub-topbar {
+      background-color: #0A1E3D;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+    }
+
+    .hub-topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .hub-brand:hover {
+      color: #93C5FD;
+      text-decoration: none;
+    }
+
+    .hub-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hub-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #CBD5E1;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .hub-nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .hub-nav-link.active {
+      background-color: rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(147, 197, 253, 0.55);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       1. デザインシステム（アカデミック・ポータル基調）
+       ===================================================================== */
+    :root {
+      --bg-page: #F6F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --navy-main: #0F2C59;
+      --navy-dark: #0A1E3D;
+      --navy-light: #1E4079;
+      --blue-accent: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --amber-accent: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red-accent: #DC2626;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --green-accent: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 1px 2px rgba(15, 44, 89, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 44, 89, 0.07);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--blue-accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* =====================================================================
+       2. ヘッダー・パンくずリスト・検索＆カテゴリバー
+       ===================================================================== */
+    .site-header {
+      background-color: var(--navy-main);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--blue-accent);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F8FAFC;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+
+    /* パンくずリスト */
+    .breadcrumb-bar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .breadcrumb-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .breadcrumb-inner a {
+      color: var(--text-secondary);
+    }
+    .breadcrumb-inner .sep {
+      color: var(--border-strong);
+    }
+    .breadcrumb-inner .current {
+      color: var(--navy-main);
+      font-weight: 700;
+    }
+
+    /* ツールバー（検索＋カテゴリタブ） */
+    .toolbar-wrap {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 460px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 36px 9px 38px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue-accent);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--border-color);
+      color: var(--text-secondary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .search-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .category-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cat-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--navy-main);
+      color: var(--navy-main);
+      background: var(--bg-subtle);
+    }
+
+    .cat-tab.active {
+      background: var(--navy-main);
+      border-color: var(--navy-main);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       3. 2カラムメインレイアウト（サイドバーTOC＋記事エリア）
+       ===================================================================== */
+    .layout-container {
+      max-width: 1200px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* サイドバー */
+    .sidebar {
+      position: sticky;
+      top: 122px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .side-title {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--navy-main);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .toc-link:hover {
+      background: var(--bg-subtle);
+      color: var(--navy-main);
+      text-decoration: none;
+    }
+
+    .toc-link.active {
+      background: var(--blue-soft);
+      color: var(--navy-main);
+      font-weight: 700;
+      border-left-color: var(--blue-accent);
+    }
+
+    .toc-sub {
+      padding-left: 20px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    /* 進捗バーカード */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+    }
+
+    .progress-count {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--blue-accent);
+    }
+
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-main), var(--blue-accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-note {
+      margin: 8px 0 0;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* メインコンテンツエリア */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      min-width: 0;
+    }
+
+    /* イントロバナー */
+    .intro-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--navy-main);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro-banner h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--navy-main);
+    }
+
+    .intro-banner p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* セクション見出し（大学ポータル風アクセントライン） */
+    .portal-section {
+      scroll-margin-top: 128px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .section-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 72px;
+      height: 3px;
+      background-color: var(--navy-main);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue-accent);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--navy-main);
+      line-height: 1.35;
+    }
+
+    .section-citation {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* 汎用カード */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue-accent);
+      flex-shrink: 0;
+    }
+
+    /* ハイライトコールアウト */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--blue-border);
+      background: var(--blue-soft);
+      font-size: 0.9rem;
+    }
+    .callout.amber {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+    .callout.red {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+    }
+    .callout.green {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+
+    .callout-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy-main);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .callout.red .callout-label { color: #991B1B; }
+    .callout.amber .callout-label { color: #92400E; }
+    .callout.green .callout-label { color: #065F46; }
+
+    /* =====================================================================
+       4. タイムライン＆グリッドコンポーネント
+       ===================================================================== */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--navy-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-card.highlight {
+      border-top-color: var(--blue-accent);
+      background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 100%);
+      border-color: var(--blue-border);
+    }
+
+    .tl-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--navy-main);
+      margin-bottom: 8px;
+      align-self: flex-start;
+    }
+
+    .timeline-card.highlight .tl-badge {
+      background: var(--navy-main);
+      color: #FFFFFF;
+    }
+
+    .tl-title {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-main);
+      line-height: 1.4;
+    }
+
+    .tl-body {
+      margin: 0 0 12px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .tl-footer {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue-accent);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .spec-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .spec-head h4 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-main);
+    }
+
+    .spec-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      border: 1px solid var(--blue-border);
+    }
+
+    .spec-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* 2カラム内部レイアウト */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       5. インタラクティブUI（トグル・SVGコンテナ・数式ブロック・テーブル）
+       ===================================================================== */
+    .toggle-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-btn:hover {
+      color: var(--navy-main);
+    }
+
+    .toggle-btn.active-navy {
+      background: var(--navy-main);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-btn.active-red {
+      background: #B91C1C;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-btn.active-blue {
+      background: var(--blue-accent);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .svg-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 420px;
+      display: block;
+    }
+
+    /* 美しいHTML/CSS数式表示 */
+    .math-block {
+      background: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--navy-main);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--navy-dark);
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .math-inline {
+      font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+      font-size: 1.02em;
+      font-style: italic;
+      color: var(--navy-dark);
+      padding: 0 2px;
+    }
+
+    .math-rm {
+      font-style: normal;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+
+    .frac .num {
+      border-bottom: 1px solid var(--navy-dark);
+      padding: 0 4px 2px;
+    }
+
+    .frac .den {
+      padding: 2px 4px 0;
+    }
+
+    /* テーブル（学術まとめサイト風） */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table.academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: var(--bg-surface);
+      min-width: 560px;
+    }
+
+    table.academic-table th {
+      background: var(--navy-main);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--navy-dark);
+      white-space: nowrap;
+    }
+
+    table.academic-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    table.academic-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.academic-table tr.row-highlight td {
+      background: var(--blue-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .badge-ok { color: var(--green-accent); font-weight: 800; }
+    .badge-ng { color: var(--red-accent); font-weight: 800; }
+    .badge-warn { color: var(--amber-accent); font-weight: 800; }
+
+    /* 遅延ビジュアライザ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .kpi-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .kpi-box.accent-blue {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .kpi-box.accent-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-main);
+      margin-top: 2px;
+    }
+
+    .kpi-box.accent-green .kpi-value {
+      color: var(--green-accent);
+    }
+
+    .timeline-viz {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-track {
+      height: 34px;
+      width: 100%;
+      background: #E2E8F0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      position: relative;
+      border: 1px solid var(--border-strong);
+    }
+
+    .bar-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .seg-t1 { background: #F59E0B; color: #FFFFFF; }
+    .seg-t2 { background: #EA580C; color: #FFFFFF; }
+    .seg-th { background: #2563EB; color: #FFFFFF; }
+    .seg-shift {
+      background: repeating-linear-gradient(
+        -45deg,
+        #D1FAE5,
+        #D1FAE5 8px,
+        #A7F3D0 8px,
+        #A7F3D0 16px
+      );
+      color: #065F46;
+      border-left: 2px dashed #059669;
+    }
+
+    .bar-marker-25 {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      border-left: 2px dashed var(--navy-dark);
+      z-index: 2;
+    }
+
+    /* =====================================================================
+       6. アコーディオン（想定Q&A・用語集）
+       ===================================================================== */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .acc-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s;
+    }
+
+    .acc-item.checked {
+      border-color: var(--green-border);
+      background: #FAFFFD;
+    }
+
+    .acc-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .acc-header:hover {
+      background: var(--bg-page);
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .acc-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--green-accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .acc-q {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--navy-main);
+      line-height: 1.45;
+    }
+
+    .acc-item.checked .acc-q {
+      color: var(--green-accent);
+      text-decoration: line-through;
+    }
+
+    .acc-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+      color: var(--blue-accent);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 18px 16px 44px;
+      border-top: 1px solid var(--bg-subtle);
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .acc-item.open .acc-body {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--bg-subtle);
+      color: var(--navy-main);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* 用語集グリッド */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .glossary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .glossary-term {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy-main);
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .glossary-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .glossary-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 検索ヒットなしメッセージ */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+    .empty-state.visible {
+      display: block;
+    }
+
+    .hidden-by-filter {
+      display: none !important;
+    }
+
+    /* フッター */
+    .site-footer {
+      background: var(--navy-dark);
+      color: #94A3B8;
+      padding: 26px 20px;
+      font-size: 0.8rem;
+      text-align: center;
+      border-top: 3px solid var(--navy-light);
+    }
+
+    .site-footer strong {
+      color: #E2E8F0;
+    }
+
+    /* =====================================================================
+       7. レスポンシブ対応（タブレット・スマートフォン）
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .layout-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .sidebar {
+        position: static;
+      }
+      .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .toc-link {
+        border-left: none;
+        border: 1px solid var(--border-color);
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+      .toc-link.active {
+        border-color: var(--blue-accent);
+      }
+      .toc-sub {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .timeline-grid,
+      .spec-grid,
+      .split-2,
+      .glossary-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .brand-title {
+        font-size: 1.05rem;
+      }
+      .section-title {
+        font-size: 1.2rem;
+      }
+      .acc-body {
+        padding-left: 16px;
+      }
+    }
+
+    /* ===== MANALAB v2.4 BoSC 発表リハーサル＆空間サンプリング計算機 ===== */
+    .bosc-studio-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .bosc-tool-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid #2563EB;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(15, 44, 89, 0.06);
+    }
+    .bosc-flash-box {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 10px 0;
+    }
+    .bosc-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F2C59;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .bosc-btn.primary { background: #0F2C59; color: #FFFFFF; border-color: #0F2C59; }
+    .bosc-btn.primary:hover { background: #2563EB; border-color: #2563EB; }
+    .bosc-btn.good { background: #059669; color: #FFFFFF; border-color: #059669; }
+    .bosc-btn.mid { background: #2563EB; color: #FFFFFF; border-color: #2563EB; }
+    .bosc-btn.hard { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
+    @media (max-width: 860px) {
+      .bosc-studio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 統合ポータル共通トップナビゲーション -->
+  <nav class="hub-topbar" aria-label="MANALABナビゲーション">
+    <div class="hub-topbar-inner">
+      <a href="../index.html" class="hub-brand">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>MANALAB</span>
+      </a>
+      <div class="hub-nav-links">
+        <a href="../index.html" class="hub-nav-link">ホーム</a>
+        <a href="../review-studio.html" class="hub-nav-link">🧠 復習スタジオ</a>
+        <span class="hub-nav-link active" aria-current="page">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          BoSC 参考文献
+        </span>
+        <a href="../db-quest/index.html?from=portal" class="hub-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2" aria-hidden="true">
+            <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
+            <line x1="13" y1="19" x2="19" y2="13"></line>
+            <line x1="16" y1="16" x2="20" y2="20"></line>
+            <line x1="19" y1="21" x2="21" y2="19"></line>
+          </svg>
+          DB工学クエスト
+        </a>
+        <a href="../dm-quiz/index.html" class="hub-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          データマイニング問題集
+        </a>
+        <a href="../acoustics-exam/index.html" class="hub-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2.2" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          音響工学応用
+        </a>
+        <a href="../physics-10-11/index.html" class="hub-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.2"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"></ellipse>
+          </svg>
+          物理の世界と先端技術
+        </a>
+        <a href="../card-quiz/index.html" class="hub-nav-link">🃏 カード名当てクイズ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       大学・研究ポータル風ヘッダー
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">BoSC 参考文献まとめポータル | ゼミ発表リファレンス</h1>
+          <p class="brand-sub">音響フィードバックを考慮にいれた3次元リアルタイム音場シミュレータ（2026）理解のための基礎文献ガイド</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="meta-pill">B3 ゼミ発表用</span>
+        <span class="meta-pill">1997 / 2015 → 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- パンくずリスト -->
+  <nav class="breadcrumb-bar" aria-label="パンくずリスト">
+    <div class="breadcrumb-inner">
+      <a href="../index.html">MANALAB</a>
+      <span class="sep">&gt;</span>
+      <a href="#sec-genealogy">論文紹介03</a>
+      <span class="sep">&gt;</span>
+      <span class="current">参考文献まとめ（伊勢 1997・渡邉ら 2015）</span>
+    </div>
+  </nav>
+
+  <!-- 検索バー＆カテゴリ絞り込みタブ -->
+  <div class="toolbar-wrap">
+    <div class="toolbar-inner">
+      <div class="toolbar-top">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="キーワードで絞り込み（例：固有周波数、フラーレン、前方シフト、正則化…）" aria-label="ページ内検索" />
+          <button id="searchClear" class="search-clear" type="button" title="検索をクリア" aria-label="検索をクリア">✕</button>
+        </div>
+        <div id="searchStatus" class="search-status">全セクション表示中</div>
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="カテゴリ絞り込み">
+        <button class="cat-tab active" data-cat="all" role="tab" aria-selected="true">すべて</button>
+        <button class="cat-tab" data-cat="genealogy" role="tab" aria-selected="false">全体系譜</button>
+        <button class="cat-tab" data-cat="p1997" role="tab" aria-selected="false">1997 理論(伊勢)</button>
+        <button class="cat-tab" data-cat="p2015" role="tab" aria-selected="false">2015 実装(渡邉ら)</button>
+        <button class="cat-tab" data-cat="p2026" role="tab" aria-selected="false">2026 論文との接続</button>
+        <button class="cat-tab" data-cat="qa" role="tab" aria-selected="false">発表Q&amp;A</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2カラムメインレイアウト
+       ===================================================================== -->
+  <div class="layout-container">
+
+    <!-- 左サイドバー：固定目次（TOC）＆ 発表前チェック進捗 -->
+    <aside class="sidebar" aria-label="目次と学習進捗">
+      <div class="side-card">
+        <h2 class="side-title">
+          <span>目次 (Table of Contents)</span>
+        </h2>
+        <ul class="toc-list" id="tocList">
+          <li><a href="#sec-genealogy" class="toc-link active">1. 3つの論文のつながり</a></li>
+          <li><a href="#sec-1997" class="toc-link">2. 参考文献①：伊勢 (1997)</a></li>
+          <li><a href="#sec-1997-interp" class="toc-link toc-sub">└ 積分方程式の2つの解釈</a></li>
+          <li><a href="#sec-1997-eigen" class="toc-link toc-sub">└ 固有周波数とマイク配置</a></li>
+          <li><a href="#sec-1997-comp" class="toc-link toc-sub">└ 他方式との比較表</a></li>
+          <li><a href="#sec-2015" class="toc-link">3. 参考文献②：渡邉ら (2015)</a></li>
+          <li><a href="#sec-2015-hw" class="toc-link toc-sub">└ 音響樽・マイク仕様</a></li>
+          <li><a href="#sec-2015-delay" class="toc-link toc-sub">└ 遅延制御＆前方シフト</a></li>
+          <li><a href="#sec-2026" class="toc-link">4. 2026年論文への接続</a></li>
+          <li><a href="#sec-qa" class="toc-link">5. 発表Q&amp;A ＆ 重要用語集</a></li>
+          <li><a href="#sec-extra" class="toc-link">🌟 6. エクストラ質問対策（8問）</a></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2 class="side-title">
+          <span>発表前チェック進捗</span>
+        </h2>
+        <div class="progress-header">
+          <span>想定Q&amp;A 理解度</span>
+          <span id="progressText" class="progress-count">0 / 6</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p class="progress-note">
+          セクション5の想定Q&amp;Aにあるチェックボックスをオンにすると進捗が自動保存されます。
+        </p>
+      </div>
+    </aside>
+
+    <!-- 右メインカラム -->
+    <main class="main-content">
+
+      <!-- 検索結果0件メッセージ -->
+      <div id="emptyState" class="empty-state">
+        <p><strong>該当する項目が見つかりませんでした。</strong></p>
+        <p style="font-size:0.84rem; margin-top:6px;">別のキーワード（例：「BoSC」「正則化」「4kHz」「Null Space」）を試すか、検索をクリアしてください。</p>
+      </div>
+
+      <!-- ===================================================================
+           SECTION 1: はじめに：3つの論文のつながり（研究系譜まとめ）
+           =================================================================== -->
+      <section id="sec-genealogy" class="portal-section" data-section-cat="genealogy">
+        <div class="section-header">
+          <span class="section-kicker">SECTION 01 • OVERVIEW</span>
+          <h2 class="section-title">はじめに：3つの論文のつながり（研究系譜まとめ）</h2>
+        </div>
+
+        <div class="callout searchable-item" data-cat="genealogy">
+          <span class="callout-label">📌 なぜこの2つの参考文献を発表で押さえるべきか（3行要約）</span>
+          <div>
+            1. <strong>1997年 伊勢論文</strong>は、今回の発表システム全体の理論基盤である「境界音場制御（BoSC）」の誕生論文であり、なぜマイクで囲むだけで3D音場を再現できるのかを説明する根拠になる。<br />
+            2. <strong>2015年 渡邉ら論文</strong>は、発表スライドで「従来システム [6]」として引用される音響樽シミュレータの実装論文であり、正則化や「前方シフトによる遅延制御」の手順がここで確立されている。<br />
+            3. 2015年論文で残された「近接マイクが演奏の邪魔になる＆4 kHz帯にフィードバック誤差が残る」という課題を、<strong>2026年論文がNull Space法で解決した</strong>というストーリーを語れるようになる。
+          </div>
+        </div>
+
+        <div class="timeline-grid searchable-item" data-cat="genealogy">
+          <!-- 1997 -->
+          <article class="timeline-card">
+            <div>
+              <span class="tl-badge">1997 • 理論の誕生</span>
+              <h3 class="tl-title">伊勢 史郎「音場制御の原理」</h3>
+              <p class="tl-body">
+                キルヒホッフ-ヘルムホルツ積分方程式の解釈を転換し、<strong>波動理論</strong>と<strong>逆システム理論</strong>を統合した<strong>境界音場制御（BoSC）</strong>を提案。領域外のスピーカによる3次元音場再現を理論的に可能にした。
+              </p>
+            </div>
+            <div class="tl-footer">→ 理論的バックボーン（BoSC原典）</div>
+          </article>
+
+          <!-- 2015 -->
+          <article class="timeline-card">
+            <div>
+              <span class="tl-badge">2015 • 音響樽での実装</span>
+              <h3 class="tl-title">渡邉ら「音場シミュレータ開発」</h3>
+              <p class="tl-body">
+                80chフラーレン型マイクと96ch<strong>音響樽</strong>でリアルタイム音場シミュレータを実現（従来システム [6]）。正則化と前方シフト遅延制御で残響時間誤差0.1 s以内を達成する一方、近接指向性マイク頼みの課題が残った。
+              </p>
+            </div>
+            <div class="tl-footer">→ 比較対象＆遅延制御の土台</div>
+          </article>
+
+          <!-- 2026 -->
+          <article class="timeline-card highlight">
+            <div>
+              <span class="tl-badge">2026 • 今回の発表論文</span>
+              <h3 class="tl-title">渡邉ら「Null Space法による解決」</h3>
+              <p class="tl-body">
+                2015年版の課題を正面突破。楽音用マイクを<strong>壁面（1.45 m）</strong>へ離して設置しつつ、逆システムに<strong>Null Space法</strong>を組み込むことで計算負荷を増やさず<strong>16.3 dBのフィードバック抑圧</strong>を実現。
+              </p>
+            </div>
+            <div class="tl-footer">★ 演奏の自由度と高精度再現を両立</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 2: 参考文献① 伊勢史郎 (1997)
+           =================================================================== -->
+      <section id="sec-1997" class="portal-section" data-section-cat="p1997">
+        <div class="section-header">
+          <span class="section-kicker">SECTION 02 • REFERENCE PAPER 01</span>
+          <h2 class="section-title">参考文献①：伊勢史郎 (1997)「境界音場制御（BoSC）の原理」</h2>
+          <p class="section-citation">キルヒホッフ-ヘルムホルツ積分方程式と逆システム理論に基づく音場制御の原理 / 日本音響学会誌 53巻9号, pp.706-713 (1997)</p>
+        </div>
+
+        <!-- 要約カード -->
+        <div class="card searchable-item" data-cat="p1997">
+          <h3 class="card-title"><span class="dot"></span>論文の要点まとめ</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+            従来、音場制御は「波動理論（ホイヘンスの原理：広い範囲を制御できるが実現不可能）」と「システム理論（逆フィルタ：実現できるが耳元など点制御のみ）」の2つが別々に発展してきた。
+            本論文は、<strong>キルヒホッフ-ヘルムホルツ積分方程式</strong>を「音場の予測計算手法（境界要素法）」として再解釈し、逆システム理論と統合することで、<strong>領域外の任意の位置に置いたスピーカで境界面の音圧・音圧勾配を制御し、内部の3次元空間を丸ごと再現する「境界音場制御（BoSC）」</strong>を提案した。
+          </p>
+        </div>
+
+        <!-- インタラクティブ図解：2つの解釈 -->
+        <div id="sec-1997-interp" class="card searchable-item" data-cat="p1997">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+            <h3 class="card-title" style="margin:0;"><span class="dot"></span>インタラクティブ図解：積分方程式の「2つの解釈」切り替え</h3>
+            <div class="toggle-group" role="group" aria-label="積分方程式の解釈切り替え">
+              <button id="btnInterpHuygens" class="toggle-btn active-red" type="button" onclick="switchInterpretation('huygens')">従来の解釈（ホイヘンスの原理）</button>
+              <button id="btnInterpBosc" class="toggle-btn" type="button" onclick="switchInterpretation('bosc')">伊勢先生の新解釈（BoSC）</button>
+            </div>
+          </div>
+
+          <div class="math-block" aria-label="キルヒホッフ-ヘルムホルツ積分方程式">
+            <span>∬<sub><span class="math-inline">S</span></sub></span>
+            <span>&#91;</span>
+            <span class="math-inline">G</span>(<span class="math-inline">r</span>|<span class="math-inline">s</span>)
+            <span class="frac"><span class="num">∂<span class="math-inline">p</span>(<span class="math-inline">r</span>)</span><span class="den">∂<span class="math-inline">n</span></span></span>
+            <span>−</span>
+            <span class="math-inline">p</span>(<span class="math-inline">r</span>)
+            <span class="frac"><span class="num">∂<span class="math-inline">G</span>(<span class="math-inline">r</span>|<span class="math-inline">s</span>)</span><span class="den">∂<span class="math-inline">n</span></span></span>
+            <span>&#93;</span>
+            <span><span class="math-inline">δS</span> = <span class="math-inline">p</span>(<span class="math-inline">s</span>)</span>
+            <span style="font-size:0.82rem; font-family:var(--font-sans); color:var(--text-muted); margin-left:8px;">（<span class="math-inline">s</span> ∈ <span class="math-inline">V</span>）</span>
+          </div>
+
+          <div class="split-2">
+            <!-- SVG図解 -->
+            <div class="svg-box">
+              <svg viewBox="0 0 380 235" role="img" aria-label="積分方程式の2つの解釈の比較図">
+                <rect x="6" y="6" width="368" height="223" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+
+                <!-- 従来の解釈レイヤー -->
+                <g id="svgHuygens">
+                  <rect x="20" y="18" width="340" height="26" rx="6" fill="#FEF2F2" stroke="#FECACA" />
+                  <text x="190" y="35" text-anchor="middle" fill="#991B1B" font-size="11.5" font-weight="bold">境界S上に「透明な音源」を連続配置（3次元では実現不可）</text>
+
+                  <!-- 閉曲面S -->
+                  <rect x="110" y="62" width="160" height="122" rx="34" fill="#FFF1F2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5 4" />
+                  <text x="190" y="118" text-anchor="middle" fill="#7F1D1D" font-size="14" font-weight="bold">制御領域 V'</text>
+                  <text x="190" y="137" text-anchor="middle" fill="#991B1B" font-size="10.5">無響室の壁一面に音源が必要</text>
+
+                  <!-- 境界上の音源ドット -->
+                  <g fill="#DC2626">
+                    <circle cx="110" cy="100" r="5" /><circle cx="110" cy="144" r="5" />
+                    <circle cx="270" cy="100" r="5" /><circle cx="270" cy="144" r="5" />
+                    <circle cx="150" cy="62" r="5" /><circle cx="190" cy="62" r="5" /><circle cx="230" cy="62" r="5" />
+                    <circle cx="150" cy="184" r="5" /><circle cx="190" cy="184" r="5" /><circle cx="230" cy="184" r="5" />
+                  </g>
+                  <text x="190" y="210" text-anchor="middle" fill="#64748B" font-size="10">赤点：音響的に透明なモノポール・ダイポール音源を隙間なく配置</text>
+                </g>
+
+                <!-- 新解釈（BoSC）レイヤー -->
+                <g id="svgBosc" style="display:none;">
+                  <rect x="20" y="18" width="340" height="26" rx="6" fill="#EFF6FF" stroke="#BFDBFE" />
+                  <text x="190" y="35" text-anchor="middle" fill="#0F2C59" font-size="11.5" font-weight="bold">外側の任意スピーカ＋逆システムで境界面S'の音圧を揃える！</text>
+
+                  <!-- 外側の2次音源（スピーカ） -->
+                  <g fill="#0F2C59">
+                    <rect x="36" y="76" width="14" height="20" rx="3" />
+                    <rect x="36" y="146" width="14" height="20" rx="3" />
+                    <rect x="330" y="76" width="14" height="20" rx="3" />
+                    <rect x="330" y="146" width="14" height="20" rx="3" />
+                    <rect x="135" y="192" width="20" height="12" rx="3" />
+                    <rect x="225" y="192" width="20" height="12" rx="3" />
+                  </g>
+                  <!-- 音波矢印 -->
+                  <g stroke="#2563EB" stroke-width="1.6" stroke-dasharray="3 3">
+                    <line x1="54" y1="86" x2="116" y2="104" />
+                    <line x1="54" y1="156" x2="116" y2="140" />
+                    <line x1="326" y1="86" x2="264" y2="104" />
+                    <line x1="326" y1="156" x2="264" y2="140" />
+                  </g>
+
+                  <!-- 閉曲面S' -->
+                  <rect x="120" y="70" width="140" height="104" rx="28" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" />
+                  <text x="190" y="116" text-anchor="middle" fill="#0F2C59" font-size="14" font-weight="bold">再現領域 V'</text>
+                  <text x="190" y="135" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="bold">内部の3D音場が完全再現！</text>
+
+                  <!-- 境界上の制御点（マイク） -->
+                  <g fill="#D97706" stroke="#FFFFFF" stroke-width="1.2">
+                    <circle cx="120" cy="122" r="4.5" /><circle cx="260" cy="122" r="4.5" />
+                    <circle cx="190" cy="70" r="4.5" /><circle cx="190" cy="174" r="4.5" />
+                  </g>
+                  <text x="190" y="219" text-anchor="middle" fill="#475569" font-size="10">紺：領域外の2次音源（任意配置OK） / 橙：境界上の制御点</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 解説＆対比表 -->
+            <div>
+              <div id="textHuygens" class="callout red" style="margin-bottom:12px;">
+                <span class="callout-label">従来の解釈（ホイヘンスの原理）の壁</span>
+                グリーン関数 <span class="math-inline">G</span>(<span class="math-inline">r</span>|<span class="math-inline">s</span>) を「モノポール音源」、∂<span class="math-inline">G</span>/∂<span class="math-inline">n</span> を「ダイポール音源」と解釈していたため、<strong>音響的に透明な音源を境界上に連続配置する</strong>必要があり、3次元での実現は不可能と考えられていた。
+              </div>
+              <div id="textBosc" class="callout" style="display:none; margin-bottom:12px;">
+                <span class="callout-label">伊勢先生の新解釈（境界要素法／予測計算手法）の突破口</span>
+                グリーン関数を「境界と音源の相対配置で決まる単なる定数」とみなし、音圧 <span class="math-inline">p</span>(<span class="math-inline">r</span>) と音圧勾配 ∂<span class="math-inline">p</span>(<span class="math-inline">r</span>)/∂<span class="math-inline">n</span> を「制御すべき物理量」と解釈。これにより<strong>2次音源（スピーカ）は領域外の好きな場所に配置可能</strong>になった！
+              </div>
+
+              <div class="table-wrap">
+                <table class="academic-table" style="min-width:100%;">
+                  <thead>
+                    <tr>
+                      <th>解釈の立場</th>
+                      <th>G(r|s), ∂G/∂n</th>
+                      <th>p(r), ∂p/∂n</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr id="rowHuygens" class="row-highlight">
+                      <td><strong>ホイヘンスの原理</strong></td>
+                      <td>実際の「音源」</td>
+                      <td>音源の大きさを示す定数</td>
+                    </tr>
+                    <tr id="rowBosc">
+                      <td><strong>予測計算手法 (BoSC)</strong></td>
+                      <td>配置で決まる「定数」</td>
+                      <td>制御されるべき音圧・音圧勾配</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 重要ポイント：固有周波数とマイク配置 -->
+        <div id="sec-1997-eigen" class="card searchable-item" data-cat="p1997">
+          <h3 class="card-title"><span class="dot"></span>重要ポイント：固有周波数（1,088 Hz）とマイク配置の工夫</h3>
+          <div class="split-2">
+            <div class="svg-box">
+              <svg viewBox="0 0 380 205" role="img" aria-label="マイク配置角度による再現精度の変化">
+                <rect x="4" y="4" width="372" height="197" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
+                <!-- 軸 -->
+                <line x1="48" y1="22" x2="48" y2="162" stroke="#64748B" stroke-width="1.5" />
+                <line x1="48" y1="162" x2="356" y2="162" stroke="#64748B" stroke-width="1.5" />
+                <text x="16" y="92" fill="#475569" font-size="10.5" transform="rotate(-90 16 92)" text-anchor="middle" font-weight="bold">制御精度 [dB]</text>
+                <text x="202" y="188" fill="#475569" font-size="10.5" text-anchor="middle" font-weight="bold">周波数 [Hz]（500 Hz → 2,000 Hz）</text>
+                <text x="48" y="175" fill="#64748B" font-size="9" text-anchor="middle">500</text>
+                <text x="180" y="175" fill="#64748B" font-size="9" text-anchor="middle">1088</text>
+                <text x="342" y="175" fill="#64748B" font-size="9" text-anchor="middle">2000</text>
+
+                <!-- θ=30° (滑らか) -->
+                <path d="M48 34 Q 145 72, 235 112 T 346 154" fill="none" stroke="#2563EB" stroke-width="2.8" />
+                <!-- θ=0° (固有周波数で鋭い谷) -->
+                <path d="M48 38 L 116 68 L 122 146 L 128 73 L 174 96 L 180 156 L 186 100 L 258 128 L 264 156 L 270 132 L 346 156" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 2" />
+
+                <!-- アノテーション -->
+                <circle cx="180" cy="156" r="4.5" fill="#DC2626" />
+                <rect x="190" y="128" width="144" height="22" rx="4" fill="#FEF2F2" stroke="#FECACA" />
+                <text x="262" y="142" fill="#991B1B" font-size="9.5" font-weight="bold" text-anchor="middle">θ=0°：固有周波数で急落</text>
+
+                <rect x="198" y="42" width="150" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" />
+                <text x="273" y="56" fill="#0F2C59" font-size="9.5" font-weight="bold" text-anchor="middle">θ=30°：不規則配置で谷消滅</text>
+              </svg>
+            </div>
+            <div style="font-size:0.87rem; color:var(--text-secondary);">
+              <p style="margin-top:0;">
+                <strong>① 内部Dirichlet問題と固有周波数の「谷」：</strong><br />
+                閉じた境界面上でマイクを直線上に並べ（<span class="math-inline">θ</span> = 0°）「音圧のみ」を制御すると、制御領域の形状で決まる特定の<strong>固有周波数</strong>（シミュレーションでは <strong>1,088 Hz</strong> など）で解の一意性が崩れ、内部の音圧勾配が制御できず精度が急落する。
+              </p>
+              <p>
+                <strong>② マイクの不規則配置による解決：</strong><br />
+                隣り合うマイクを直線上から少し回転させてずらす（<span class="math-inline">θ</span> = 30° など）ことで、<strong>音圧と音圧勾配の両方を同時に制御</strong>できるようになり、固有周波数の谷間を解消できる。
+              </p>
+              <p style="margin-bottom:0;">
+                <strong>③ 高域での精度低下（空間サンプリング限界）：</strong><br />
+                周波数が高くなり波長がマイク間隔に対して短くなると誤差が増える。これが2015・2026年システムの「80chマイク上限 約2 kHz」の理論的根拠になっている。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 他方式との比較テーブル -->
+        <div id="sec-1997-comp" class="card searchable-item" data-cat="p1997">
+          <h3 class="card-title"><span class="dot"></span>他の立体音場再現方式との比較テーブル</h3>
+          <div class="table-wrap">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th>方式</th>
+                  <th>基本原理</th>
+                  <th>頭内定位・圧迫感</th>
+                  <th>頭部運動への追従</th>
+                  <th>HRTF個人差</th>
+                  <th>システム規模・制約</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ホイヘンスの原理</strong></td>
+                  <td>境界上に透明音源を連続配置</td>
+                  <td><span class="badge-ok">◎ なし</span></td>
+                  <td><span class="badge-ok">◎ 自由</span></td>
+                  <td><span class="badge-ok">◎ なし</span></td>
+                  <td><span class="badge-ng">✕ 3次元では実現不可</span></td>
+                </tr>
+                <tr>
+                  <td><strong>バイノーラル方式</strong></td>
+                  <td>ダミーヘッド録音＋ヘッドホン</td>
+                  <td><span class="badge-ng">✕ 頭内定位・圧迫感</span></td>
+                  <td><span class="badge-ng">✕ 音像が頭と動く</span></td>
+                  <td><span class="badge-ng">✕ 影響が大きい</span></td>
+                  <td><span class="badge-ok">◎ 非常に小型・容易</span></td>
+                </tr>
+                <tr>
+                  <td><strong>トランスオーラル</strong></td>
+                  <td>スピーカ＋耳元での逆フィルタ</td>
+                  <td><span class="badge-ok">○ 圧迫感なし</span></td>
+                  <td><span class="badge-ng">✕ 少し動くと崩れる</span></td>
+                  <td><span class="badge-ng">✕ 影響が大きい</span></td>
+                  <td><span class="badge-ok">○ 2ch〜で比較的小型</span></td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>BoSC（境界音場制御）</strong></td>
+                  <td>頭部周囲の境界面で波面合成</td>
+                  <td><span class="badge-ok">◎ なし（自然）</span></td>
+                  <td><span class="badge-ok">◎ 頭を動かしても安定</span></td>
+                  <td><span class="badge-ok">◎ 耳から離れ影響小</span></td>
+                  <td><span class="badge-warn">△ 多ch構成で規模大</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: 参考文献② 渡邉ら (2015)
+           =================================================================== -->
+      <section id="sec-2015" class="portal-section" data-section-cat="p2015">
+        <div class="section-header">
+          <span class="section-kicker">SECTION 03 • REFERENCE PAPER 02</span>
+          <h2 class="section-title">参考文献②：渡邉ら (2015)「音響樽を用いた音場シミュレータ（従来システム [6]）」</h2>
+          <p class="section-citation">渡邉祐子・吉田飛里・池田雄介・伊勢史郎 / 没入型聴覚ディスプレイ装置を用いた音場シミュレータの開発 / 日本VR学会論文誌 Vol.20, No.1, pp.45-53 (2015)</p>
+        </div>
+
+        <!-- ハードウェア仕様まとめカード -->
+        <div id="sec-2015-hw" class="spec-grid searchable-item" data-cat="p2015">
+          <div class="spec-card">
+            <div class="spec-head">
+              <h4>BoSCマイクロホン</h4>
+              <span class="spec-tag">80 ch</span>
+            </div>
+            <ul class="spec-list">
+              <li>形状：<strong>C<sub>80</sub>フラーレン構造</strong>フレーム</li>
+              <li>寸法：直径 <strong>46 cm</strong> / 1辺の長さ <strong>8 cm</strong></li>
+              <li>素子：無指向性マイク（DPA4060BM）×80</li>
+              <li>再生可能周波数上限：<strong>約 2 kHz</strong></li>
+            </ul>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-head">
+              <h4>音響樽（Sound Cask）</h4>
+              <span class="spec-tag">96 ch</span>
+            </div>
+            <ul class="spec-list">
+              <li>形状：水平断面<strong>9角形</strong>（直径195 cm × 高さ215 cm）</li>
+              <li>スピーカ：フルレンジ（Fostex FX120）×96</li>
+              <li>環境：暗騒音 <strong>48 dB (22.5 dBA)</strong> / 残響時間 <strong>0.1 s以下</strong></li>
+              <li>特長：壁面ごとに分解・組立・運搬が可能</li>
+            </ul>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-head">
+              <h4>原音場（多目的ホール）</h4>
+              <span class="spec-tag">RT 1.5 s</span>
+            </div>
+            <ul class="spec-list">
+              <li>対象：客席数 <strong>1,190席</strong>（空席時残響 約1.5 s）</li>
+              <li>音源：12面体スピーカ（高さ0.9 m、水平距離0.35 m）</li>
+              <li>受音：BoSCマイク（高さ1.2 m）</li>
+              <li>測定：<strong>TSP法</strong>（標本化周波数 <strong>48 kHz</strong>）</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 逆システムと正則化 -->
+        <div class="card searchable-item" data-cat="p2015">
+          <h3 class="card-title"><span class="dot"></span>逆システム設計と「正則化一般逆行列」</h3>
+          <p style="margin:0 0 8px; font-size:0.88rem; color:var(--text-secondary);">
+            音響樽内の96chスピーカから80chマイクへの伝達関数行列 [<span class="math-inline">G<sub>ij</sub></span>] は正方行列ではなく、そのまま逆行列を求めると過剰な補正で不安定になる。そこで<strong>正則化パラメータ <span class="math-inline">β</span></strong> を導入した正則化一般逆行列で設計する。
+          </p>
+          <div class="math-block" aria-label="正則化一般逆行列の式">
+            <span>[<span class="math-inline">H<sub>ji</sub></span>] = ( [<span class="math-inline">G<sub>ij</sub></span>]<sup>†</sup>[<span class="math-inline">G<sub>ij</sub></span>] + <strong style="color:#D97706;"><span class="math-inline">β</span></strong><span class="math-inline">I<sub>M</sub></span> )<sup>−1</sup> [<span class="math-inline">G<sub>ij</sub></span>]<sup>†</sup> <span class="math-inline">e</span><sup>−<span class="math-rm">j</span><span class="math-inline">ωτ<sub>h</sub></span></sup></span>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:0;">
+            <div class="kpi-box">
+              <div class="kpi-label">FFT長</div>
+              <div class="kpi-value">8,192 点</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">フィルタ長</div>
+              <div class="kpi-value">4,096 点</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">設計遅延 τ'<sub>h</sub></div>
+              <div class="kpi-value">2,048 点 (≒42.7 ms)</div>
+            </div>
+            <div class="kpi-box accent-blue">
+              <div class="kpi-label">音場再現精度 (SNR)</div>
+              <div class="kpi-value" style="color:var(--blue-accent);">15.0 dB</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- インタラクティブ図解：遅延制御＆前方シフト ビジュアライザ -->
+        <div id="sec-2015-delay" class="card searchable-item" data-cat="p2015">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+            <h3 class="card-title" style="margin:0;"><span class="dot"></span>インタラクティブ図解：残響フィルタの遅延制御＆前方シフト ビジュアライザ</h3>
+            <div class="toggle-group" role="group" aria-label="遅延条件切り替え">
+              <button id="btnDelay2015" class="toggle-btn active-navy" type="button" onclick="switchDelayMode('2015')">2015年条件（近接マイク τ₂=0 ms）</button>
+              <button id="btnDelay2026" class="toggle-btn" type="button" onclick="switchDelayMode('2026')">2026年条件（壁面マイク τ₂=2.3 ms）</button>
+            </div>
+          </div>
+
+          <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-secondary);">
+            原音場の反射音開始（<span class="math-inline">τ<sub>r</sub></span> = 25 ms）に遅れずに残響を鳴らすため、処理遅延 <span class="math-inline">τ<sub>1</sub></span> と到来遅延 <span class="math-inline">τ<sub>2</sub></span> を差し引いた許容遅延 <span class="math-inline">τ<sub>h</sub></span> = <span class="math-inline">τ<sub>r</sub></span> − (<span class="math-inline">τ<sub>1</sub></span> + <span class="math-inline">τ<sub>2</sub></span>) に収める必要があります。
+          </p>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">反射音開始 τ<sub>r</sub></div>
+              <div class="kpi-value">25.0 ms</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">処理 τ<sub>1</sub> + 到来 τ<sub>2</sub></div>
+              <div id="kpiT1T2" class="kpi-value" style="color:#D97706;">11.0 ms</div>
+            </div>
+            <div class="kpi-box accent-blue">
+              <div class="kpi-label">許容遅延 τ<sub>h</sub></div>
+              <div id="kpiTh" class="kpi-value" style="color:#2563EB;">14.0 ms</div>
+            </div>
+            <div class="kpi-box accent-green">
+              <div class="kpi-label">前方シフト Δτ = τ'<sub>h</sub> − τ<sub>h</sub></div>
+              <div id="kpiDelta" class="kpi-value">28.7 ms</div>
+            </div>
+          </div>
+
+          <div class="timeline-viz">
+            <!-- バー1 -->
+            <div>
+              <div class="bar-row-head">
+                <strong>① 25 ms の反射音開始ラインに収める時間配分（全幅 = 50 ms スケール）</strong>
+                <span id="labelDelayDetail" style="font-family:var(--font-mono); color:var(--text-muted);">τ₁(11ms) + τ₂(0ms) + τh(14.0ms) = 25.0ms</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-seg seg-t1" style="width:22%;">τ₁ (11ms)</div>
+                <div id="barSegT2" class="bar-seg seg-t2" style="width:0%;">τ₂</div>
+                <div id="barSegTh" class="bar-seg seg-th" style="width:28%;">許容 τh (14.0ms)</div>
+                <div class="bar-marker-25" title="25 ms 反射音開始ライン"></div>
+              </div>
+            </div>
+
+            <!-- バー2 -->
+            <div>
+              <div class="bar-row-head">
+                <strong>② 逆システムの設計遅延（τ'<sub>h</sub> = 42.7 ms）を前方シフトで短縮</strong>
+                <span id="labelShiftSummary" style="font-family:var(--font-mono); color:var(--green-accent); font-weight:700;">Δτ = 28.7 ms 分を前倒し！</span>
+              </div>
+              <div class="bar-track">
+                <div id="barSegOk" class="bar-seg seg-th" style="width:28%;">τh (14.0ms)</div>
+                <div id="barSegShift" class="bar-seg seg-shift" style="width:57.4%;">← Δτ (28.7 ms) 前方シフトでカット！</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout amber" style="margin-bottom:0;">
+            <span class="callout-label">💡 なぜ最初から短い遅延（14 ms や 11.7 ms）で逆システムを直接設計しないの？</span>
+            最初から <span class="math-inline">τ<sub>h</sub></span> = 14 ms で直接設計すると、逆システムの時間波形に<strong>非因果的な成分</strong>（未来の信号が必要な成分）が多く含まれてしまい、再現精度が <strong>SNR 11.3 dB</strong> まで劣化します。
+            一方、因果性を保つ十分な遅延（<span class="math-inline">τ'<sub>h</sub></span> = 42.7 ms）で綺麗な逆システムを設計して残響成分と掛け合わせた後、時間信号を <strong><span class="math-inline">Δτ</span> だけ前方シフト</strong>すれば、非因果成分の影響を残響の初期のみに抑え、<strong>SNR 15.0 dB の高精度を維持したまま</strong>遅延を削減できます。
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: 2015年論文の成果と課題 → 2026年論文との接続
+           =================================================================== -->
+      <section id="sec-2026" class="portal-section" data-section-cat="p2026">
+        <div class="section-header">
+          <span class="section-kicker">SECTION 04 • BRIDGE TO 2026 PAPER</span>
+          <h2 class="section-title">2015年論文の成果と課題 → 2026年発表論文への接続</h2>
+        </div>
+
+        <div class="split-2 searchable-item" data-cat="p2026" style="align-items:stretch;">
+          <div class="callout green" style="margin-bottom:0;">
+            <span class="callout-label">✅ 2015年論文（従来システム [6]）で達成した成果</span>
+            <ul style="margin:6px 0 0; padding-left:18px; font-size:0.86rem;">
+              <li>シミュレーション・実測ともに、全オクターブ帯域で<strong>残響時間の誤差 0.1 s 以内</strong>を実現。</li>
+              <li>前方シフトを用いた残響生成用フィルタ設計法（SNR 15.0 dB）を確立。</li>
+              <li>分解・組立可能な「音響樽」による実用的な音場シミュレータの可能性を実証。</li>
+            </ul>
+          </div>
+
+          <div class="callout red" style="margin-bottom:0;">
+            <span class="callout-label">⚠️ 2015年論文に残された2つの課題</span>
+            <ul style="margin:6px 0 0; padding-left:18px; font-size:0.86rem;">
+              <li>フィードバックを無視するため<strong>超指向性マイク（Sennheiser MKH416 P48）を音源に極力近接配置</strong>する必要があり、演奏の妨げになった。</li>
+              <li>それでも実測ではフィードバックが完全に消えず、<strong>4 kHz帯域で約 5 dB のエネルギー誤差</strong>が発生した。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card searchable-item" data-cat="p2026" style="margin-top:16px; border-left:4px solid var(--blue-accent);">
+          <h3 class="card-title"><span class="dot"></span>2026年発表論文でのブレイクスルー（比較まとめ）</h3>
+          <div class="table-wrap">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th>2015年 渡邉ら（従来システム [6]）</th>
+                  <th>2026年 渡邉ら（今回の発表論文）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>楽音用マイクの配置</strong></td>
+                  <td>音源のすぐ近くに超指向性マイクを配置（演奏の妨げ）</td>
+                  <td><strong>音響樽の壁面中段（床上 1.45 m）</strong>に設置（演奏を妨げない）</td>
+                </tr>
+                <tr>
+                  <td><strong>フィードバック対策</strong></td>
+                  <td>物理的配置で「無視できる」と仮定（キャンセラなし）</td>
+                  <td>固定逆システムに <strong>Null Space法（L=1）</strong>を導入</td>
+                </tr>
+                <tr>
+                  <td><strong>計算負荷・安定性</strong></td>
+                  <td>固定フィルタ（低負荷）</td>
+                  <td><strong>固定フィルタのまま負荷増なし</strong>（適応型より安定）</td>
+                </tr>
+                <tr>
+                  <td><strong>到来遅延 τ<sub>2</sub> とシフト</strong></td>
+                  <td>τ<sub>2</sub> = 0 ms（近接）→ τ<sub>h</sub> = 14.0 ms / Δτ = 28.7 ms</td>
+                  <td>τ<sub>2</sub> = 2.3 ms（壁面）→ τ<sub>h</sub> = 11.7 ms / Δτ = 31.0 ms</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td><strong>実験での成果</strong></td>
+                  <td>残響時間誤差 0.1 s以内（ただし4 kHz帯に5 dB誤差）</td>
+                  <td><strong>16.3 dB 抑圧</strong>・低域200–400 Hzピーク約20 dB抑圧・誤差0.1 s以内</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: 発表用・想定Q&A ＆ 重要用語集
+           =================================================================== -->
+      <section id="sec-qa" class="portal-section" data-section-cat="qa">
+        <div class="section-header">
+          <span class="section-kicker">SECTION 05 • Q&amp;A, REHEARSAL &amp; GLOSSARY</span>
+          <h2 class="section-title">発表用・想定Q&amp;A ＆ リハーサルスタジオ ＆ 重要用語集</h2>
+        </div>
+
+        <!-- ゼミ発表リハーサル＆空間サンプリング計算機 (MANALAB v2.4) -->
+        <div id="boscRehearsalStudio" class="bosc-studio-grid">
+          <div class="bosc-tool-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;font-size:0.94rem;color:#0F2C59;">🎤 想定Q&amp;A・用語 アクティブリコール道場（全14枚）</h3>
+              <span id="boscFlashCounter" style="font-family:var(--font-mono);font-size:0.76rem;font-weight:800;color:#2563EB;">1 / 14</span>
+            </div>
+            <div class="bosc-flash-box">
+              <div id="boscFlashCat" style="font-size:0.7rem;font-weight:800;color:#2563EB;margin-bottom:4px;"></div>
+              <div id="boscFlashQ" style="font-size:0.9rem;font-weight:800;color:#0F172A;"></div>
+              <div id="boscFlashAWrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #CBD5E1;font-size:0.83rem;color:#334155;">
+                <div id="boscFlashA"></div>
+                <div id="boscFlashRef" style="margin-top:6px;font-size:0.73rem;color:#64748B;font-weight:700;"></div>
+                <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="bosc-btn good" onclick="rateBoscCard(true,'high')">🔥 完璧に説明できた</button>
+                  <button type="button" class="bosc-btn mid" onclick="rateBoscCard(true,'mid')">🤔 要点は言えた</button>
+                  <button type="button" class="bosc-btn hard" onclick="rateBoscCard(false,'low')">🎲 詰まった（SRS復習）</button>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="boscFlashRevealBtn" class="bosc-btn primary" onclick="revealBoscCard()">👁 模範回答を見る</button>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="bosc-btn" onclick="stepBoscCard(-1)">← 前へ</button>
+                <button type="button" class="bosc-btn" onclick="stepBoscCard(1)">次へ →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bosc-tool-card" style="border-top-color:#059669;">
+            <h3 style="margin:0 0 8px;font-size:0.94rem;color:#0F2C59;">⏱ 発表リハーサルタイマー ＆ 空間エイリアシング計算機</h3>
+            <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:9px;padding:10px 12px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                <span id="boscSpeechDisplay" style="font-family:var(--font-mono);font-size:1.35rem;font-weight:900;color:#0F2C59;">10:00</span>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="bosc-btn" onclick="setBoscSpeech(5)">5分</button>
+                  <button type="button" class="bosc-btn" onclick="setBoscSpeech(10)">10分</button>
+                  <button type="button" class="bosc-btn" onclick="setBoscSpeech(15)">15分</button>
+                  <button type="button" id="boscSpeechStartBtn" class="bosc-btn primary" onclick="toggleBoscSpeech()">▶ 開始</button>
+                </div>
+              </div>
+              <div style="height:6px;background:#E2E8F0;border-radius:999px;overflow:hidden;">
+                <div id="boscSpeechBar" style="height:100%;width:100%;background:#059669;transition:width 0.4s;"></div>
+              </div>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:9px;padding:10px 12px;font-size:0.78rem;">
+              <div style="font-weight:800;color:#0F2C59;margin-bottom:4px;">📡 Q6検証：BoSCマイク間隔 d と再生上限周波数 f_max ≈ c / (2d)</div>
+              <div style="display:flex;align-items:center;gap:8px;margin:4px 0;">
+                <span>マイク間隔 d</span>
+                <input id="boscMicD" type="range" min="2" max="20" step="0.5" value="8" style="flex:1;accent-color:#2563EB;" oninput="updateBoscAliasing()" />
+                <strong id="boscMicDV" style="font-family:var(--font-mono);width:48px;">8.0 cm</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-weight:700;">
+                <span>理論上限周波数 f_max：</span>
+                <span id="boscFmaxVal" style="font-family:var(--font-mono);font-size:0.98rem;color:#1D4ED8;">2,144 Hz (≈ 2.1 kHz)</span>
+              </div>
+              <div id="boscAliasHint" style="font-size:0.72rem;color:#475569;margin-top:3px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="card-title" style="margin-bottom:10px;"><span class="dot"></span>ゼミ発表で聞かれやすい想定Q&amp;A（理解済みチェック付き）</h3>
+        <div id="qaAccordion" class="accordion-list" style="margin-bottom:24px;">
+          <!-- JSで生成 -->
+        </div>
+
+        <h3 class="card-title" style="margin-bottom:10px;"><span class="dot"></span>参考文献の重要キーワード早見表</h3>
+        <div id="glossaryGrid" class="glossary-grid">
+          <!-- JSで生成 -->
+        </div>
+      </section>
+
+      <!-- =================================================================
+           エクストラステージ：ゼミ発表・鋭い質問対策クイズ（全8問）
+           ================================================================= -->
+      <section id="sec-extra" class="content-card" data-category="qa" style="border-top:4px solid #D97706;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;color:#D97706;">EXTRA STAGE • SEMINAR DEFENSE QUIZ (8 QUESTIONS)</span>
+            <h2 class="section-title" style="margin:4px 0 0;">🌟 エクストラステージ：ゼミ発表 鋭い質問対策クイズ（全8問）</h2>
+            <p style="margin:4px 0 0;font-size:0.83rem;color:var(--text-secondary);">基本6問の想定Q&amp;Aではカバーしきれない数理・実装のツッコミ（境界積分・固有周波数・空間エイリアシング・正則化・因果律・Null Space法）を4択＆全問解説で特訓します。</p>
+          </div>
+          <span id="boscExtraPill" style="font-family:var(--font-mono);font-size:0.82rem;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--amber-soft);border:1px solid var(--amber-border);color:#B45309;">0 / 8 問正解</span>
+        </div>
+        <div id="boscExtraContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <button type="button" class="bosc-btn primary" style="background:linear-gradient(135deg,#B45309,#D97706);border:none;color:#FFFFFF;padding:9px 16px;border-radius:9px;font-weight:800;cursor:pointer;" onclick="showBoscExtraResult()">📊 8問のリザルト＆全問解説を見る</button>
+          <button type="button" class="bosc-btn" style="padding:9px 14px;border-radius:9px;font-weight:700;cursor:pointer;" onclick="resetBoscExtra()">🔄 クイズをリセット</button>
+        </div>
+        <div id="boscExtraResultBox" style="display:none;margin-top:16px;"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p style="margin:0;">
+      <strong>BoSC 参考文献まとめポータル</strong> — ゼミ論文紹介03 事前学習リファレンス<br />
+      参照文献：伊勢史郎 (日本音響学会誌, 1997) / 渡邉祐子ほか (日本VR学会論文誌, 2015) / 渡邉祐子ほか (日本VR学会論文誌, 2026)
+    </p>
+  </footer>
+
+  <script src="../manalab-core.js"></script>
+  <script src="../manalab-changelog.js"></script>
+  <script src="../manalab-diagrams.js"></script>
+  <script src="../manalab-suite.js"></script>
+  <script>
+    /* =====================================================================
+       1. データ定義（想定Q&A 6選 ＋ 重要用語集）
+       ===================================================================== */
+    const QA_ITEMS = [
+      {
+        id: "qa1",
+        q: "Q1. なぜマイクを直線ではなく不規則／フラーレン状に並べるの？",
+        a: "閉じた境界面上でマイクを直線上に並べて「音圧だけ」を制御すると、内部Dirichlet問題の固有周波数（1997年論文のシミュレーションでは1,088 Hzなど）で解の一意性が崩れ、再現精度が急落します。配置をずらしたり立体的なフラーレン構造にすることで、音圧と音圧勾配を実質的に同時制御でき、固有周波数の谷間を防げます。",
+        ref: "根拠：伊勢 (1997) 3.4節・4.2節 / 渡邉ら (2015) 2.2節"
+      },
+      {
+        id: "qa2",
+        q: "Q2. 逆システム設計で「正則化パラメータ β」を入れる理由は？",
+        a: "96chスピーカから80chマイクへの伝達関数行列 [Gij] の逆行列をそのまま求めると、特定の周波数で極端な増幅（過剰補正）が起きてシステムが不安定になります。正則化一般逆行列に微小な定数 β を加えることで過剰補正にブレーキをかけ、実際の空間での音場再現精度（SNR 15.0 dB）を高めています。",
+        ref: "根拠：渡邉ら (2015) 2.1節 式(2)・3.3節"
+      },
+      {
+        id: "qa3",
+        q: "Q3. 2015年論文ではどうやってフィードバックを無視できたのか？その限界は？",
+        a: "2015年論文では、超指向性マイク（Sennheiser MKH416 P48）を音源に極力近づけることで「直接音 D̂0 ≫ フィードバック項」と仮定して無視しました。しかし実際にはマイクが演奏者の妨げになり、さらに実測では4 kHz帯域に約5 dBのフィードバック起因の誤差が残りました。これを解決したのが2026年論文の壁面設置＋Null Space法です。",
+        ref: "根拠：渡邉ら (2015) 2.3節・3.5節・5章"
+      },
+      {
+        id: "qa4",
+        q: "Q4. 逆システムを最初から短い遅延で作らず、42.7 msで作ってから「前方シフト」するメリットは？",
+        a: "最初から許容遅延（14 ms や 11.7 ms）で逆システムを直接設計すると、物理的に再生できない「非因果的な成分」の割合が増え、音場再現精度が SNR 11.3 dB まで落ちてしまいます。十分な遅延（42.7 ms）で設計して残響と畳み込んだ後、時間波形を前方シフトすれば、非因果成分の影響を残響初期のみに抑え、SNR 15.0 dB の高精度を保ったまま遅延を削減できます。",
+        ref: "根拠：渡邉ら (2015) 3.6節 式(15)"
+      },
+      {
+        id: "qa5",
+        q: "Q5. バイノーラルやWFS、アンビソニックスと比べたときのBoSCの優位性は？",
+        a: "バイノーラル・トランスオーラルは頭を動かすと音像が崩れたりHRTFの個人差を受けやすい弱点があります。WFSは原音場と再生音場の境界条件を揃える必要があり任意ホールの再現が困難で、アンビソニックスは近距離音源に不向きです。BoSCは頭部周囲の空間ごと波面合成するため、演奏者が頭を動かしても自然な音像定位を保てます。",
+        ref: "根拠：伊勢 (1997) 3.5節 / 渡邉ら (2015) 1章"
+      },
+      {
+        id: "qa6",
+        q: "Q6. BoSCマイクロホンの再生可能上限周波数が「約2 kHz」なのはなぜ？",
+        a: "80chのBoSCマイクは直径46 cmのC80フラーレン形状で、隣り合うマイクの間隔（1辺の長さ）が8 cmです。周波数が高くなり音の波長がマイク間隔に対して短くなると空間サンプリング誤差が大きくなるため、理論的・物理的な再現上限が約2 kHzになります。",
+        ref: "根拠：伊勢 (1997) 4.2節 / 渡邉ら (2015) 2.2節"
+      }
+    ];
+
+    const GLOSSARY_ITEMS = [
+      { term: "キルヒホッフ-ヘルムホルツ積分方程式", tag: "1997", desc: "閉曲面S上の音圧と音圧勾配から内部Vの音圧を一意に求める波動方程式の積分表現。BoSCの理論的出発点。" },
+      { term: "内部Dirichlet問題 / 固有周波数", tag: "1997", desc: "閉じた境界で音圧のみを指定する境界値問題。領域形状で決まる固有周波数では解が一意にならず精度が急落する。" },
+      { term: "C80フラーレン型BoSCマイク", tag: "2015", desc: "直径46 cm・1辺8 cmの球状フレームの80節に無指向性マイクを配置した収音装置。上限周波数は約2 kHz。" },
+      { term: "音響樽（Sound Cask）", tag: "2015", desc: "内径195 cm・高さ215 cmの9角形樽型空間に96chスピーカを配置した没入型聴覚ディスプレイ。残響0.1 s以下。" },
+      { term: "正則化一般逆行列", tag: "2015", desc: "正則化パラメータ β を加えて逆システムの過剰補正を抑え、実環境での再現精度（SNR）を安定化する設計法。" },
+      { term: "前方シフト（遅延制御）", tag: "2015/2026", desc: "十分な遅延（42.7 ms）で設計したフィルタを時間軸上で前倒しし、非因果劣化を防ぎつつ反射音開始（25 ms）に合わせる技術。" },
+      { term: "Null Space法（ヌル空間法）", tag: "2026", desc: "楽音用マイク位置（L=1）で複数スピーカの音が相殺されゼロになる条件を固定逆システムに組み込むフィードバック抑圧法。" },
+      { term: "Ler / Lrev（反射音エネルギー指標）", tag: "2015/2026", desc: "直接音（0–10 ms）に対する初期反射音（25–100 ms）と残響音（100 ms–∞）のエネルギー比。ステージ音響評価に用いる。" }
+    ];
+
+    /* =====================================================================
+       2. インタラクティブ図解①：積分方程式の2つの解釈 切り替え
+       ===================================================================== */
+    function switchInterpretation(mode) {
+      const btnH = document.getElementById("btnInterpHuygens");
+      const btnB = document.getElementById("btnInterpBosc");
+      const svgH = document.getElementById("svgHuygens");
+      const svgB = document.getElementById("svgBosc");
+      const txtH = document.getElementById("textHuygens");
+      const txtB = document.getElementById("textBosc");
+      const rowH = document.getElementById("rowHuygens");
+      const rowB = document.getElementById("rowBosc");
+
+      if (mode === "huygens") {
+        btnH.className = "toggle-btn active-red";
+        btnB.className = "toggle-btn";
+        svgH.style.display = "block";
+        svgB.style.display = "none";
+        txtH.style.display = "block";
+        txtB.style.display = "none";
+        rowH.className = "row-highlight";
+        rowB.className = "";
+      } else {
+        btnH.className = "toggle-btn";
+        btnB.className = "toggle-btn active-blue";
+        svgH.style.display = "none";
+        svgB.style.display = "block";
+        txtH.style.display = "none";
+        txtB.style.display = "block";
+        rowH.className = "";
+        rowB.className = "row-highlight";
+      }
+    }
+
+    /* =====================================================================
+       3. インタラクティブ図解②：遅延制御＆前方シフト ビジュアライザ
+       ===================================================================== */
+    function switchDelayMode(year) {
+      const btn2015 = document.getElementById("btnDelay2015");
+      const btn2026 = document.getElementById("btnDelay2026");
+      const kpiT1T2 = document.getElementById("kpiT1T2");
+      const kpiTh = document.getElementById("kpiTh");
+      const kpiDelta = document.getElementById("kpiDelta");
+      const barSegT2 = document.getElementById("barSegT2");
+      const barSegTh = document.getElementById("barSegTh");
+      const barSegOk = document.getElementById("barSegOk");
+      const barSegShift = document.getElementById("barSegShift");
+      const labelDetail = document.getElementById("labelDelayDetail");
+      const labelShift = document.getElementById("labelShiftSummary");
+
+      // 全幅50msを100%（1ms = 2%）で計算
+      if (year === "2015") {
+        btn2015.className = "toggle-btn active-navy";
+        btn2026.className = "toggle-btn";
+        kpiT1T2.textContent = "11.0 ms";
+        kpiTh.textContent = "14.0 ms";
+        kpiDelta.textContent = "28.7 ms";
+        barSegT2.style.width = "0%";
+        barSegTh.style.width = "28%";
+        barSegTh.textContent = "許容 τh (14.0ms)";
+        barSegOk.style.width = "28%";
+        barSegOk.textContent = "τh (14.0ms)";
+        barSegShift.style.width = "57.4%";
+        barSegShift.textContent = "← Δτ (28.7 ms) 前方シフトでカット！";
+        labelDetail.textContent = "τ₁(11ms) + τ₂(0ms) + τh(14.0ms) = 25.0ms";
+        labelShift.textContent = "Δτ = 28.7 ms 分を前倒し！";
+      } else {
+        btn2015.className = "toggle-btn";
+        btn2026.className = "toggle-btn active-blue";
+        kpiT1T2.textContent = "13.3 ms";
+        kpiTh.textContent = "11.7 ms";
+        kpiDelta.textContent = "31.0 ms";
+        barSegT2.style.width = "4.6%";
+        barSegTh.style.width = "23.4%";
+        barSegTh.textContent = "許容 τh (11.7ms)";
+        barSegOk.style.width = "23.4%";
+        barSegOk.textContent = "τh (11.7ms)";
+        barSegShift.style.width = "62%";
+        barSegShift.textContent = "← Δτ (31.0 ms) 前方シフトでカット！";
+        labelDetail.textContent = "τ₁(11ms) + τ₂(2.3ms) + τh(11.7ms) = 25.0ms";
+        labelShift.textContent = "壁面マイクの到来遅延 2.3ms を含め 31.0 ms 前倒し！";
+      }
+    }
+
+    /* =====================================================================
+       4. Q&Aアコーディオン（進捗チェック＋localStorage）＆ 用語集描画
+       ===================================================================== */
+    const STORAGE_KEY = "bosc_portal_qa_checked_v2";
+    let qaChecked = {};
+    try {
+      qaChecked = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      qaChecked = {};
+    }
+
+    function renderQA() {
+      const container = document.getElementById("qaAccordion");
+      container.innerHTML = "";
+      QA_ITEMS.forEach((item) => {
+        const isChecked = !!qaChecked[item.id];
+        const el = document.createElement("div");
+        el.className = `acc-item searchable-item ${isChecked ? "checked" : ""}`;
+        el.dataset.cat = "qa";
+        el.innerHTML = `
+          <div class="acc-header" onclick="toggleAccordion(this)">
+            <div class="acc-left">
+              <input type="checkbox" class="acc-checkbox" ${isChecked ? "checked" : ""}
+                onclick="event.stopPropagation()"
+                onchange="toggleQACheck('${item.id}', this.checked)"
+                aria-label="理解済みチェック" />
+              <span class="acc-q">${item.q}</span>
+            </div>
+            <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="acc-body">
+            <div>${item.a}</div>
+            <span class="ref-tag">${item.ref}</span>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+      updateProgress();
+    }
+
+    function toggleAccordion(headerEl) {
+      const item = headerEl.closest(".acc-item");
+      item.classList.toggle("open");
+    }
+
+    function toggleQACheck(id, checked) {
+      qaChecked[id] = checked;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(qaChecked));
+      } catch (e) {}
+      if (window.ManalabCore && checked) {
+        const qa = QA_ITEMS.find((x) => x.id === id);
+        window.ManalabCore.recordReview("bosc", id, {
+          isCorrect: true,
+          confidence: "high",
+          title: qa ? qa.q : id,
+          unit: "qa"
+        });
+      }
+      renderQA();
+      applyFilters();
+    }
+
+    function updateProgress() {
+      const total = QA_ITEMS.length;
+      const done = Object.values(qaChecked).filter(Boolean).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progressText").textContent = `${done} / ${total}`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById("glossaryGrid");
+      grid.innerHTML = "";
+      GLOSSARY_ITEMS.forEach((g) => {
+        const card = document.createElement("div");
+        card.className = "glossary-card searchable-item";
+        card.dataset.cat = "qa";
+        card.innerHTML = `
+          <h4 class="glossary-term">
+            <span>${g.term}</span>
+            <span class="glossary-badge">${g.tag}</span>
+          </h4>
+          <p class="glossary-desc">${g.desc}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+       5. リアルタイム検索 ＆ カテゴリタブ絞り込み
+       ===================================================================== */
+    let activeCategory = "all";
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const searchStatus = document.getElementById("searchStatus");
+    const emptyState = document.getElementById("emptyState");
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle("visible", query.length > 0);
+
+      const sections = document.querySelectorAll(".portal-section");
+      let totalVisibleItems = 0;
+
+      sections.forEach((sec) => {
+        const secCat = sec.dataset.sectionCat;
+        const catMatch = (activeCategory === "all" || activeCategory === secCat);
+
+        if (!catMatch) {
+          sec.classList.add("hidden-by-filter");
+          return;
+        }
+
+        const items = sec.querySelectorAll(".searchable-item");
+        let sectionVisibleCount = 0;
+
+        items.forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          const match = query === "" || text.includes(query);
+          item.classList.toggle("hidden-by-filter", !match);
+          if (match) sectionVisibleCount++;
+        });
+
+        if (sectionVisibleCount === 0 && query !== "") {
+          sec.classList.add("hidden-by-filter");
+        } else {
+          sec.classList.remove("hidden-by-filter");
+          totalVisibleItems += sectionVisibleCount;
+        }
+      });
+
+      emptyState.classList.toggle("visible", totalVisibleItems === 0 && query !== "");
+
+      if (query !== "") {
+        searchStatus.textContent = `「${searchInput.value.trim()}」の検索結果：${totalVisibleItems} 件`;
+      } else if (activeCategory !== "all") {
+        const activeBtn = document.querySelector(`.cat-tab[data-cat="${activeCategory}"]`);
+        searchStatus.textContent = `カテゴリ表示：${activeBtn ? activeBtn.textContent : ""}`;
+      } else {
+        searchStatus.textContent = "全セクション表示中";
+      }
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilters();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll(".cat-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-tab").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        activeCategory = btn.dataset.cat;
+        applyFilters();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    /* =====================================================================
+       6. 追従目次（TOC）の現在位置ハイライト
+       ===================================================================== */
+    const tocLinks = document.querySelectorAll(".toc-link");
+    const observedIds = [
+      "sec-genealogy", "sec-1997", "sec-1997-interp", "sec-1997-eigen",
+      "sec-1997-comp", "sec-2015", "sec-2015-hw", "sec-2015-delay",
+      "sec-2026", "sec-qa"
+    ];
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              tocLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: "-130px 0px -65% 0px", threshold: 0.01 }
+      );
+
+      observedIds.forEach((id) => {
+        const target = document.getElementById(id);
+        if (target) observer.observe(target);
+      });
+    }
+
+    /* =====================================================================
+       7. BoSC アクティブリコール道場 ＆ 発表タイマー ＆ 空間エイリアシング計算機
+       ===================================================================== */
+    const BOSC_CARDS = [
+      ...QA_ITEMS.map((q) => ({ id: q.id, cat: "想定Q&A", q: q.q, a: q.a, ref: q.ref })),
+      ...GLOSSARY_ITEMS.map((g, i) => ({ id: `gl_${i + 1}`, cat: `重要用語 (${g.tag})`, q: `「${g.term}」とは何か、自分の言葉で説明せよ。`, a: g.desc, ref: `関連年代：${g.tag}` }))
+    ];
+    let boscCardIdx = 0;
+
+    function renderBoscCard() {
+      const c = BOSC_CARDS[boscCardIdx];
+      if (!c) return;
+      document.getElementById("boscFlashCounter").textContent = `${boscCardIdx + 1} / ${BOSC_CARDS.length}`;
+      document.getElementById("boscFlashCat").textContent = c.cat;
+      document.getElementById("boscFlashQ").textContent = c.q;
+      document.getElementById("boscFlashA").textContent = c.a;
+      document.getElementById("boscFlashRef").textContent = c.ref;
+      document.getElementById("boscFlashAWrap").style.display = "none";
+      document.getElementById("boscFlashRevealBtn").style.display = "inline-block";
+    }
+
+    function revealBoscCard() {
+      document.getElementById("boscFlashAWrap").style.display = "block";
+      document.getElementById("boscFlashRevealBtn").style.display = "none";
+    }
+
+    function stepBoscCard(delta) {
+      boscCardIdx = (boscCardIdx + delta + BOSC_CARDS.length) % BOSC_CARDS.length;
+      renderBoscCard();
+    }
+
+    function rateBoscCard(isCorrect, conf) {
+      const c = BOSC_CARDS[boscCardIdx];
+      if (window.ManalabCore && c) {
+        const res = window.ManalabCore.recordReview("bosc", c.id, {
+          isCorrect,
+          confidence: conf,
+          title: c.q.slice(0, 44),
+          unit: c.cat
+        });
+        if (window.ManalabSuite) {
+          ManalabSuite.toast(`📅 SRS記録済（次回復習: ${res.intervalLabel}）`, isCorrect ? "success" : "warn");
+        }
+      }
+      if (isCorrect && c && c.id.startsWith("qa")) {
+        qaChecked[c.id] = true;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(qaChecked)); } catch (e) {}
+        renderQA();
+      }
+      stepBoscCard(1);
+    }
+
+    let boscSpeechTotal = 600;
+    let boscSpeechRem = 600;
+    let boscSpeechTimer = null;
+
+    function updateBoscSpeechUI() {
+      const m = Math.floor(boscSpeechRem / 60);
+      const s = boscSpeechRem % 60;
+      document.getElementById("boscSpeechDisplay").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const pct = Math.max(0, Math.round((boscSpeechRem / Math.max(1, boscSpeechTotal)) * 100));
+      const bar = document.getElementById("boscSpeechBar");
+      bar.style.width = `${pct}%`;
+      bar.style.background = pct <= 15 ? "#DC2626" : pct <= 35 ? "#D97706" : "#059669";
+      document.getElementById("boscSpeechStartBtn").textContent = boscSpeechTimer ? "⏸ 停止" : "▶ 開始";
+    }
+
+    function setBoscSpeech(mins) {
+      if (boscSpeechTimer) { clearInterval(boscSpeechTimer); boscSpeechTimer = null; }
+      boscSpeechTotal = mins * 60;
+      boscSpeechRem = mins * 60;
+      updateBoscSpeechUI();
+    }
+
+    function toggleBoscSpeech() {
+      if (boscSpeechTimer) {
+        clearInterval(boscSpeechTimer);
+        boscSpeechTimer = null;
+        updateBoscSpeechUI();
+        return;
+      }
+      if (boscSpeechRem <= 0) boscSpeechRem = boscSpeechTotal;
+      boscSpeechTimer = setInterval(() => {
+        boscSpeechRem = Math.max(0, boscSpeechRem - 1);
+        updateBoscSpeechUI();
+        if (boscSpeechRem === 0) {
+          clearInterval(boscSpeechTimer);
+          boscSpeechTimer = null;
+          updateBoscSpeechUI();
+          if (window.ManalabSuite) ManalabSuite.toast("🔔 発表リハーサル時間が終了しました！", "success");
+        }
+      }, 1000);
+      updateBoscSpeechUI();
+    }
+
+    function updateBoscAliasing() {
+      const dCm = Number(document.getElementById("boscMicD").value);
+      const dM = dCm / 100;
+      const c = 343;
+      const fMax = Math.round(c / (2 * dM));
+      document.getElementById("boscMicDV").textContent = `${dCm.toFixed(1)} cm`;
+      document.getElementById("boscFmaxVal").textContent = `${fMax.toLocaleString()} Hz (≈ ${(fMax / 1000).toFixed(1)} kHz)`;
+      document.getElementById("boscAliasHint").textContent =
+        Math.abs(dCm - 8) < 0.6
+          ? "★ 渡邉ら(2015)のC80フラーレンBoSCマイク（1辺 8cm）の実測条件！空間サンプリング上限は約2 kHz。"
+          : `波長 λ = ${(dCm * 2).toFixed(1)} cm 未満の高音域では空間エイリアシング誤差が増大します。`;
+    }
+
+    // 初期描画
+    renderQA();
+
+    /* =====================================================================
+       エクストラステージ：ゼミ発表・鋭い質問対策クイズ（全8問）
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const BOSC_EXTRA_QUESTIONS = [
+      {
+        id: "bosc-ex01",
+        tag: "伊勢(1997) 境界音場制御の理論根拠",
+        prompt: "境界音場制御（BoSC）が「領域を取り囲む閉曲面（境界）上の音圧と粒子速度（法線微分）さえ一致させれば、内部の3次元音場全体が完全に再現される」と主張できる数学的根拠は何か？",
+        choices: [
+          "キルヒホッフ・ヘルムホルツ積分方程式（境界条件から内部音場が一意に決まる波動理論）",
+          "Sabineの残響式（拡散音場のエネルギー保存則）",
+          "中心極限定理（独立確率変数の和の正規収束）",
+          "スネルの法則（媒質境界における音線の屈折角の公式）"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "Sabineの式は拡散音場の平均残響時間を求める統計式であり、3次元波面再現の根拠ではありません。",
+          2: "中心極限定理は統計学の定理であり、波動方程式とは無関係です。",
+          3: "スネルの法則は幾何音響の屈折法則であり、閉曲面からの3次元音場再現定理ではありません。"
+        },
+        explanation: "伊勢(1997)の原点となるのが波動方程式から導かれる「キルヒホッフ・ヘルムホルツ積分方程式」です。本来は閉曲面上の音圧と法線粒子速度から内部音場を求める式ですが、これを逆問題（制御点の音圧を一致させる逆システム）へ転換することで、領域外のスピーカ群で内部の3次元音場を再現できることを示しました。"
+      },
+      {
+        id: "bosc-ex02",
+        tag: "伊勢(1997) 固有周波数問題と回避策",
+        prompt: "境界上の音圧だけを制御する BoSC において、制御領域（閉空間）の「固有周波数（ディリクレ固有値）」付近で音場再現が大きく破綻する原因と、その実務的な回避策はどれか？",
+        choices: [
+          "固有周波数では境界上の音圧が0でも内部に定在波（非自明解）が存在できるため逆問題の一意性が崩れる。境界上だけでなく領域内部（中心等）にも制御マイクを配置することで固有モードを観測・抑制して回避する",
+          "固有周波数ではスピーカの電源が自動的に落ちるため、アンプを2倍にするだけで解決する",
+          "固有周波数は 20 kHz 以上にしか存在しないため、人間には全く聞こえず対策不要である",
+          "制御マイクの本数を1本に減らすと固有周波数問題は完全に消滅する"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "電気回路の問題ではなく、ヘルムホルツ方程式の境界値問題における解の非一意性（数学的性質）が原因です。",
+          2: "頭部サイズ（直径約 20〜30 cm）の制御領域では可聴域ど真ん中の数百Hz〜数kHzに多数の固有周波数が現れます。",
+          3: "マイクを減らすと空間分解能が落ちて3次元音場制御そのものが成り立ちません。"
+        },
+        explanation: "閉領域の境界（表面）だけにマイクを置くと、境界上でちょうど節（音圧=0）となる内部定在波を見逃してしまい、逆フィルタのゲインが発散します。そのため境界上に加えて内部にも制御点を設ける、または音圧と粒子速度の両方を制御する（あるいは多点最小二乗＋正則化）ことで固有周波数問題（Forbidden Frequency問題）を回避します。"
+      },
+      {
+        id: "bosc-ex03",
+        tag: "渡邉ら(2015) C80フラーレンマイクと空間エイリアシング",
+        prompt: "渡邉ら(2015)で用いられた C80 フラーレン型80ch BoSC マイク（マイク間隔 d ≈ 8 cm）において、空間サンプリング定理（d < λ/2）から決まる空間エイリアシングの上限周波数 f_max はおよそいくらか？",
+        choices: [
+          "約 2.1 kHz（c / 2d ≈ 343 / 0.16 ≈ 2144 Hz）",
+          "約 20 kHz（人間の可聴上限まで完全にエイリアシングなし）",
+          "約 100 Hz（低音域しか再現できない）",
+          "約 48 kHz（サンプリング周波数と常に一致する）"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "20 kHz の波長 λ は約 1.7 cm なので、エイリアシングを防ぐには間隔 0.85 cm 未満で数千本のマイクが必要になってしまいます。",
+          2: "100 Hz なら波長は約 3.4 m もあり、8 cm 間隔で十分余裕を持ってサンプリングできます。",
+          3: "48 kHz は時間方向のサンプリング周波数であり、空間エイリアシング上限はマイク間隔 d で決まります。"
+        },
+        explanation: "時間サンプリングのナイキスト定理と全く同様に、空間方向でも半波長（λ/2）より狭い間隔でマイクを置かないと空間折り返し（空間エイリアシング）が発生します。f_max = c / (2d) = 343 / (2 × 0.08) ≈ 2.1 kHz となり、これを超える高音域では波面再現誤差が増大するため、ゼミ発表でも必ず聞かれる鉄板の数値です！"
+      },
+      {
+        id: "bosc-ex04",
+        tag: "逆システム設計における正則化（Tikhonov正則化）",
+        prompt: "BoSC の逆フィルタ（逆システム）を最小二乗法で求める際に「正則化項 βI（Tikhonov正則化）」を導入する理由と、正則化パラメータ β のトレードオフとして正しいものはどれか？",
+        choices: [
+          "伝達関数行列の条件数が悪化（特異値が極小）したときの逆フィルタのゲイン発散・ノイズ増幅を防ぐため。β が小さすぎると発散し、大きすぎると音場再現精度が低下するトレードオフがある",
+          "β を無限大にするほど逆フィルタの精度が100%に近づく",
+          "正則化項を入れるとスピーカの本数を半分に減らせる",
+          "正則化は音声をMP3圧縮するためだけに使われる"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "β を大きくしすぎるとフィルタ出力エネルギーを抑え込む力が強くなりすぎて、元の目標音場を再現できなくなります。",
+          2: "正則化は逆行列計算の数値的安定化手法であり、スピーカ数を削減するものではありません。",
+          3: "音響逆問題（MINT / 最小二乗逆フィルタ）における安定化のための線形代数手法です。"
+        },
+        explanation: "実測した伝達関数行列 G には測定ノイズや固有周波数付近の小さな特異値が含まれます。そのまま (GᴴG)⁻¹ を計算するとフィルタ振幅が爆発し、スピーカ過負荷やノイズ増幅が起きます。(GᴴG + βI)⁻¹Gᴴ と正則化項 βI を加えることで、フィルタの安定性と再現精度のバランスを最適化します。"
+      },
+      {
+        id: "bosc-ex05",
+        tag: "渡邉ら(2015) 前方シフトによる遅延制御と因果律",
+        prompt: "渡邉ら(2015)のリアルタイム音場シミュレータにおいて、逆フィルタ設計や音響樽内での再現時に「前方シフト（モデリング遅延 / 遅延制御）」が必要になる物理的・信号処理的理由はどれか？",
+        choices: [
+          "音がスピーカから制御点へ到達する伝搬時間や逆フィルタの非因果成分（未来の入力が必要な成分）を、目標応答全体を一定時間シフトして因果的（リアルタイム計算可能）なフィルタにするため",
+          "演奏者にわざと1秒遅れた音を聞かせてテンポを落とすため",
+          "マイクの電池寿命を延ばすため",
+          "ホールの残響時間を強制的に2倍に引き伸ばすため"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "リアルタイム演奏支援では遅延は極力小さく抑える必要があり、テンポを落とすためではありません。",
+          2: "電力ではなく信号処理上の「因果律（Causality）」と伝搬時間整合のための手法です。",
+          3: "遅延制御は正確な残響時間（誤差 0.1 s 以内）と立ち上がりを再現するための設計です。"
+        },
+        explanation: "リアルタイムシステムでは「まだ起きていない未来の音」を先読みできません（因果律）。しかし理想的な逆システムには時間的に負の成分（非因果成分）が現れます。さらに音響樽の96chスピーカから受聴点への空間伝搬遅延もあるため、制御応答の遅延設計（前方シフト）を適切に行うことでリアルタイムかつ高精度な音場再現を達成しました。"
+      },
+      {
+        id: "bosc-ex06",
+        tag: "2015年システムの課題（音響フィードバック）",
+        prompt: "渡邉ら(2015)の従来システム [6] において、生楽器（バイオリンや声楽など）の演奏をリアルタイムに音場シミュレーションしようとした際に残されていた最大の課題は何か？",
+        choices: [
+          "音響樽の96chスピーカから再生された模擬残響音が演奏収録用マイクに回り込む「音響フィードバック」が発生するため、楽器に極めて近い近接指向性マイクを使わざるを得ず、自然な演奏の妨げや約 4 kHz 帯でのフィードバック誤差が残った",
+          "96chのスピーカが同時に音を出せないためモノラル再生しかできなかった",
+          "残響時間の再現誤差が 5 秒以上もあり全く使えなかった",
+          "コンピュータの処理速度が遅すぎて1時間後にしか音が出なかった"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "96ch音響樽システムはリアルタイム3次元音場再生に成功しており、残響時間誤差も 0.1 s 以内を達成しています。",
+          2: "残響時間誤差は 0.1 s 以内という高い再現精度を達成していました。",
+          3: "リアルタイム処理は実現していましたが、演奏収録マイクへの「音響フィードバック（回り込み）」が未解決の課題でした。"
+        },
+        explanation: "ここが2015年論文から2026年論文へ繋がる最重要ストーリーです！演奏者が気持ちよく演奏するにはマイクを楽器から離して壁面などに置きたいのですが、離すと96chスピーカの再生音がマイクに大きく回り込んでハウリングや音場劣化（フィードバック誤差）を起こしてしまいます。"
+      },
+      {
+        id: "bosc-ex07",
+        tag: "2026年発表論文：Null Space法の原理と強み",
+        prompt: "2026年発表論文が「壁面に1.45 m 離して置いた楽音用マイク」でもフィードバックを抑えつつ高精度な3次元音場再現を実現できた「Null Space（零空間）法」の核心メカニズムはどれか？",
+        choices: [
+          "スピーカから楽音用マイクへの伝達経路の零空間（出力がマイク位置でゼロになる自由度）へ BoSC 逆フィルタを直交射影して組み込むことで、リアルタイム実行時の計算負荷を増やさずに約 16.3 dB のフィードバック抑圧を両立した",
+          "楽音用マイクの電源を演奏中ずっとOFFにすることでフィードバックをゼロにした",
+          "演奏中にAIが毎ミリ秒ごとに96chすべての逆行列を再計算し続ける超重い処理を導入した",
+          "スピーカを1本だけにして残りの95本を撤去した"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "マイクをOFFにしたら生演奏の音を取り込んでホールの残響を付与することができません。",
+          2: "Null Space法は事前に逆システム（フィルタ係数）へ零空間制約を組み込んでおけるため、実行時の計算負荷を増やさないのが大きな強みです！",
+          3: "96chの多数スピーカという「余剰な自由度（冗長性）」があるからこそ、制御点での音場再現とマイク位置での音圧ゼロ（零空間）を同時に満たせます。"
+        },
+        explanation: "スピーカ数（96ch）が制御条件に対して持つ空間的自由度を活かし、「楽音用マイク位置への回り込み音圧＝0」となる零空間（Null Space）の中で BoSC 逆システムを最適設計します。これにより追加の適応エコーキャンセラのような実行時計算コストを増やさず、壁面設置（1.45 m 離隔）で 16.3 dB ものフィードバック抑圧を達成しました。"
+      },
+      {
+        id: "bosc-ex08",
+        tag: "研究系譜の総括（1997 → 2015 → 2026）",
+        prompt: "ゼミ発表の結論として、3つの論文（伊勢1997・渡邉ら2015・2026年論文）の学術的貢献の繋がりを最も的確に要約したものはどれか？",
+        choices: [
+          "伊勢(1997)が境界音場制御の理論基盤を確立し、渡邉ら(2015)が96ch音響樽と遅延制御でリアルタイム実装を実現し、2026年論文がNull Space法で残課題だった音響フィードバックを解決して『自由な生演奏×高精度3D音場再現』を完成させた",
+          "3つの論文はそれぞれ無関係な別の研究テーマであり、共通点はない",
+          "2026年論文は伊勢(1997)のBoSC理論を完全に否定し、ヘッドホン専用システムへ移行した",
+          "渡邉ら(2015)が理論のみを提案し、2026年論文で初めてスピーカを使った"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "1997（理論誕生）→ 2015（実装・従来システム[6]）→ 2026（フィードバック課題の突破）という一本の明確な研究系譜です。",
+          2: "2026年論文も伊勢(1997)の BoSC と渡邉ら(2015)の音響樽プラットフォームを土台に発展させた研究です。",
+          3: "渡邉ら(2015)がすでに96ch音響樽スピーカと80chフラーレンマイクによる実機システムを構築しています。"
+        },
+        explanation: "ゼミ発表の冒頭と結びでこの3ステップの系譜を語れれば、「なぜこの先行研究2本を選んだのか」「2026年論文の新規性はどこにあるのか」が聴衆に一発で伝わります！"
+      }
+    ];
+
+    let boscExState = {};
+    let boscExConf = {};
+    let boscExSrs = {};
+    let boscExStartedAt = Date.now();
+
+    function renderBoscExtra() {
+      const wrap = document.getElementById("boscExtraContainer");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      let okCnt = 0;
+
+      BOSC_EXTRA_QUESTIONS.forEach((q, idx) => {
+        const picked = boscExState[q.id];
+        const answered = picked !== undefined;
+        const ok = answered && picked === q.correctIndex;
+        if (ok) okCnt++;
+
+        const card = document.createElement("div");
+        card.className = "paper-card";
+        card.style.padding = "14px 16px";
+        card.style.borderRadius = "12px";
+        card.style.border = "1px solid var(--border-color)";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
+            <span style="font-size:0.74rem;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--amber-soft);color:#B45309;border:1px solid var(--amber-border);">EX 問${idx + 1} ・ ${escapeHtml(q.tag)}</span>
+            ${answered ? `<span style="font-size:0.78rem;font-weight:800;color:${ok ? "#059669" : "#DC2626"};">${ok ? "✓ 正解" : "✕ 不正解"}</span>` : ""}
+          </div>
+          <div style="font-weight:800;font-size:0.93rem;line-height:1.6;margin-bottom:10px;">${escapeHtml(q.prompt)}</div>
+          <div id="boscExAr_${q.id}" style="margin-bottom:9px;"></div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${q.choices.map((c, ci) => {
+              let cls = "choice-btn";
+              let st = "width:100%;text-align:left;padding:10px 12px;border-radius:9px;border:1.5px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary);font-family:inherit;font-size:0.86rem;font-weight:600;cursor:pointer;";
+              if (answered) {
+                if (ci === q.correctIndex) {
+                  cls += " is-correct correct";
+                  st = "width:100%;text-align:left;padding:10px 12px;border-radius:9px;border:2px solid #059669;background:#ECFDF5;color:#065F46;font-family:inherit;font-size:0.86rem;font-weight:800;cursor:default;";
+                } else if (ci === picked) {
+                  cls += " is-wrong wrong";
+                  st = "width:100%;text-align:left;padding:10px 12px;border-radius:9px;border:2px solid #DC2626;background:#FEF2F2;color:#991B1B;font-family:inherit;font-size:0.86rem;font-weight:800;cursor:default;";
+                } else {
+                  cls += " is-dimmed";
+                  st = "width:100%;text-align:left;padding:10px 12px;border-radius:9px;border:1.5px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary);font-family:inherit;font-size:0.86rem;font-weight:600;opacity:0.55;cursor:default;";
+                }
+              }
+              return `<button type="button" class="${cls}" style="${st}" ${answered ? "disabled" : ""} onclick="answerBoscExtra('${q.id}', ${ci})">(${ci + 1}) ${escapeHtml(c)}</button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div class="explain-box" style="margin-top:10px;padding:10px 12px;border-radius:9px;border:1px solid var(--blue-border);background:var(--blue-soft);font-size:0.83rem;line-height:1.65;">
+              ${!ok && q.wrongReasons && q.wrongReasons[picked] ? `<div style="margin-bottom:6px;"><strong>⚠️ 誤答ポイント：</strong>${escapeHtml(q.wrongReasons[picked])}</div>` : ""}
+              <div><strong>💡 なぜこの答えになるのか（解説）：</strong>${escapeHtml(q.explanation)}</div>
+              ${window.ManalabDiagrams ? window.ManalabDiagrams.getDiagramHtml("bosc", q.id, q.tag) : ""}
+            </div>
+            <div id="boscExPost_${q.id}" style="margin-top:8px;"></div>
+          ` : ""}
+        `;
+        wrap.appendChild(card);
+
+        if (window.ManalabSuite) {
+          const ar = document.getElementById(`boscExAr_${q.id}`);
+          if (ar) {
+            const bar = ManalabSuite.createActiveRecallBar({
+              subject: "bosc",
+              itemId: q.id,
+              title: q.tag,
+              unit: "extra",
+              initialConfidence: boscExConf[q.id] || "high",
+              onConfidenceChange: (conf) => { boscExConf[q.id] = conf; }
+            });
+            if (answered) bar.lockControls();
+            ar.appendChild(bar);
+          }
+          if (answered) {
+            const post = document.getElementById(`boscExPost_${q.id}`);
+            if (post) {
+              post.appendChild(ManalabSuite.createPostAnswerPanel({
+                subject: "bosc",
+                itemId: q.id,
+                title: q.tag,
+                unit: "extra",
+                isCorrect: ok,
+                srsResult: boscExSrs[q.id]
+              }));
+            }
+          }
+        }
+      });
+
+      const pill = document.getElementById("boscExtraPill");
+      if (pill) pill.textContent = `${okCnt} / ${BOSC_EXTRA_QUESTIONS.length} 問正解`;
+    }
+
+    function answerBoscExtra(qId, idx) {
+      if (boscExState[qId] !== undefined) return;
+      if (Object.keys(boscExState).length === 0) boscExStartedAt = Date.now();
+      boscExState[qId] = idx;
+      const q = BOSC_EXTRA_QUESTIONS.find((x) => x.id === qId);
+      const ok = !!(q && idx === q.correctIndex);
+      if (ok) {
+        qaChecked[qId] = true;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(qaChecked)); } catch (e) {}
+      }
+      if (q && window.ManalabCore) {
+        boscExSrs[qId] = window.ManalabCore.recordReview("bosc", qId, {
+          isCorrect: ok,
+          confidence: boscExConf[qId] || "high",
+          title: q.tag,
+          unit: "extra"
+        });
+      }
+      renderBoscExtra();
+      if (Object.keys(boscExState).length === BOSC_EXTRA_QUESTIONS.length) {
+        showBoscExtraResult();
+      }
+    }
+
+    function showBoscExtraResult() {
+      const box = document.getElementById("boscExtraResultBox");
+      if (!box || !window.ManalabSuite || typeof window.ManalabSuite.renderExamResult !== "function") return;
+      box.style.display = "block";
+      const items = BOSC_EXTRA_QUESTIONS.map((q, idx) => {
+        const picked = boscExState[q.id];
+        const answered = picked !== undefined;
+        const ok = answered && picked === q.correctIndex;
+        return {
+          id: q.id,
+          number: idx + 1,
+          isCorrect: ok,
+          unanswered: !answered,
+          tag: q.tag,
+          statusTag: boscExSrs[q.id] ? boscExSrs[q.id].statusTag : "",
+          prompt: q.prompt,
+          userAnswer: answered ? `(${picked + 1}) ${q.choices[picked]}` : "（未回答）",
+          correctAnswer: `(${q.correctIndex + 1}) ${q.choices[q.correctIndex]}`,
+          wrongReason: !ok && answered && q.wrongReasons ? (q.wrongReasons[picked] || "") : "",
+          explanation: q.explanation
+        };
+      });
+      const correct = items.filter((i) => i.isCorrect).length;
+      const durationSec = Math.max(1, Math.round((Date.now() - boscExStartedAt) / 1000));
+      window.ManalabSuite.renderExamResult(box, {
+        subject: "bosc",
+        modeLabel: "🌟 BoSC エクストラ：ゼミ発表 鋭い質問対策（8問）",
+        total: items.length,
+        correct,
+        durationSec,
+        actions: [
+          { label: "🔄 クイズをリセットして再挑戦", variant: "primary", onClick: resetBoscExtra }
+        ],
+        items
+      });
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetBoscExtra() {
+      boscExState = {};
+      boscExConf = {};
+      boscExSrs = {};
+      boscExStartedAt = Date.now();
+      const box = document.getElementById("boscExtraResultBox");
+      if (box) { box.style.display = "none"; box.innerHTML = ""; }
+      renderBoscExtra();
+    }
+
+    renderBoscExtra();
+    renderGlossary();
+    applyFilters();
+    renderBoscCard();
+    updateBoscSpeechUI();
+    updateBoscAliasing();
+
+    if (new URLSearchParams(window.location.search).get("mode") === "rehearsal") {
+      setTimeout(() => {
+        const el = document.getElementById("boscRehearsalStudio");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    }
+  </script>
+</body>
+</html>

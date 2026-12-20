@@ -1,0 +1,3865 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#0A1E3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MANALAB" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <title>音響工学応用 期末試験対策 問題集＆解説集 | MANALAB</title>
+  <style>
+    /* =====================================================================
+       0. MANALAB 共通トップナビゲーション
+       ===================================================================== */
+    .hub-topbar {
+      background-color: #0A1E3D;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .hub-topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .hub-brand:hover {
+      color: #C4B5FD;
+      text-decoration: none;
+    }
+
+    .hub-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hub-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #CBD5E1;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .hub-nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .hub-nav-link.active {
+      background-color: rgba(124, 58, 237, 0.45);
+      border: 1px solid rgba(196, 181, 253, 0.65);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       1. デザインシステム（アコースティック・ロイヤルバイオレット基調）
+       ===================================================================== */
+    :root {
+      --bg-page: #F6F5FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFEDF8;
+      --violet-dark: #2E1065;
+      --violet-main: #4C1D95;
+      --violet-accent: #7C3AED;
+      --violet-soft: #F5F3FF;
+      --violet-border: #DDD6FE;
+      --blue-accent: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --amber-accent: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red-accent: #DC2626;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --green-accent: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #E2DFF0;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 2px 6px rgba(46, 16, 101, 0.05);
+      --shadow-md: 0 8px 22px rgba(46, 16, 101, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: var(--font-sans);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       2. ヘッダー & メインタブバー
+       ===================================================================== */
+    .site-header {
+      background: linear-gradient(135deg, var(--violet-dark) 0%, var(--violet-main) 58%, #6D28D9 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid #A78BFA;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: #EDE9FE;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #F5F3FF;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .print-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* 3大モードタブバー */
+    .mode-tabbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tabbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-tab {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      border-color: var(--violet-accent);
+      color: var(--violet-main);
+      background: var(--violet-soft);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--violet-main), var(--violet-accent));
+      border-color: var(--violet-main);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
+    }
+
+    .exam-date-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--violet-main);
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+
+    /* =====================================================================
+       3. 共通コンポーネント
+       ===================================================================== */
+    .container {
+      max-width: 1180px;
+      width: 100%;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card-accent {
+      border-top: 4px solid var(--violet-accent);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: "";
+      width: 5px;
+      height: 19px;
+      border-radius: 99px;
+      background: var(--violet-accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .callout.violet {
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      color: var(--violet-dark);
+    }
+
+    .callout.amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #78350F;
+    }
+
+    .callout.red {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: #7F1D1D;
+    }
+
+    .callout.green {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #064E3B;
+    }
+
+    .callout-head {
+      display: block;
+      font-weight: 800;
+      font-size: 0.84rem;
+      margin-bottom: 5px;
+    }
+
+    .math-block {
+      background: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--violet-accent);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin: 10px 0;
+      font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+      font-size: 1.06rem;
+      color: #0F172A;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    .math-note {
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet-main), var(--violet-accent));
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-danger-soft {
+      background: var(--red-soft);
+      color: #B91C1C;
+      border-color: var(--red-border);
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #FEE2E2;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--red-accent);
+    }
+
+    /* =====================================================================
+       4. タブ1：期末大問1 完全攻略（ブロック図・チェックリスト・模範解答）
+       ===================================================================== */
+    .exam-info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .info-tile {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .info-tile-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .info-tile-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+      margin-top: 2px;
+    }
+
+    .diagram-box {
+      background: #FAFAF9;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      display: block;
+    }
+
+    /* 7大採点ポイント チェックリスト */
+    .rubric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rubric-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .rubric-item.checked {
+      border-color: var(--green-border);
+      background: #F6FEF9;
+    }
+
+    .rubric-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green-accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rubric-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rubric-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .rubric-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+    }
+
+    .rubric-item.checked .rubric-title {
+      color: var(--green-accent);
+    }
+
+    .rubric-pts {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--violet-main);
+      border: 1px solid var(--violet-border);
+    }
+
+    .rubric-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .rubric-kw {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--violet-main);
+      font-weight: 700;
+    }
+
+    /* 模範解答ブロック */
+    .model-essay {
+      background: #FCFCFF;
+      border: 1.5px solid var(--violet-border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: var(--text-primary);
+    }
+
+    .model-essay h4 {
+      margin: 18px 0 6px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--violet-main);
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--violet-border);
+    }
+
+    .model-essay h4:first-child {
+      margin-top: 0;
+    }
+
+    .model-essay p, .model-essay ul {
+      margin: 0 0 10px;
+    }
+
+    .model-essay ul {
+      padding-left: 20px;
+    }
+
+    /* =====================================================================
+       5. タブ2：確認テスト問題集（単元カード・クイズ・誤答詳細解説）
+       ===================================================================== */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+      line-height: 1.2;
+    }
+
+    .kpi-val.accent-violet { color: var(--violet-accent); }
+    .kpi-val.accent-green { color: var(--green-accent); }
+    .kpi-val.accent-red { color: var(--red-accent); }
+
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .action-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .action-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .unit-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--violet-accent);
+    }
+
+    .unit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .unit-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+      line-height: 1.4;
+    }
+
+    .unit-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      color: var(--violet-main);
+      white-space: nowrap;
+    }
+
+    .unit-badge.done {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-accent);
+    }
+
+    .unit-desc {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .progress-track {
+      height: 7px;
+      width: 100%;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--violet-main), var(--violet-accent));
+      transition: width 0.35s ease;
+    }
+
+    .unit-footer {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .unit-source {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* クイズ画面 */
+    .quiz-shell {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .quiz-topbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quiz-mode-label {
+      font-weight: 800;
+      color: var(--violet-dark);
+      font-size: 0.96rem;
+    }
+
+    .quiz-counter {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--violet-accent);
+    }
+
+    .question-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--violet-accent);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      color: var(--violet-main);
+    }
+
+    .q-source {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .q-prompt {
+      margin: 0 0 16px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .q-extra-box {
+      margin: 0 0 18px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+
+    .q-code {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #0F172A;
+      margin: 0;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--violet-accent);
+      background: var(--violet-soft);
+      transform: translateX(2px);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--violet-dark);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .choice-btn.is-correct {
+      border-color: var(--green-accent);
+      background: var(--green-soft);
+      color: #064E3B;
+      font-weight: 700;
+    }
+
+    .choice-btn.is-correct .choice-num {
+      background: var(--green-accent);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-wrong {
+      border-color: var(--red-accent);
+      background: var(--red-soft);
+      color: #7F1D1D;
+    }
+
+    .choice-btn.is-wrong .choice-num {
+      background: var(--red-accent);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    /* 誤答詳細解説パネル */
+    .feedback-panel {
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      background: #FFFFFF;
+    }
+
+    .feedback-panel.correct { border: 2px solid var(--green-accent); }
+    .feedback-panel.wrong { border: 2px solid var(--red-accent); }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .fb-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .feedback-panel.correct .fb-title { color: #047857; }
+    .feedback-panel.wrong .fb-title { color: #B91C1C; }
+
+    .fb-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .feedback-panel.correct .fb-badge {
+      background: var(--green-soft);
+      color: #065F46;
+      border: 1px solid var(--green-border);
+    }
+
+    .feedback-panel.wrong .fb-badge {
+      background: var(--red-soft);
+      color: #991B1B;
+      border: 1px solid var(--red-border);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .compare-box {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .compare-box.yours {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: #7F1D1D;
+    }
+
+    .compare-box.answer {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #064E3B;
+    }
+
+    .compare-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .wrong-reason-box {
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-left: 4px solid #EA580C;
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #7C2D12;
+      line-height: 1.72;
+    }
+
+    .wrong-reason-box strong.box-head {
+      display: block;
+      font-size: 0.82rem;
+      color: #C2410C;
+      margin-bottom: 4px;
+    }
+
+    .explain-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--violet-accent);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .explain-box strong.box-head {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--violet-main);
+      margin-bottom: 5px;
+    }
+
+    .keypoint-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: #78350F;
+      line-height: 1.65;
+    }
+
+    .result-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--violet-accent);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    .result-score-big {
+      font-family: var(--font-mono);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+      margin: 6px 0;
+    }
+
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--red-border);
+      border-left: 5px solid var(--red-accent);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =====================================================================
+       6. タブ3：重要公式・用語解説集
+       ===================================================================== */
+    .ref-search-bar {
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 460px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--violet-accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .ref-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ref-term {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--violet-dark);
+    }
+
+    .ref-week {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--violet-soft);
+      color: var(--violet-main);
+      white-space: nowrap;
+    }
+
+    .ref-formula {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      background: #F8FAFC;
+      border-left: 3px solid var(--violet-accent);
+      padding: 6px 10px;
+      margin: 6px 0 8px;
+      border-radius: 4px;
+      color: #0F172A;
+      transition: all 0.15s ease;
+    }
+
+    body.ac-redsheet .ref-formula {
+      background: #DC2626;
+      color: transparent;
+      border-left-color: #991B1B;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body.ac-redsheet .ref-formula.revealed {
+      background: #ECFDF5;
+      color: #064E3B;
+      border-left-color: #10B981;
+    }
+
+    .ac-reward-cta {
+      background: linear-gradient(135deg, #2E1065 0%, #6D28D9 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .ac-reward-cta h3 { margin: 0 0 4px; font-size: 1.06rem; font-weight: 800; }
+    .ac-reward-cta p { margin: 0; font-size: 0.85rem; color: #EDE9FE; }
+
+    .redsheet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.8px solid #DC2626;
+      background: #FFFFFF;
+      color: #B91C1C;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .redsheet-btn.active {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .ref-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .site-footer {
+      background: #0A1E3D;
+      color: #94A3B8;
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      border-top: 3px solid #1E4079;
+    }
+
+    .site-footer strong { color: #E2E8F0; }
+
+    /* レスポンシブ */
+    @media (max-width: 900px) {
+      .exam-info-grid, .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .unit-grid, .ref-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .card, .question-card, .feedback-panel { padding: 18px 16px; }
+    }
+
+    /* 紙媒体持ち込み印刷用スタイル（期末試験は紙資料持ち込み可！） */
+    @media print {
+      .hub-topbar, .mode-tabbar, .print-btn, .site-footer, .rubric-check, .ref-search-bar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+        font-size: 11pt;
+        line-height: 1.55;
+      }
+      .site-header {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000 !important;
+      }
+      .brand-sub, .meta-pill { color: #333333 !important; }
+      .card, .model-essay, .ref-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        border-color: #94A3B8 !important;
+      }
+      .diagram-box svg {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      .ac-lab-card, .mls-ar-bar, .mls-post-box { display: none !important; }
+    }
+
+    /* ===== MANALAB v2.1 強化UI ===== */
+    .choice-btn.is-eliminated {
+      opacity: 0.32;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+    .ac-lab-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--violet-accent);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ac-lab-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .ac-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      margin: 6px 0;
+    }
+    .ac-slider-row input[type="range"] { flex: 1; accent-color: #7C3AED; }
+    .ac-preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ac-preset-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--violet-dark);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ac-preset-btn:hover { background: var(--violet-soft); border-color: var(--violet-accent); }
+    .ac-metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .ac-metric-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 0.72rem;
+    }
+    .ac-metric-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      color: var(--violet-dark);
+    }
+    .meta-result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 16px;
+    }
+    .meta-res-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+    }
+    @media (max-width: 820px) {
+      .ac-lab-grid { grid-template-columns: 1fr; }
+      .ac-metric-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MANALAB 共通トップナビゲーション -->
+  <nav class="hub-topbar" aria-label="MANALABナビゲーション">
+    <div class="hub-topbar-inner">
+      <a href="../index.html" class="hub-brand">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>MANALAB</span>
+      </a>
+      <div class="hub-nav-links">
+        <a href="../index.html" class="hub-nav-link">ホーム</a>
+        <a href="../review-studio.html" class="hub-nav-link">🧠 復習スタジオ</a>
+        <a href="../bosc-portal/index.html" class="hub-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.2" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          BoSC 参考文献
+        </a>
+        <a href="../db-quest/index.html?from=portal" class="hub-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2" aria-hidden="true">
+            <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"></polyline>
+            <line x1="13" y1="19" x2="19" y2="13"></line>
+            <line x1="16" y1="16" x2="20" y2="20"></line>
+            <line x1="19" y1="21" x2="21" y2="19"></line>
+          </svg>
+          DB工学クエスト
+        </a>
+        <a href="../dm-quiz/index.html" class="hub-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          データマイニング問題集
+        </a>
+        <span class="hub-nav-link active" aria-current="page">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2.2" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          音響工学応用
+        </span>
+        <a href="../physics-10-11/index.html" class="hub-nav-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.2"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"></ellipse>
+          </svg>
+          物理の世界と先端技術
+        </a>
+        <a href="../card-quiz/index.html" class="hub-nav-link">🃏 カード名当てクイズ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DDD6FE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">音響工学応用 期末試験対策 問題集＆解説集</h1>
+          <p class="brand-sub">第1〜11週講義資料・残響設計レポート（1万人扇形ホール）・期末予想問題 S評価完全攻略</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="meta-pill">記述大問1完全対策</span>
+        <span class="meta-pill">確認テスト全42問（EX含）</span>
+        <button type="button" class="print-btn" onclick="window.print()" title="紙媒体持ち込み用に印刷・PDF保存">
+          🖨️ 持ち込み用に印刷/PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3大モード切替タブ -->
+  <div class="mode-tabbar">
+    <div class="mode-tabbar-inner">
+      <div class="mode-tabs" role="tablist" aria-label="学習モード切替">
+        <button id="tabBtnEssay" class="mode-tab active" type="button" role="tab" onclick="switchMainTab('essay')">
+          🏆 期末大問1 完全攻略（記述＆模範解答）
+        </button>
+        <button id="tabBtnQuiz" class="mode-tab" type="button" role="tab" onclick="switchMainTab('quiz')">
+          📝 分野別 確認問題集（全42問）
+        </button>
+        <button id="tabBtnRef" class="mode-tab" type="button" role="tab" onclick="switchMainTab('ref')">
+          📚 重要公式・用語解説集
+        </button>
+      </div>
+      <span class="exam-date-badge">期末試験 12/21 11:00-12:00 / 紙資料持込可</span>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ===================================================================
+         TAB 1: 期末試験 大問1 完全攻略（記述対策＆模範解答＆ブロック図）
+         =================================================================== -->
+    <div id="panelEssay">
+      <!-- 試験実施概要 -->
+      <section class="exam-info-grid" aria-label="期末試験情報">
+        <div class="info-tile">
+          <div class="info-tile-label">試験日時</div>
+          <div class="info-tile-val">12/21 (月) 11:00–12:00</div>
+        </div>
+        <div class="info-tile">
+          <div class="info-tile-label">出題形式</div>
+          <div class="info-tile-val">記述式（大問1問予定）</div>
+        </div>
+        <div class="info-tile">
+          <div class="info-tile-label">持ち込み可能</div>
+          <div class="info-tile-val" style="color:var(--green-accent);">紙媒体（書籍・ノート・資料）</div>
+        </div>
+        <div class="info-tile">
+          <div class="info-tile-label">持ち込み不可</div>
+          <div class="info-tile-val" style="color:var(--red-accent);">PC・iPad・スマホ等通信機器</div>
+        </div>
+      </section>
+
+      <!-- 予想問題原文 -->
+      <section class="card card-accent">
+        <h2 class="card-title">期末試験 予想問題（第11週のポイント_増補版 p.2 より）</h2>
+        <div class="callout violet" style="margin-bottom:14px;">
+          <span class="callout-head">📌 問題文</span>
+          みなさんが中間レポート課題で設計したコンサートホールでライブ演奏が行われます。しかし、会場には定員があり、全世界の人が同時に聴くことはできません。<strong>世界中で、現地と全く同じ音をリアルタイムで聴くことを実現するにはどのようなシステム、データ、技術を用いて、どのように信号処理をすればよいでしょうか。ブロックダイアグラムなどの図、式、文章などを用いて具体的に説明してください。</strong>
+        </div>
+        <div class="callout red" style="margin-bottom:0;">
+          <span class="callout-head">⚠️ 絶対にやってはいけない最大の減点トラップ！</span>
+          「ホール客席に<strong>ダミーヘッド（バイノーラルマイク）を置いて録音・配信する</strong>」と書くのは <strong>NG（大幅減点）</strong>！<br />
+          理由：ダミーヘッドで収録した音にはすでに「ダミーヘッドのHRTF」が焼き込まれており、<strong>HRTFの個人差から抜け出せない</strong>ため、世界中の受聴者に前後誤判定・音像の上昇・頭内定位が発生し「現地と全く同じ音」が再現できません。必ず<strong>会場側では「ドライ音源＋各反射音の到来方向・RIR」を扱い、受聴者側（自宅側）で「本人の個人化HRTF」を畳み込む構成</strong>にします！
+        </div>
+      </section>
+
+      <!-- ブロックダイアグラム＆必須数式 -->
+      <section class="card">
+        <h2 class="card-title">そのまま答案に描ける！システム構成ブロックダイアグラム ＆ 必須数式</h2>
+        <div class="diagram-box">
+          <svg viewBox="0 0 920 340" role="img" aria-label="リアルタイム3Dライブ音響配信システムのブロックダイアグラム">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4C1D95" />
+              </marker>
+            </defs>
+
+            <!-- ゾーン枠 -->
+            <rect x="10" y="12" width="295" height="316" rx="12" fill="#F5F3FF" stroke="#A78BFA" stroke-width="1.8" stroke-dasharray="6 4" />
+            <text x="157" y="34" text-anchor="middle" fill="#4C1D95" font-size="13" font-weight="bold">【会場側（送信側）】1万人扇形ホール</text>
+
+            <rect x="322" y="12" width="120" height="316" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8" stroke-dasharray="6 4" />
+            <text x="382" y="34" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="bold">【配信・通信】</text>
+
+            <rect x="458" y="12" width="452" height="316" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8" stroke-dasharray="6 4" />
+            <text x="684" y="34" text-anchor="middle" fill="#065F46" font-size="13" font-weight="bold">【受聴者側（自宅・再生側）】個人化リアルタイムBRIR合成</text>
+
+            <!-- 会場側ブロック1: ドライ音源 -->
+            <rect x="28" y="58" width="258" height="72" rx="8" fill="#FFFFFF" stroke="#4C1D95" stroke-width="1.8" />
+            <text x="157" y="81" text-anchor="middle" fill="#2E1065" font-size="12.5" font-weight="bold">① ドライ音源収録 s(t), S(ω)</text>
+            <text x="157" y="100" text-anchor="middle" fill="#475569" font-size="10.5">近接指向性マイク／ライン出力で</text>
+            <text x="157" y="116" text-anchor="middle" fill="#475569" font-size="10.5">残響を含まない演奏音のみを収録</text>
+
+            <!-- 会場側ブロック2: 空間インパルス応答＋入射方向 -->
+            <rect x="28" y="156" width="258" height="148" rx="8" fill="#FFFFFF" stroke="#4C1D95" stroke-width="1.8" />
+            <text x="157" y="179" text-anchor="middle" fill="#2E1065" font-size="12.5" font-weight="bold">② 空間情報 rir_k(t) ＋ 到来方向(α_k, β_k)</text>
+            <text x="157" y="199" text-anchor="middle" fill="#475569" font-size="10.5">直接音 (k=0) ＋ 各反射音 (k=1…N)</text>
+            <rect x="40" y="212" width="234" height="78" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+            <text x="157" y="230" text-anchor="middle" fill="#4C1D95" font-size="10.5" font-weight="bold">入射方向＆RIRの事前取得法：</text>
+            <text x="157" y="247" text-anchor="middle" fill="#334155" font-size="10">・幾何音響シミュレーション(虚像法/音線法)</text>
+            <text x="157" y="263" text-anchor="middle" fill="#334155" font-size="10">・実測：近接4点法（高精度な方向推定）</text>
+            <text x="157" y="279" text-anchor="middle" fill="#991B1B" font-size="9.5">※ダミーヘッド収録は個人差固定のためNG</text>
+
+            <!-- ネットワーク配信 -->
+            <rect x="336" y="72" width="92" height="44" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6" />
+            <text x="382" y="91" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold">低遅延</text>
+            <text x="382" y="106" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="bold">ライブ配信</text>
+
+            <rect x="336" y="198" width="92" height="60" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6" />
+            <text x="382" y="218" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold">ホール音響データ</text>
+            <text x="382" y="233" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="bold">事前配信</text>
+            <text x="382" y="248" text-anchor="middle" fill="#1E40AF" font-size="9">(希望座席別)</text>
+
+            <!-- 矢印：会場→配信→受聴者 -->
+            <line x1="286" y1="94" x2="333" y2="94" stroke="#4C1D95" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="428" y1="94" x2="473" y2="94" stroke="#4C1D95" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="286" y1="228" x2="333" y2="228" stroke="#4C1D95" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="428" y1="228" x2="473" y2="228" stroke="#4C1D95" stroke-width="2" marker-end="url(#arrow)" />
+
+            <!-- 受聴者側ブロック1: RIR畳み込み / 反射音分岐 -->
+            <rect x="476" y="64" width="126" height="90" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+            <text x="539" y="88" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="bold">各到来音生成</text>
+            <text x="539" y="106" text-anchor="middle" fill="#334155" font-size="10">直接音: s * rir_0</text>
+            <text x="539" y="122" text-anchor="middle" fill="#334155" font-size="10">反射1: s * rir_1</text>
+            <text x="539" y="138" text-anchor="middle" fill="#334155" font-size="10">… 反射N: s * rir_N</text>
+
+            <!-- 受聴者側ブロック2: 個人化HRTF DB + ヘッドトラッキング -->
+            <rect x="476" y="182" width="234" height="122" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" />
+            <text x="593" y="203" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="bold">③ 本人の個人化 HRTF / hrir_{l,r}(α, β)</text>
+            <text x="593" y="221" text-anchor="middle" fill="#78350F" font-size="10">受聴者ごとに事前生成（耳介形状推定・</text>
+            <text x="593" y="236" text-anchor="middle" fill="#78350F" font-size="10">周波数スケーリング・PCA・PNP試聴モデル等）</text>
+            <rect x="488" y="248" width="210" height="44" rx="6" fill="#FFFFFF" stroke="#F59E0B" />
+            <text x="593" y="266" text-anchor="middle" fill="#B45309" font-size="10" font-weight="bold">+ ヘッドトラッキング（IMU/ジャイロ）</text>
+            <text x="593" y="282" text-anchor="middle" fill="#78350F" font-size="9.5">頭部回転に応じ入射角(α_k,β_k)を動的更新</text>
+
+            <!-- 受聴者側ブロック3: BRIR畳み込み＆左右加算 -->
+            <rect x="626" y="64" width="114" height="90" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+            <text x="683" y="88" text-anchor="middle" fill="#065F46" font-size="11" font-weight="bold">方向別HRIR</text>
+            <text x="683" y="105" text-anchor="middle" fill="#065F46" font-size="11" font-weight="bold">畳み込み＆加算</text>
+            <text x="683" y="124" text-anchor="middle" fill="#334155" font-size="10">左右耳別に合成</text>
+            <text x="683" y="140" text-anchor="middle" fill="#2563EB" font-size="9.5" font-weight="bold">(FFT高速畳み込み)</text>
+
+            <!-- 矢印：到来音→HRIR合成、個人化HRTF→HRIR合成 -->
+            <line x1="602" y1="109" x2="623" y2="109" stroke="#4C1D95" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="683" y1="182" x2="683" y2="157" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)" />
+
+            <!-- 受聴者側ブロック4: ヘッドホン補正 g(t) -->
+            <rect x="766" y="64" width="128" height="90" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+            <text x="830" y="88" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="bold">④ ヘッドホン補正</text>
+            <text x="830" y="106" text-anchor="middle" fill="#334155" font-size="10.5">g(t), G(ω)</text>
+            <text x="830" y="124" text-anchor="middle" fill="#475569" font-size="9.5">ヘッドホン＋外耳道</text>
+            <text x="830" y="139" text-anchor="middle" fill="#475569" font-size="9.5">伝達特性の逆フィルタ</text>
+
+            <line x1="740" y1="109" x2="763" y2="109" stroke="#4C1D95" stroke-width="2" marker-end="url(#arrow)" />
+
+            <!-- 出力：両耳入力信号 -->
+            <rect x="736" y="200" width="158" height="90" rx="10" fill="#2E1065" stroke="#A78BFA" stroke-width="2" />
+            <text x="815" y="226" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">🎧 両耳入力信号</text>
+            <text x="815" y="247" text-anchor="middle" fill="#DDD6FE" font-size="12" font-family="Times New Roman, serif" font-weight="bold">p_l,r(t) / P_l,r(ω)</text>
+            <text x="815" y="268" text-anchor="middle" fill="#C4B5FD" font-size="10">左右外耳道入口へ正確に</text>
+            <text x="815" y="282" text-anchor="middle" fill="#C4B5FD" font-size="10">届き、現地と同等の3D音像!</text>
+
+            <line x1="830" y1="154" x2="830" y2="197" stroke="#4C1D95" stroke-width="2" marker-end="url(#arrow)" />
+          </svg>
+        </div>
+
+        <div class="math-block">
+          <div><strong>【時間領域（基本式）】</strong>&nbsp; <i>p</i><sub>l,r</sub>(<i>t</i>) = <i>s</i>(<i>t</i>) ∗ <i>rir</i>(<i>t</i>) ∗ <i>hrir</i>(<i>t</i>) ∗ <i>g</i>(<i>t</i>) &nbsp;&nbsp;（厳密展開：<i>p</i><sub>l,r</sub>(<i>t</i>) = ∑<sub><i>k</i>=0</sub><sup><i>N</i></sup> <i>s</i>(<i>t</i>) ∗ <i>rir</i><sub><i>k</i></sub>(<i>t</i>) ∗ <i>hrir</i><sub>l,r</sub>(<i>t</i>; <i>α</i><sub><i>k</i></sub>, <i>β</i><sub><i>k</i></sub>) ∗ <i>g</i><sub>l,r</sub>(<i>t</i>)）</div>
+          <div><strong>【周波数領域（高速計算）】</strong>&nbsp; <i>P</i><sub>l,r</sub>(<i>ω</i>) = <i>S</i>(<i>ω</i>) × <i>RTF</i>(<i>ω</i>) × <i>HRTF</i>(<i>ω</i>) × <i>G</i>(<i>ω</i>) &nbsp;&nbsp;（厳密展開：<i>P</i><sub>l,r</sub>(<i>ω</i>) = ∑<sub><i>k</i>=0</sub><sup><i>N</i></sup> <i>S</i>(<i>ω</i>) × <i>RTF</i><sub><i>k</i></sub>(<i>ω</i>) × <i>HRTF</i><sub>l,r</sub>(<i>ω</i>; <i>α</i><sub><i>k</i></sub>, <i>β</i><sub><i>k</i></sub>) × <i>G</i><sub>l,r</sub>(<i>ω</i>)）</div>
+          <div class="math-note">
+            ① <strong>s(t), S(ω)</strong>：演奏されるドライ音源信号 ／
+            ② <strong>rir(t), RTF(ω)</strong>：空間（ホール）インパルス応答・空間伝達関数 ／
+            ③ <strong>hrir(t), HRTF(ω)</strong>：受聴者本人の方向別 頭部インパルス応答・頭部伝達関数（側方角 α<sub>k</sub>, 上昇角 β<sub>k</sub> に依存） ／
+            ④ <strong>g(t), G(ω)</strong>：ヘッドホン補正のインパルス応答・伝達関数（∗ は畳込み積分、× は複素乗算）。なお、直接音・全反射音に対応する <i>hrir</i><sub><i>k</i></sub> を畳み込んで左右耳ごとに合成したものが<strong>両耳空間インパルス応答（BRIR）</strong>。
+          </div>
+        </div>
+      </section>
+
+      <!-- S評価 7大採点ポイント チェックリスト -->
+      <section class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <h2 class="card-title" style="margin:0;">S評価を狙う！答案の7大採点ポイント・チェックリスト</h2>
+          <span id="rubricProgressBadge" class="unit-badge">理解チェック：0 / 7</span>
+        </div>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--text-secondary);">
+          以下の7要素を答案にバランスよく盛り込むことで、前半（室内音響・予測手法）から後半（HRTF・個人化・3次元再生）までの全講義理解をアピールできます。確認した項目にチェックを入れてください（自動保存）。
+        </p>
+        <div id="rubricList" class="rubric-list"></div>
+      </section>
+
+      <!-- 完全模範解答例（中間レポート 1万人扇形ホール統合版） -->
+      <section class="card">
+        <h2 class="card-title">S評価レベル 記述模範解答例（中間レポート「1万人扇形ホール」具体例入り）</h2>
+        <div class="model-essay">
+          <h4>1. 基本方針：なぜ現場でのダミーヘッド収録ではなく「両耳入力信号のリアルタイム合成」か</h4>
+          <p>
+            現地（中間レポートで設計した収容人数10,000人・開き角90°扇形・室容積 <i>V</i> = 64,000 m³・全表面積 <i>S</i> = 17,200 m²・目標残響時間 0.75 s の多目的ホール）と全く同じ3次元音像を世界中の受聴者にリアルタイムで届けるには、<strong>受聴者の左右の外耳道入口における両耳入力信号 <i>p</i><sub>l,r</sub>(<i>t</i>) を再現する</strong>必要がある（3D音響の定義）。
+          </p>
+          <p>
+            ここで、会場の客席にダミーヘッドを設置してバイノーラル録音・配信する方法は適切ではない。なぜなら、頭部伝達関数（HRTF）には受聴者の頭部・耳介形状による大きな<strong>個人差</strong>があり、ダミーヘッド（標準HRTF）を含んだ音を現場で収録すると個人差から抜け出せず、他人のHRTFを聴く受聴者には<strong>①前後誤判定、②音像の上昇、③頭内定位</strong>が生じてしまうためである。したがって、<strong>会場側では残響・HRTFを含まないドライ音源信号とホールの空間情報（各入射音の遅延・減衰・到来方向）を取得・配信し、受聴者側（自宅）で本人の個人化HRTFを畳み込む構成</strong>とする。
+          </p>
+
+          <h4>2. 信号処理の定式化とシステム構成（ブロックダイアグラム）</h4>
+          <p>
+            ホール内の特定の座席に到達する直接音（<i>k</i> = 0）および多数の反射音（<i>k</i> = 1, …, <i>N</i>）それぞれに対して、その入射方向（耳軸座標系における側方角 <i>α</i><sub><i>k</i></sub>, 上昇角 <i>β</i><sub><i>k</i></sub>）に対応する受聴者本人の頭部インパルス応答 <i>hrir</i><sub>l,r</sub>(<i>t</i>; <i>α</i><sub><i>k</i></sub>, <i>β</i><sub><i>k</i></sub>) を畳み込み、左右耳ごとに合成して両耳空間インパルス応答（BRIR）を構成する。さらに再生用ヘッドホンの補正フィルタ <i>g</i><sub>l,r</sub>(<i>t</i>) を畳み込むことで、両耳入力信号は以下の式で合成される。
+          </p>
+          <ul>
+            <li><strong>時間領域</strong>：<i>p</i><sub>l,r</sub>(<i>t</i>) = <i>s</i>(<i>t</i>) ∗ <i>rir</i>(<i>t</i>) ∗ <i>hrir</i>(<i>t</i>) ∗ <i>g</i>(<i>t</i>) ＝ ∑<sub><i>k</i>=0</sub><sup><i>N</i></sup> <i>s</i>(<i>t</i>) ∗ <i>rir</i><sub><i>k</i></sub>(<i>t</i>) ∗ <i>hrir</i><sub>l,r</sub>(<i>t</i>; <i>α</i><sub><i>k</i></sub>, <i>β</i><sub><i>k</i></sub>) ∗ <i>g</i><sub>l,r</sub>(<i>t</i>)（∗ は畳み込み積分）</li>
+            <li><strong>周波数領域</strong>：<i>P</i><sub>l,r</sub>(<i>ω</i>) = <i>S</i>(<i>ω</i>) × <i>RTF</i>(<i>ω</i>) × <i>HRTF</i>(<i>ω</i>) × <i>G</i>(<i>ω</i>) ＝ ∑<sub><i>k</i>=0</sub><sup><i>N</i></sup> <i>S</i>(<i>ω</i>) × <i>RTF</i><sub><i>k</i></sub>(<i>ω</i>) × <i>HRTF</i><sub>l,r</sub>(<i>ω</i>; <i>α</i><sub><i>k</i></sub>, <i>β</i><sub><i>k</i></sub>) × <i>G</i><sub>l,r</sub>(<i>ω</i>)（× は複素乗算）</li>
+          </ul>
+          <p>
+            （※答案用紙には上記の会場側→配信→受聴者側のブロックダイアグラムを作図する。）
+          </p>
+
+          <h4>3. 4つのデータ・信号の具体的な取得方法と技術</h4>
+          <ul>
+            <li><strong>① 演奏音源信号 <i>s</i>(<i>t</i>), <i>S</i>(<i>ω</i>)（ドライ音源）</strong>：ホールの残響が混入しないよう、各楽器・ボーカルの近接位置に指向性マイクを設置（または電子楽器のライン出力を取得）し、マルチトラックのドライ音源として低遅延ネットワーク配信する。</li>
+            <li><strong>② 空間インパルス応答 <i>rir</i><sub><i>k</i></sub>(<i>t</i>) と各入射音の到来方向 (<i>α</i><sub><i>k</i></sub>, <i>β</i><sub><i>k</i></sub>)</strong>：HRTFは入射方向に強く依存するため、直接音だけでなく各反射音の到来方向を知る必要がある。事前取得法として、(a) 中間レポートで設計した1万人扇形ホール（傾斜天井・2層スタンド）の3次元形状データと各内装材の周波数別吸音率 <i>α</i><sub><i>i</i></sub> を用いた<strong>幾何音響シミュレーション（虚像法・音線法）</strong>による予測（低域の波動性が必要ならFEM/BEM/FDTDや1/<i>n</i>縮尺模型を併用）、および (b) 完成ホールにおける<strong>近接4点法</strong>による実測（正四面体配置の4点マイクの時間差から3次元到来方向を高精度推定）を用いる。※なお Ambisonics マイクは空間分解能の面で精度が劣るため主手法としては推奨されない。複数座席のデータを事前用意しておけば受聴者が好みの座席を選択できる。</li>
+            <li><strong>③ 受聴者本人の個人化頭部伝達関数 <i>hrir</i>(<i>t</i>), <i>HRTF</i>(<i>ω</i>)</strong>：水平面の左右方向は両耳間時間差（ITD）と両耳間レベル差（ILD）で知覚できるが、前後上下方向は<strong>コーン状の混同</strong>が生じるため5 kHz以上の耳介による<strong>スペクトラルキュー（ピーク・ノッチ）</strong>が不可欠である。世界中の受聴者が自宅で本人用HRTFを用意できるよう、①耳介形状に近いHRTFの選択、②耳介寸法に応じた周波数軸スケーリング、③耳介形状からのPCA合成、④スペクトラルキュー周波数推定による best-matching HRTF 選出、⑤DNNによる推定・生成、⑥パラメトリックHRTF（<strong>PNPモデル</strong>：ピーク・ノッチモデル）をスマホアプリでの試聴調整により生成する方法などを用い、受聴者端末に個人化HRTFを事前登録しておく。</li>
+            <li><strong>④ ヘッドホン再生とヘッドホン補正 <i>g</i>(<i>t</i>), <i>G</i>(<i>ω</i>)</strong>：一般家庭の多様な室内残響やリスニング位置制約を避けるため、2スピーカのトランスオーラル再生ではなく<strong>ヘッドホン再生</strong>を採用する。使用するヘッドホン自体の周波数特性およびヘッドホン〜外耳道間の伝達特性の逆特性（逆フィルタ）を <i>g</i>(<i>t</i>), <i>G</i>(<i>ω</i>) として畳み込むことで、外耳道入口に正確な両耳入力信号を再現する。</li>
+          </ul>
+
+          <h4>4. リアルタイム性・臨場感をさらに高める実用技術（加点ポイント）</h4>
+          <ul>
+            <li><strong>高速リアルタイム信号処理</strong>：時間領域の長い畳み込み積分は計算負荷が高いため、ライブ演奏中は受聴者側端末（またはエッジサーバ）にて FFT を用いた<strong>周波数領域での複素乗算（分割畳み込み：Overlap-Add / Overlap-Save 法）</strong>を行い、低遅延・リアルタイムで両耳入力信号を合成する。さらに事前計算済みの各反射音 RIR と個人化 HRTF を結合した <strong>BRIR</strong> を用意しておけば、ライブ中は <i>s</i>(<i>t</i>) との畳み込みのみで済む。</li>
+            <li><strong>ヘッドトラッキングによる頭部運動追従</strong>：ヘッドホン内蔵の IMU（ジャイロ・加速度センサ）で受聴者の頭部回転をリアルタイム検出し、各入射音（直接音・反射音）の相対入射方向 (<i>α</i><sub><i>k</i></sub>, <i>β</i><sub><i>k</i></sub>) を動的に更新して対応する個人化HRTFへ切り替えることで、頭を動かしても音像がホール空間に定位し続け、前後誤判定や頭内定位を大幅に抑制できる。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- インプット完了ご褒美ムービーCTA -->
+      <div class="ac-reward-cta">
+        <div>
+          <h3>🎉 大問1インプット完了！ご褒美ムービーを見て確認問題集へ進もう！</h3>
+          <p>「ACOUSTIC RESONANCE」エフェクトムービーでテンションを上げてから全32問の確認テストに挑戦しましょう！</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary" style="border:1.5px solid #FDE68A;" onclick="playAcRewardMovie()">
+            🎬 インプット完了！ご褒美ムービーを再生 →
+          </button>
+          <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.14); color:#FFFFFF; border-color:rgba(255,255,255,0.35);" onclick="switchMainTab('quiz')">
+            すぐ確認問題へ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         TAB 2: 分野別 確認問題集（全32問・全誤答ピンポイント解説付き）
+         =================================================================== -->
+    <div id="panelQuiz" class="hidden">
+      <!-- クイズホーム（単元一覧） -->
+      <div id="quizHome">
+        <div id="acResumeBannerSlot"></div>
+        <section class="kpi-strip" aria-label="確認問題集の進捗">
+          <div class="kpi-card">
+            <div class="kpi-label">習得済み問題数</div>
+            <div id="kpiSolved" class="kpi-val accent-violet">0 / 32</div>
+            <div id="kpiSolvedPct" class="kpi-sub">達成率 0%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">累計正答率</div>
+            <div id="kpiAccuracy" class="kpi-val">-- %</div>
+            <div id="kpiTotalAns" class="kpi-sub">解答回数 0 回</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">弱点（要復習）</div>
+            <div id="kpiWeak" class="kpi-val accent-red">0 問</div>
+            <div class="kpi-sub">誤答した問題を自動記録</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">記述7大ポイント確認</div>
+            <div id="kpiEssayPts" class="kpi-val accent-green">0 / 7</div>
+            <div class="kpi-sub">タブ1のチェック進捗</div>
+          </div>
+        </section>
+
+        <section class="action-panel">
+          <div class="action-btn-group">
+            <button id="btnSrsMode" type="button" class="btn btn-primary" style="background:linear-gradient(135deg,#0F2C59,#2563EB);" onclick="startQuiz('srs')">
+              ⏰ 忘却曲線SRS復習（0問）
+            </button>
+            <button type="button" class="btn btn-primary" onclick="startQuiz('mock')">
+              🎯 全範囲ランダム模試（10問）
+            </button>
+            <button type="button" class="btn btn-primary" style="background:linear-gradient(135deg,#B45309,#D97706);border-color:transparent;" onclick="startQuiz('unit','extra')">
+              🌟 エクストラ予想問題（未出題10問）
+            </button>
+            <button type="button" class="btn btn-outline" onclick="startQuiz('all')">
+              📚 全42問を通しで解く
+            </button>
+            <button id="btnWeakMode" type="button" class="btn btn-danger-soft" onclick="startQuiz('weak')" disabled>
+              🔥 弱点だけ集中復習（0問）
+            </button>
+            <button id="btnBookmarkMode" type="button" class="btn btn-outline" onclick="startQuiz('bookmarks')" disabled>
+              ★ 付箋問題（0問）
+            </button>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="confirmResetProgress()">学習履歴をリセット</button>
+        </section>
+
+        <div id="unitGrid" class="unit-grid"></div>
+      </div>
+
+      <!-- クイズ実行画面 -->
+      <div id="quizPlay" class="quiz-shell hidden">
+        <div class="quiz-topbar">
+          <div class="quiz-topbar-row">
+            <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="exitQuiz()">← 単元一覧に戻る</button>
+            <span id="quizModeLabel" class="quiz-mode-label">単元演習</span>
+            <span id="quizCounter" class="quiz-counter">1 / 6</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressBar" class="progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <article class="question-card">
+          <div class="q-meta-row">
+            <span id="qTag" class="q-tag">タグ</span>
+            <span id="qSource" class="q-source">出典</span>
+          </div>
+          <h2 id="qPrompt" class="q-prompt">問題文</h2>
+          <div id="qExtraContainer" class="hidden"></div>
+          <div id="acActiveRecallSlot"></div>
+          <div id="acHintDrawer" class="mls-hint-drawer hidden"></div>
+          <div id="choicesContainer" class="choices-list"></div>
+        </article>
+
+        <!-- 正誤判定＆誤答ピンポイント解説パネル -->
+        <section id="feedbackPanel" class="feedback-panel hidden" aria-live="polite">
+          <div class="fb-header">
+            <h3 id="fbTitle" class="fb-title"></h3>
+            <span id="fbBadge" class="fb-badge"></span>
+          </div>
+
+          <div id="fbCompare" class="compare-grid hidden">
+            <div class="compare-box yours">
+              <span class="compare-label">✕ あなたが選んだ回答</span>
+              <div id="fbYourChoice"></div>
+            </div>
+            <div class="compare-box answer">
+              <span class="compare-label">○ 正しい答え</span>
+              <div id="fbCorrectChoice"></div>
+            </div>
+          </div>
+
+          <div id="fbWrongReasonBox" class="wrong-reason-box hidden">
+            <strong class="box-head">💡 なぜその選択肢は間違いなのか？（誤答ポイント）</strong>
+            <div id="fbWrongReasonText"></div>
+          </div>
+
+          <div class="explain-box">
+            <strong class="box-head">📖 わかりやすい解説</strong>
+            <div id="fbExplanation"></div>
+            <div id="fbDiagramSlot"></div>
+          </div>
+
+          <div class="keypoint-box">
+            <strong>★ 期末記述＆試験の重要ポイント：</strong>
+            <span id="fbKeyPoint"></span>
+          </div>
+
+          <div id="acPostAnswerSlot"></div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+            <button id="btnNextQuestion" type="button" class="btn btn-primary" onclick="nextQuestion()">
+              次の問題へ →（Enter）
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- クイズ結果＆誤答復習画面 -->
+      <div id="quizResult" class="quiz-shell hidden">
+        <section class="result-hero">
+          <div id="resultModeTitle" style="font-size:0.86rem; font-weight:700; color:var(--violet-accent);">演習完了</div>
+          <div id="resultScoreBig" class="result-score-big">0 / 0 (0%)</div>
+          <p id="resultMessage" style="margin:0 0 12px; color:var(--text-secondary); font-size:0.94rem;"></p>
+          <div id="acResultMetaBar" class="meta-result-bar"></div>
+          <div class="action-btn-group" style="justify-content:center;">
+            <button id="btnRetryMissed" type="button" class="btn btn-danger-soft hidden" onclick="retryMissedFromSession()">
+              🔥 間違えた問題だけ解き直す
+            </button>
+            <button type="button" class="btn btn-primary" onclick="retryCurrentSession()">
+              🔄 もう一度挑戦する
+            </button>
+            <button type="button" class="btn btn-outline" onclick="exitQuiz()">
+              🏠 単元一覧に戻る
+            </button>
+          </div>
+        </section>
+
+        <div id="missedReviewSection" class="hidden">
+          <h3 id="missedReviewHeading" class="card-title">間違えた問題の解説まとめ</h3>
+          <div id="missedReviewList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         TAB 3: 重要公式・用語解説集（持ち込み＆復習リファレンス）
+         =================================================================== -->
+    <div id="panelRef" class="hidden">
+      <!-- インタラクティブ残響時間シミュレータ (Sabine vs Eyring) -->
+      <section class="ac-lab-card" aria-label="Sabine vs Eyring 残響時間インタラクティブ実験室">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <span style="font-size:0.72rem;font-weight:800;color:var(--violet-accent);font-family:var(--font-mono);">ACOUSTIC SIMULATOR • MANALAB v2.1</span>
+            <h3 style="margin:2px 0 0;font-size:1.02rem;color:#0F172A;">🎚 Sabine vs Eyring 残響時間 T60 ＆ 臨界距離シミュレータ</h3>
+          </div>
+        </div>
+        <div class="ac-lab-grid">
+          <div>
+            <div class="ac-preset-bar">
+              <button type="button" class="ac-preset-btn" onclick="applyAcPreset(80000,14000,0.22,2)">🏟 1万人扇形ホール</button>
+              <button type="button" class="ac-preset-btn" onclick="applyAcPreset(15000,4500,0.25,1)">🎻 音楽ホール</button>
+              <button type="button" class="ac-preset-btn" onclick="applyAcPreset(600,450,0.20,1.5)">🎤 講義室</button>
+              <button type="button" class="ac-preset-btn" onclick="applyAcPreset(1200,700,0.82,1)">🔇 高吸音スタジオ</button>
+            </div>
+            <div class="ac-slider-row"><span style="width:92px;font-weight:700;">室容積 V (m³)</span><input id="acSimV" type="range" min="200" max="100000" step="200" value="80000" oninput="updateAcSimulator()"><span id="acSimVV" style="font-family:var(--font-mono);width:58px;text-align:right;">80000</span></div>
+            <div class="ac-slider-row"><span style="width:92px;font-weight:700;">表面積 S (m²)</span><input id="acSimS" type="range" min="200" max="20000" step="100" value="14000" oninput="updateAcSimulator()"><span id="acSimSV" style="font-family:var(--font-mono);width:58px;text-align:right;">14000</span></div>
+            <div class="ac-slider-row"><span style="width:92px;font-weight:700;">平均吸音率 ᾱ</span><input id="acSimA" type="range" min="0.05" max="0.95" step="0.01" value="0.22" oninput="updateAcSimulator()"><span id="acSimAV" style="font-family:var(--font-mono);width:58px;text-align:right;">0.22</span></div>
+            <div class="ac-slider-row"><span style="width:92px;font-weight:700;">指向性係数 Q</span><input id="acSimQ" type="range" min="1" max="8" step="0.5" value="2" oninput="updateAcSimulator()"><span id="acSimQV" style="font-family:var(--font-mono);width:58px;text-align:right;">2.0</span></div>
+            <div class="ac-metric-row">
+              <div class="ac-metric-box">Sabine T60<strong id="acTsVal">4.18 s</strong></div>
+              <div class="ac-metric-box">Eyring T60<strong id="acTeVal">3.70 s</strong></div>
+              <div class="ac-metric-box">臨界距離 r_c<strong id="acRcVal">11.9 m</strong></div>
+            </div>
+          </div>
+          <div>
+            <svg id="acDecaySvg" width="100%" height="185" viewBox="0 0 360 185" style="background:#FAF5FF;border:1px solid #DDD6FE;border-radius:10px;display:block;"></svg>
+            <div id="acSimInsight" style="margin-top:6px;font-size:0.76rem;color:var(--violet-dark);font-weight:700;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <h2 class="card-title" style="margin:0;">音響工学応用 重要公式・用語リファレンス解説集（第1〜11週総まとめ）</h2>
+          <button id="acRedSheetBtn" type="button" class="redsheet-btn" onclick="toggleAcRedSheet()">
+            🔴 赤シート（公式を隠す）：OFF
+          </button>
+        </div>
+        <div class="ref-search-bar">
+          <input id="refSearchInput" class="search-input" type="text" placeholder="用語・公式で検索（例：Sabine、Eyring、HRTF、ITD、コーン、個人化、近接4点法…）" aria-label="公式・用語検索" />
+          <span id="refCountLabel" style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">全項目表示中</span>
+        </div>
+        <div id="refGrid" class="ref-grid"></div>
+      </section>
+
+      <div class="ac-reward-cta">
+        <div>
+          <h3>🎉 公式・用語インプット完了！ご褒美ムービーを見て確認問題集へ！</h3>
+          <p>赤シートで公式を確認できたら、エフェクトムービーで気合を入れて全32問に挑みましょう！</p>
+        </div>
+        <button type="button" class="btn btn-primary" style="border:1.5px solid #FDE68A;" onclick="playAcRewardMovie()">
+          🎬 ご褒美ムービーを再生して問題集へ →
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0;">
+      <strong>MANALAB — 音響工学応用 期末試験対策 問題集＆解説集</strong>（第1〜11週ポイント・残響計画・中間レポート準拠）
+    </p>
+  </footer>
+
+  <script src="../manalab-core.js"></script>
+  <script src="../manalab-changelog.js"></script>
+  <script src="../manalab-diagrams.js"></script>
+  <script src="../manalab-suite.js"></script>
+  <script>
+    /* =====================================================================
+       1. S評価7大採点ポイントデータ
+       ===================================================================== */
+    const RUBRIC_ITEMS = [
+      {
+        id: "r1",
+        pts: "最重要・土台",
+        title: "1. ダミーヘッド収録NGの理由と「会場側＋受聴者側」の役割分離",
+        desc: "会場でダミーヘッド録音して配信するとHRTFの個人差から抜け出せず、前後誤判定・音像の上昇・頭内定位が起きる。会場はドライ音源と空間情報、受聴者側は個人化HRTF畳み込みと明確に分ける。",
+        kw: "必須キーワード：HRTFの個人差 / 頭内定位 / 前後誤判定 / 音像の上昇 / 個人化HRTF"
+      },
+      {
+        id: "r2",
+        pts: "必須数式",
+        title: "2. 両耳入力信号合成の数式（時間領域＆周波数領域）と記号定義",
+        desc: "p_{l,r}(t) = s(t) * rir(t) * hrir(t) * g(t) および P_{l,r}(ω) = S(ω) × RTF(ω) × HRTF(ω) × G(ω) を両方書き、各記号と演算子（∗:畳込み積分、×:複素乗算）を正確に定義する。さらに反射音 k=0..N の和（BRIR合成）まで書けると盤石。",
+        kw: "必須キーワード：両耳入力信号 / 畳込み積分 / 複素乗算 / RIR / HRIR / BRIR"
+      },
+      {
+        id: "r3",
+        pts: "必須作図",
+        title: "3. 伝達経路とリアルタイム処理のブロックダイアグラム",
+        desc: "音源 s(t) → 直接音・反射音1..N（RIR）→ 方向別 HRIR_{l,r} 畳込み＆左右耳加算 → ヘッドホン補正 g(t) → 外耳道入口・鼓膜 の流れを図示し、どこが会場側でどこが受聴者側かを明記する。",
+        kw: "必須キーワード：ブロックダイアグラム / 直接音＋反射音N / 左右加算 / 外耳道入口"
+      },
+      {
+        id: "r4",
+        pts: "前半知識の統合",
+        title: "4. ドライ音源 s(t) と空間情報 rir_k(t)＋「各反射音の入射方向」の取得法",
+        desc: "ドライ音源は近接マイク・ライン出力で残響を混ぜずに収音。各反射音の入射方向は、中間レポートで設計した1万人扇形ホール（V=64,000m³, 目標0.75s）の3D形状・吸音率を用いた幾何音響シミュレーション（虚像法・音線法）や、完成ホールでの近接4点法で高精度に得る（Ambisonicsマイクの精度限界にも言及できると◎）。",
+        kw: "必須キーワード：ドライ音源 / 幾何音響シミュレーション（虚像法・音線法） / 近接4点法 / 吸音率"
+      },
+      {
+        id: "r5",
+        pts: "後半知識の核心",
+        title: "5. HRTFの方向依存性・知覚手掛かり（ITD/ILD・スペクトラルキュー）と個人化手法",
+        desc: "耳軸座標系（側方角α・上昇角β）で方向を記述。左右はITD/ILDで知覚できるがコーン状の混同が生じるため、前後上下には5kHz以上のスペクトラルキュー（ピーク・ノッチ）が不可欠。受聴者側で用意する個人化手法（耳介形状推定・周波数スケーリング・PCA・best-matching・DNN・PNP試聴モデル）を具体的に挙げる。",
+        kw: "必須キーワード：耳軸座標系(α,β) / ITD・ILD / コーン状の混同 / スペクトラルキュー / PNPモデル"
+      },
+      {
+        id: "r6",
+        pts: "再生系の正確性",
+        title: "6. ヘッドホン再生の選択理由とヘッドホン補正 g(t), G(ω) の役割",
+        desc: "家庭の室内残響や聴取位置ズレの影響を受けにくいヘッドホン再生を採用し、ヘッドホン自体の周波数特性と外耳道伝達特性を打ち消す逆フィルタ g(t), G(ω) を畳み込むことで外耳道入口に正確な音圧を再現する。",
+        kw: "必須キーワード：ヘッドホン再生（vs トランスオーラル） / ヘッドホン補正 / 逆フィルタ"
+      },
+      {
+        id: "r7",
+        pts: "S評価加点要素",
+        title: "7. リアルタイム高速化（FFT分割畳み込み・BRIR事前合成）＆ヘッドトラッキング",
+        desc: "ライブ配信の遅延を抑えるため事前計算したBRIRをFFTによる周波数領域の複素乗算（分割畳み込み）で処理する。さらにIMUセンサによるヘッドトラッキングで頭部回転に応じて入射角とHRTFを動的切替すれば、音像定位と臨場感が飛躍的に高まる。",
+        kw: "必須キーワード：FFT高速畳込み（分割畳込み） / ヘッドトラッキング / 自由座席選択"
+      }
+    ];
+
+    /* =====================================================================
+       2. 確認問題集 単元定義（5単元・全32問）
+       ===================================================================== */
+    const UNITS = [
+      {
+        id: "reverb_basics",
+        title: "1. 残響理論・音の反射吸収透過",
+        lectures: "第1〜3週",
+        desc: "拡散音場・定常状態・残響時間60dB定義・Sabine/Eyringの式・平均自由行路・測定法・透過損失・スネルの法則。"
+      },
+      {
+        id: "reverb_design",
+        title: "2. 残響設計・室内音響計画",
+        lectures: "第4週・残響計画改・図3.19-21",
+        desc: "用途別最適残響時間・周波数特性とBooming・EDTとlive/dry・ホール3形状（Shoe box/Vineyard/Fan）・教室と体育館。"
+      },
+      {
+        id: "prediction_noise",
+        title: "3. 室内音場予測・可聴化・騒音評価",
+        lectures: "第6-2週",
+        desc: "幾何音響（虚像法・音線法）・波動音響（FEM/BEM/FDTD）・1/n縮尺模型と窒素置換・可聴化・NC曲線・距離減衰計算。"
+      },
+      {
+        id: "hrtf_perception",
+        title: "4. HRTFの基礎・水平面と正中面の方向知覚",
+        lectures: "第7〜9週",
+        desc: "RIR/HRIR/BRIR・3D音響定義・耳軸座標系・ITD/ILDとコーン状の混同・正中面スペクトラルキュー・正中面定位の3問題。"
+      },
+      {
+        id: "hrtf_final",
+        title: "5. HRTF標準化/個人化・期末大問リアルタイム再現",
+        lectures: "第11週（増補版）・期末予想問題",
+        desc: "ダミーヘッドの限界・ロバストHRTF・個人化6手法・PNPモデル・両耳入力信号合成式・入射方向取得法・ヘッドホン補正。"
+      },
+      {
+        id: "extra",
+        title: "🌟 エクストラステージ：未出題範囲 予想問題（全10問）",
+        lectures: "第1〜11週 講義未出題・発展トピック厳選",
+        desc: "デシベル合成計算・臨界距離rc・吸音材3種の周波数特性・質量則とコインシデンス効果・ハース効果・フラッターエコー・シュレーダー周波数・FFT高速畳み込み・動的キュー・トランスオーラル。"
+      }
+    ];
+
+    /* =====================================================================
+       3. 確認問題データ（全32問・全誤答選択肢ピンポイント解説付き）
+       ===================================================================== */
+    const QUESTIONS = [
+      // ========= 単元1: 残響理論・音の反射吸収透過 (7問) =========
+      {
+        id: "ac-01",
+        unit: "reverb_basics",
+        tag: "拡散音場の定義",
+        source: "第1・3週のポイント",
+        prompt: "残響理論（Sabine・Eyring）の前提となる理想的な「拡散音場」の2つの条件として正しい組み合わせはどれか？",
+        choices: [
+          "①すべての点で音響エネルギー密度が等しい　②音響エネルギーの伝搬方向があらゆる方向に等確率である",
+          "①音源からの直接音しか存在しない　②壁面の吸音率がすべて 1.0 である",
+          "①室内のすべての点で音圧の位相が完全に揃っている　②音波は床から天井へのみ伝搬する",
+          "①時間の経過とともにエネルギー密度が必ず増加する　②特定の周波数のみが強く共振する"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "吸音率 1.0 で直接音しかないのは「自由音場（無響室）」の状態であり、反射音が均一に混ざる拡散音場とは正反対です。",
+          2: "位相が揃い一方向にのみ進むのは平面波や定在波の状態であり、全方位に等確率で伝搬する拡散音場ではありません。",
+          3: "特定の周波数だけ共振するのは固有振動（ブーミング等の原因）であり、拡散音場の条件ではありません。"
+        },
+        explanation: "拡散音場（diffuse sound field）とは、音場内のどの点でも①音響エネルギー密度が均一で、②音波の伝搬方向があらゆる方向に等確率である理想的な音場を指します。実際の部屋ではこのような完璧な状況は存在しませんが、残響時間の設計式を導く基本モデルとして使われます。",
+        keyPoint: "拡散音場＝「エネルギー密度が全点で等しい」＋「伝搬方向が全方位等確率」（ただし現実には完全な拡散音場は存在しない）。"
+      },
+      {
+        id: "ac-02",
+        unit: "reverb_basics",
+        tag: "定常状態と残響時間の定義",
+        source: "第1・3週のポイント",
+        prompt: "音源から放射された音で音場が定常状態（放射エネルギー＝吸収エネルギー）になった後、音源を停止してから「残響時間 T」と定義されるのは、音響エネルギー密度が音源停止直前の何分の1（何 dB 減衰）になるまでの時間か？",
+        choices: [
+          "1,000分の1（30 dB 減衰）",
+          "10,000分の1（40 dB 減衰）",
+          "1,000,000分の1（60 dB 減衰）",
+          "100分の1（20 dB 減衰）"
+        ],
+        correctIndex: 2,
+        wrongReasons: {
+          0: "30 dB 減衰はエネルギー比 10⁻³（1,000分の1）です。実測で -5 dB〜-35 dB の傾きから外挿する T30 はありますが、残響時間の定義自体は 60 dB 減衰です。",
+          1: "40 dB 減衰は 10⁻⁴（1万分の1）であり、残響時間の定義ではありません。",
+          3: "20 dB 減衰は 10⁻²（100分の1）であり、60 dB 減衰と混同しないように注意しましょう。"
+        },
+        explanation: "残響時間（RT60 / T）は、定常状態から音源を停止した後、室内の音響エネルギー密度が 60 dB 減衰する時間と定義されます。デシベルのエネルギー比は 10 log₁₀(E/E₀) = −60 より E/E₀ = 10⁻⁶ ＝ 100万分の1 になります。",
+        keyPoint: "残響時間＝「60 dB 減衰 ＝ エネルギー密度が 10⁻⁶（100万分の1）になる時間」！"
+      },
+      {
+        id: "ac-03",
+        unit: "reverb_basics",
+        tag: "Sabineの残響式（計算）",
+        source: "第1・3・4週のポイント",
+        prompt: "幅 10 m、奥行き 20 m、高さ 4 m の直方体の教室において、室内の全吸音力が A = ∑Sᵢαᵢ = 161 m² であったとする。空気吸収を無視したとき、Sabine の残響式 T = 0.161 V / A により求まる残響時間 T は何秒か？",
+        codeBlock: "V = 10 × 20 × 4 = 800 m³,   A = 161 m²\nSabineの式: T = 0.161 × (V / A)  [s]",
+        choices: [
+          "0.40 秒",
+          "0.80 秒",
+          "1.25 秒",
+          "1.61 秒"
+        ],
+        correctIndex: 1,
+        wrongReasons: {
+          0: "0.40 秒は V を 400 m³ と取り違えた計算です。V = 10 × 20 × 4 = 800 m³ です。",
+          2: "1.25 秒は分子と分母を逆にして 0.161 を忘れたような値です。T は容積 V に比例し吸音力 A に反比例します。",
+          3: "1.61 秒は容積を 1610 m³ としてしまった場合の値です。"
+        },
+        explanation: "室容積は V = 10 × 20 × 4 = 800 m³ です。Sabine の式 T = 0.161 V / A に代入すると、\nT = 0.161 × (800 / 161) = 0.001 × 800 = 0.80 秒 となります。\n吸音力 A = Sᾱ = ∑Sᵢαᵢ は「等価吸音面積（α=1 の完全吸音材に換算した面積 [m²]）」とも呼ばれます。",
+        keyPoint: "Sabineの式：T = 0.161 V / A（Vが大きいほど残響は長く、吸音力 A が大きいほど残響は短くなる）。"
+      },
+      {
+        id: "ac-04",
+        unit: "reverb_basics",
+        tag: "Eyringの残響式・平均自由行路",
+        source: "第1・3週のポイント",
+        prompt: "部屋の平均吸音率 ᾱ が大きい場合でも矛盾が生じない Eyring の残響式 T = 0.161 V / {−S ln(1 − ᾱ)} と、音波が壁面に反射してから次に反射するまでの平均距離「平均自由行路 d」の式の組み合わせとして正しいものはどれか？",
+        choices: [
+          "ᾱ = 1 のとき Eyring では T = 0 になる ／ 平均自由行路 d = 4V / S",
+          "ᾱ = 1 のとき Sabine でも T = 0 になる ／ 平均自由行路 d = V / 4S",
+          "ᾱ = 1 のとき Eyring では T = ∞ になる ／ 平均自由行路 d = 2V / S",
+          "ᾱ が小さいとき Eyring と Sabine は全く異なる値になる ／ 平均自由行路 d = S / 4V"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "Sabine の式 T = 0.161V/(Sᾱ) では ᾱ = 1（完全吸音・無響室）でも T = 0.161V/S > 0 と有限の残響が残る矛盾があります。また平均自由行路は 4V/S です。",
+          2: "ᾱ → 1 で −ln(1 − ᾱ) → +∞ なので、分母が無限大となり Eyring の残響時間 T → 0 になります（無響室で残響0秒に一致！）。",
+          3: "ᾱ が十分小さいときは −ln(1−ᾱ) ≒ ᾱ とテイラー近似できるため、Eyring と Sabine はほぼ同じ値になります。"
+        },
+        explanation: "・Eyring の式 T = 0.161V / {−S ln(1−ᾱ)} は、反射のたびに (1−ᾱ) 倍にエネルギーが減るモデルであり、平均吸音率 ᾱ → 1（無響室）で T → 0 となって物理的に正しい極限を与えます（ᾱ が小さいときは Sabine の式に一致）。\n・平均自由行路は d = 4V / S（例：V=800 m³, S=640 m² なら d = 3200/640 = 5.0 m）。",
+        keyPoint: "「平均吸音率が大きいときは Eyring（ᾱ=1でT=0）」「平均自由行路 d = 4V/S」をセットで記憶！"
+      },
+      {
+        id: "ac-05",
+        unit: "reverb_basics",
+        tag: "残響時間の測定法",
+        source: "第1・3週のポイント",
+        prompt: "残響時間の測定法のうち、昔の「ノイズ遮断法」に代わって現在広く使われている方法（Schroeder の積分法）はどれか？",
+        choices: [
+          "ノイズ遮断法",
+          "インパルス応答積分法",
+          "スネルの屈折法",
+          "音線追跡法"
+        ],
+        correctIndex: 1,
+        wrongReasons: {
+          0: "ノイズ遮断法は、定常ノイズを鳴らして急に止めたときの減衰波形を測る「昔の方法」で、ノイズのランダム変動によるばらつきが大きいため何度も平均が必要でした。",
+          2: "スネルの法則は媒質境界での音波の屈折法則であり、残響測定法ではありません。",
+          3: "音線法（ray tracing）はコンピュータによる室内音場シミュレーション手法であり、実測法ではありません。"
+        },
+        explanation: "現在の標準的な残響時間測定法は「インパルス応答積分法（Schroeder 積分法）」です。室のインパルス応答 h(t) を測定し、その2乗を後ろから積分する（∫[t→∞] h²(τ)dτ）ことで、ランダム変動のない滑らかな残響減衰曲線を1回の測定から高精度に得られます。",
+        keyPoint: "残響時間測定：昔＝ノイズ遮断法 → 現在＝インパルス応答積分法！"
+      },
+      {
+        id: "ac-06",
+        unit: "reverb_basics",
+        tag: "吸音率・透過損失（建築材料）",
+        source: "第2週のポイント",
+        prompt: "第2週で学んだ建築材料の吸音率および透過損失（遮音性能）に関する記述として、正しいものはどれか？",
+        choices: [
+          "通常のカーテンや薄いカーペットは、低音域から高音域まで極めて高い吸音率（0.9以上）を持つ",
+          "コンクリートの透過損失はおおむね 30〜70 dB 程度で、石膏ボード（10〜40 dB 程度）より高い遮音性能を持つ",
+          "透過率 τ が大きい材料ほど、透過損失 TL（dB）の値も大きくなる",
+          "吸音率が高い材料（グラスウールなど）は、そのまま単独で高い遮音性能（大きな透過損失）も必ず持つ"
+        ],
+        correctIndex: 1,
+        wrongReasons: {
+          0: "第2週のポイントにある通り「カーテンやカーペットはあまり吸音しない」（特に低音域の吸音率は 0.01〜0.05 程度と非常に小さい）のが重要な事実です。",
+          2: "透過損失は TL = 10 log₁₀(1/τ) なので、透過率 τ が【小さい】ほど透過損失 TL は大きくなります。",
+          3: "多孔質吸音材は音が通り抜けやすいため、吸音率が高くても遮音（透過損失）は小さいのが一般的です（遮音には質量則により重いコンクリート等が有効）。"
+        },
+        explanation: "・建築材料の透過損失の目安：コンクリート 30〜70 dB、石膏ボード 10〜40 dB（重く緻密な壁ほど透過損失が大きい）。\n・カーテンやタイルカーペットは高域で多少吸音するものの、低〜中音域ではほとんど吸音しません（IMG_4445 の表でもタイルカーペット 125 Hz は 0.01〜0.04）。",
+        keyPoint: "「カーテンやカーペットはあまり吸音しない」「コンクリート透過損失 30–70 dB ＞ 石膏ボード 10–40 dB」！"
+      },
+      {
+        id: "ac-07",
+        unit: "reverb_basics",
+        tag: "音の屈折・スネルの法則",
+        source: "第2週のポイント",
+        prompt: "音波が異なる音速 c₁, c₂ を持つ媒質の境界へ入射角 θ₁ で斜めに入射し、屈折角 θ₂ で進むときの「スネルの法則」と、屋外で夜間（地面付近が冷たく上空が暖かい＝上空の方が音速が速い）に音が遠くまで届く理由として正しいものはどれか？",
+        choices: [
+          "sin θ₁ / c₁ = sin θ₂ / c₂ であり、上空の音速が速いため音波が下向き（地面側）に屈折して遠くまで届く",
+          "sin θ₁ / c₂ = sin θ₂ / c₁ であり、上空の音速が速いため音波が上空へ逃げていく",
+          "cos θ₁ / c₁ = cos θ₂ / c₂ であり、温度と音速は無関係である",
+          "音波は光と異なり屈折現象を起こさない"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "式が逆（正しくは sin θ₁ / c₁ = sin θ₂ / c₂）で、屈折の向きも逆です。音速の速い上空側へ進むと屈折角が大きくなり下向きに曲がります。",
+          2: "スネルの法則は cos ではなく sin です。また空気中の音速は c ≒ 331.5 + 0.6 t [m/s] で温度 t が高いほど速くなります。",
+          3: "音波も温度勾配や風速勾配による音速差で明確に屈折します。"
+        },
+        explanation: "スネルの法則は sin θ₁ / c₁ = sin θ₂ / c₂ です。音波は常に「音速が遅い方（低温側）」へ曲がる性質があります。夜間は放射冷却で地表付近が冷たく上空が暖かいため、上空に向かった音波が音速の遅い地表側へ下向きに屈折し、遠くの汽笛や電車の音がよく聞こえます。",
+        keyPoint: "スネルの法則：sin θ₁ / c₁ = sin θ₂ / c₂。「音波は音速が遅い（冷たい）方へ曲がる」と覚えよう！"
+      },
+
+      // ========= 単元2: 残響設計・室内音響計画 (6問) =========
+      {
+        id: "ac-08",
+        unit: "reverb_design",
+        tag: "用途別最適残響時間",
+        source: "第4週・図3.19-21.pdf",
+        prompt: "図3.19（各種用途の最適残響時間の範囲）において、一般に最適残響時間が【最も長い】用途から【最も短い】用途への正しい並び順はどれか？",
+        choices: [
+          "アナウンススタジオ ＞ 会議場・映画館 ＞ オペラ劇場 ＞ コンサートホール ＞ 教会音楽",
+          "教会音楽 ＞ コンサートホール ＞ オペラ劇場 ＞ 会議場・映画館 ＞ アナウンススタジオ",
+          "会議場・映画館 ＞ コンサートホール ＞ 教会音楽 ＞ オペラ劇場 ＞ アナウンススタジオ",
+          "室容積や用途にかかわらず、すべての空間で最適残響時間は一律 1.0 秒である"
+        ],
+        correctIndex: 1,
+        wrongReasons: {
+          0: "順序が完全に逆です。アナウンススタジオや会議場は言葉の明瞭度を高めるために短い残響（0.3〜1.0 s 程度）にします。",
+          2: "会議場・映画館は会話やセリフの聞き取りやすさが最優先なので、コンサートホールや教会音楽よりずっと短く設計します。",
+          3: "図3.19 の通り、同じ用途でも室容積が大きいほど最適残響時間はやや長くなり、また用途ごとに大きく異なります。"
+        },
+        explanation: "図3.19（前川 1990）における 500 Hz 最適残響時間の長さの順：\n(A) 教会音楽（最長：約 2〜3 s 以上）＞ (B) コンサートホール（約 1.6〜2.2 s）＞ (C) オペラ劇場（約 1.2〜1.6 s）＞ (D) 会議場・映画館（約 0.6〜1.2 s）＞ (E) アナウンススタジオ（最短：約 0.2〜0.5 s）。また同じ用途でも室容積が大きいほどやや長い残響が好まれます。",
+        keyPoint: "「響きを楽しむ音楽（教会＞コンサート）は長く、言葉の明瞭度が命の空間（会議場＞スタジオ）は短く」！"
+      },
+      {
+        id: "ac-09",
+        unit: "reverb_design",
+        tag: "残響の周波数特性・Booming",
+        source: "第4週・図3.19-21.pdf",
+        prompt: "残響時間の周波数特性（図3.21）および低音域の音響障害「ブーミング（Booming）」に関する説明として正しいものはどれか？",
+        choices: [
+          "音楽用ホールでは低音域の残響時間を中音域よりやや長く（上昇させ）、講演用では言葉の明瞭度を保つため低音域を短めにするのが一般的である。低音域で吸音不足により残響が異常に長くなると Booming が起きる",
+          "講演用ホールでは語尾が響くよう低音域の残響を中音域の 3 倍以上に長く設計するのが望ましい",
+          "ブーミング（Booming）とは、10 kHz 以上の超高音域が過剰に吸音される現象のことである",
+          "残響時間の周波数特性に激しい凹凸があるほど、豊かな音色になって好ましい"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "講演で低音域の残響が長いと語尾がブンブン響いて言葉の明瞭度を著しく害するため、講演では低音域を中音域より短くするのが好ましいです。",
+          2: "Booming は高音域ではなく「低音域」で室の固有振動が縮退・孤立し吸音不足になることでブンブン響く障害です。",
+          3: "周波数特性に激しい凹凸があると特定の音色（カラーレーション）がついてしまうため好ましくありません。"
+        },
+        explanation: "図3.21 より、音楽では温かみ・迫力のため低音域の残響を中音域よりやや長め（1.1〜1.5倍程度）にし、講演では明瞭度を害さないよう低音域を短めにします。低音域で固有振動が偏り吸音が不足すると、話声の語尾がブンブン響いて明瞭度が著しく低下する「ブーミング（booming）」が生じます。",
+        keyPoint: "音楽＝低域やや長め ／ 講演＝低域短め。低域の異常な残響＝「ブーミング（Booming）」！"
+      },
+      {
+        id: "ac-10",
+        unit: "reverb_design",
+        tag: "EDT・Live と Dry",
+        source: "図3.19-21.pdf",
+        prompt: "残響時間（RT60）だけでは同じ値でも聴感が異なる場合があるため、初期減衰の傾きに着目して「0 dB から 10 dB 減衰するまでの時間を 6 倍して求める指標」を何と呼ぶか？また反射音が多くよく響く空間・少なく直接音が強い空間をそれぞれ何と言うか？",
+        choices: [
+          "EDT（Early Decay Time）／ よく響く：live、響かない：dead（dry）",
+          "ITD（Interaural Time Difference）／ よく響く：dry、響かない：live",
+          "NC値 ／ よく響く：booming、響かない：echo",
+          "BRIR ／ よく響く：soft、響かない：hard"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "ITD は両耳間時間差（水平面方向知覚の手掛かり）です。また live と dry の意味も逆になっています。",
+          2: "NC値は室内暗騒音の評価曲線です。",
+          3: "BRIR は両耳空間インパルス応答（Binaural Room Impulse Response）です。"
+        },
+        explanation: "V. L. Jordan が提案した EDT（Early Decay Time：初期残響時間）は、音源停止直後の 10 dB 減衰時間を 6 倍した指標で、人間の主観的な残響感（響きの豊かさ）と非常に強い相関があります。また反射音が多くよく響く感じを「live（ライブ）」、反射音が少なく直接音が強い感じを「dead（デッド）あるいは dry（ドライ）」と呼びます。",
+        keyPoint: "EDT＝「初期 10 dB 減衰時間 × 6」！響く＝live、響かない（無響的）＝dry / dead。"
+      },
+      {
+        id: "ac-11",
+        unit: "reverb_design",
+        tag: "コンサートホールの3形状",
+        source: "第4週・残響計画改.pdf",
+        prompt: "コンサートホールの代表的平面形である「Shoe box（シューボックス）型」「Vineyard（ワインヤード）型」「Fan shape（扇）型」の特徴として正しいものはどれか？",
+        choices: [
+          "Shoe box型（ウィーン楽友協会大ホール等）は細長い長方形で側壁からの初期反射音が得やすく豊かな響きを生む。Vineyard型（ベルリン・フィル等）はステージを客席が囲む段々畑状で、Fan shape型は多人数をステージ近くに収容しやすい",
+          "Shoe box型は客席がステージの360°全周を取り囲む円形アリーナ型である",
+          "Fan shape型は側壁がステージに向かって内側にすぼまるため、すべての座席で必ず最強の側方初期反射音が得られる",
+          "Vineyard型は天井がドーム状でエコーを集中させる形状である"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "ステージを客席が取り囲むアリーナ系は Vineyard（ぶどう畑）型（ベルリン・フィルハーモニーやサントリーホール等）です。Shoe box は靴箱のような長方形です。",
+          2: "扇型（Fan shape）は客席数を増やし視認距離を短くできる利点がありますが、側壁が広がるため中央席へ側方初期反射音が届きにくい（対策が必要）という音響的特徴があります。",
+          3: "ドーム天井は音が1点に集中してエコー（焦点障害）を生むため通常避けられます。Vineyard は段々畑状の客席配置を指します。"
+        },
+        explanation: "・Shoe box型（長方形）：幅が狭めで両側壁から豊かな側方初期反射音が得られ、音像の広がり（ASW）や包み込まれ感に優れる（例：ウィーン楽友協会、ボストン・シンフォニー）。\n・Vineyard型（ぶどう畑型）：ステージを囲む小ブロック段床と分割壁面で側方反射音を確保しつつ一体感を高める（例：ベルリン・フィル、サントリーホール）。\n・Fan shape型（扇型）：多数の観客をステージから近い距離に収容でき視覚にも優れる（中間レポートの1万人ホールでも最大距離を72mに抑えるために採用）。",
+        keyPoint: "3形状の特徴：Shoe box（長方形・豊かな側方反射）、Vineyard（囲み型段床）、Fan shape（大収容・近距離視認）。"
+      },
+      {
+        id: "ac-12",
+        unit: "reverb_design",
+        tag: "学校教室・体育館の音響計画",
+        source: "第4週・残響計画改.pdf",
+        prompt: "学校教室や体育館の室内音響計画における基本対策として正しいものはどれか？",
+        choices: [
+          "学校教室では黒板側の前方壁を完全吸音にし、後方の壁はコンクリート打ち放しで強く反射させる",
+          "学校教室では後方の壁を吸音処理（後壁吸音）してフラッターエコーや遅い反射を防ぎ、体育館では大容積により残響が長くなりすぎないよう吸音処理を行う",
+          "体育館は容積が大きいため、残響時間を 5 秒以上に伸ばすことが目標とされる",
+          "教室では天井をすべて完全吸音材にして、教師の声が後ろの席まで届かないようにする"
+        ],
+        correctIndex: 1,
+        wrongReasons: {
+          0: "教室では前方（教壇側）の壁・天井は教師の声を後方へ届ける「有効な初期反射面」として反射性にし、遅いエコーを返す「後方の壁」を吸音する（後壁吸音）のが定石です。",
+          2: "体育館は容積 V が非常に大きく放置すると残響が 3〜5 秒以上になって放送が全く聞き取れなくなるため、残響が長くなりすぎないよう吸音計画が必要です。",
+          3: "天井全面を完全吸音にすると後部座席への初期反射音まで消えて声が届きにくくなります。"
+        },
+        explanation: "第4週ポイントおよび演習問題にある通り：\n・学校教室：前方壁は合板など反射性にして教師の声を後方へ届け、後方壁・側方壁に孔あき石膏ボード等の吸音材を配置（後壁吸音）して有害な反射・エコーを防ぎます。\n・体育館：大容積ゆえに Sabine の式 T = 0.161V/A から残響が過大になりやすいため、天井や壁上部に十分な吸音材を設けて明瞭度を確保します。",
+        keyPoint: "「学校教室＝後壁吸音（前方は反射で声を届ける）」「体育館＝大容積なので残響が長くなりすぎないよう吸音」！"
+      },
+      {
+        id: "ac-13",
+        unit: "reverb_design",
+        tag: "空席時と満席時の残響時間変化",
+        source: "第4週・IMG_4444/4445",
+        prompt: "コンサートホールや教室において、プラスチック製の椅子（α ≒ 0）が置かれている場合、空席時と比べて「満席時」の残響時間はどのように変化するか？また、空席時と満席時の残響差を小さくするためのホール設計上の工夫はどれか？",
+        choices: [
+          "満席時は人体が音を吸収して吸音力 A が増えるため残響時間は【短く】なる。差を小さくするには布張り等の「吸音性の高い劇場椅子」を採用する",
+          "満席時は人体が音を反射するため残響時間は【長く】なる。差を小さくするには金属製椅子を使う",
+          "空席時と満席時で残響時間はまったく変化しない",
+          "満席時は室容積 V が2倍になるため残響時間が長くなる"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "人間の衣服や体は音をよく吸収します（吸音力増加 → 残響は短くなる）。金属製・プラスチック製椅子は空席時の吸音がほぼ0のため、満席時との差が激しくなってしまいます。",
+          2: "プラスチック椅子教室では満席時に100人分の吸音力が加わるため、空席時と満席時で残響時間が大きく変わります。",
+          3: "人が入ることで室容積 V が2倍になることはありません。"
+        },
+        explanation: "人の体・衣服は大きな吸音力を持つため、プラスチック椅子（α=0）の空間では空席時に残響が長く、満席時に短くなります。コンサートホールでは空席時（リハーサル時）と満席時（本番時）の響きの差を抑えるため、空席状態でも着席時に近い吸音率を持つ「布張り・クッション付きの劇場椅子」を採用します（IMG_4445 の吸音率表でも劇場椅子は空席時でも 0.4〜0.6 程度の高い吸音率を持ちます）。",
+        keyPoint: "「満席時は吸音力 A 増 → 残響短縮」「空席と満席の差を減らす＝吸音性のある劇場椅子を使う」！"
+      },
+
+      // ========= 単元3: 室内音場予測・可聴化・騒音評価 (6問) =========
+      {
+        id: "ac-14",
+        unit: "prediction_noise",
+        tag: "幾何音響シミュレーション（虚像法 vs 音線法）",
+        source: "第6-2週・第11週のポイント",
+        prompt: "音波を光線のように直進・鏡面反射する線とみなして室内音場を予測する「幾何音響シミュレーション」の代表的な2手法と、その特徴の組み合わせとして正しいものはどれか？",
+        choices: [
+          "虚像法（Image Method：鏡像音源から反射経路を厳密計算）と 音線法（Ray Tracing：多数の音線を飛ばして複雑形状でも追跡）",
+          "有限要素法（FEM）と 境界要素法（BEM）",
+          "ノイズ遮断法 と インパルス応答積分法",
+          "PCA（主成分分析）と DNN（深層学習）"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "FEM と BEM は波動方程式を直接数値的に解く「波動音響シミュレーション」の手法です。",
+          2: "ノイズ遮断法とインパルス応答積分法は実空間での残響時間測定法です。",
+          3: "PCA と DNN は第11週で登場した HRTF 個人化などに使われる統計・機械学習手法です。"
+        },
+        explanation: "幾何音響シミュレーション（高周波域・大空間に有効、各反射音の到来方向も直接得られる！）の2大手法：\n・虚像法（Image Method）：壁を鏡とみなして虚像音源を配置し、受音点への経路・遅延・入射方向を厳密に計算（初期反射音や単純形状に強い）。\n・音線法（Ray Tracing）：音源から全方位へ多数の音線（レイ）を発射して反射を追跡（扇形ホールや曲面・2層スタンドなど複雑形状にも適用容易）。\n※期末試験大問1で「各反射音の入射方向を得る方法」として必ず書きたい重要技術です！",
+        keyPoint: "幾何音響＝「虚像法（image method）」と「音線法（ray tracing）」！期末大問1の入射方向取得で必須！"
+      },
+      {
+        id: "ac-15",
+        unit: "prediction_noise",
+        tag: "波動音響シミュレーション（FEM/BEM/FDTD）",
+        source: "第6-2週のポイント",
+        prompt: "回折や干渉などの音波の波動性を厳密に扱える「波動音響シミュレーション」の代表的な3手法の名称と略称の組み合わせとして正しいものはどれか？",
+        choices: [
+          "有限要素法（FEM）、境界要素法（BEM）、時間領域有限差分法（FDTD）",
+          "虚像法（IM）、音線法（RT）、可聴化（AU）",
+          "両耳間時間差（ITD）、両耳間レベル差（ILD）、頭部伝達関数（HRTF）",
+          "空間インパルス応答（RIR）、頭部インパルス応答（HRIR）、両耳空間インパルス応答（BRIR）"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "虚像法と音線法は幾何音響シミュレーションであり、波動性を直接解く波動音響ではありません。",
+          2: "ITD・ILD・HRTF は人間の聴覚・方向知覚に関する指標と伝達関数です。",
+          3: "RIR・HRIR・BRIR は音波の伝播経路を表すインパルス応答の名称です。"
+        },
+        explanation: "波動音響シミュレーションの3大手法：\n・FEM（Finite Element Method：有限要素法）— 空間全体を要素分割して波動方程式を解く\n・BEM（Boundary Element Method：境界要素法）— 境界面のみを要素分割して積分方程式を解く\n・FDTD（Finite Difference Time Domain method：時間領域有限差分法）— 空間と時間を格子状に離散化して波動伝播を逐次計算\n幾何音響より高精度（特に低域の回折・定在波）ですが、高周波・大空間では計算量が膨大になります。",
+        keyPoint: "波動音響の3手法：「FEM（有限要素法）」「BEM（境界要素法）」「FDTD（時間領域有限差分法）」！"
+      },
+      {
+        id: "ac-16",
+        unit: "prediction_noise",
+        tag: "1/n 縮尺模型実験（周波数変換・窒素置換）",
+        source: "第6-2週のポイント",
+        prompt: "実物ホールの 1/n（例：1/10）の大きさの「縮尺模型」を使って音響実験を行う際、音の波長を空間と同じ 1/n に揃えるための「周波数変換」と、高周波で過剰になる空気吸収を抑えるための処理の組み合わせとして正しいものはどれか？",
+        choices: [
+          "測定周波数を n 倍（1/10 模型なら 10 倍）にする ／ 模型内部の空気を乾燥空気や窒素に置換する（窒素置換）",
+          "測定周波数を 1/n 倍にする ／ 模型内部に水を満たす",
+          "測定周波数は実物と同じ 1 倍のままにする ／ 模型内部を真空にする",
+          "測定周波数を n² 倍にする ／ 模型内部の湿度を 100% にする"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "波長 λ = c/f を 1/n に縮めるには、周波数 f を【n 倍】にする必要があります（1/n 倍だと波長が n 倍に伸びてしまいます）。",
+          2: "真空中では音波自体が伝搬できません！また周波数も n 倍にする必要があります。",
+          3: "湿気（水蒸気）があると高周波音の空気吸収が激増するため、湿度を上げるのではなく乾燥・窒素置換で空気吸収を減らします。"
+        },
+        explanation: "1/n 縮尺模型では、幾何学寸法が 1/n になるため、音波の波長 λ = c/f も 1/n に一致させるべく測定周波数を「n 倍」にします（例：1/10 模型で実物 1 kHz を測るには 10 kHz を使用）。しかし高周波（超音波帯域）では空気中の水蒸気・酸素による分子吸収が実物より過剰になるため、模型内の空気を窒素で置き換える「窒素置換（または超乾燥空気）」を行って空気吸収を補正します。",
+        keyPoint: "1/n 縮尺模型＝「周波数 n 倍（波長 1/n）」＋「高域の空気吸収を抑える窒素置換」！"
+      },
+      {
+        id: "ac-17",
+        unit: "prediction_noise",
+        tag: "音場の可聴化（Auralization）",
+        source: "第6-2週のポイント",
+        prompt: "建設前のホールや仮想空間の音響設計において、シミュレーションや模型実験から両耳入力信号を予測・生成し、実際に人間が耳で聴いて評価できるようにする技術を何と呼ぶか？",
+        choices: [
+          "音場の可聴化（Auralization）",
+          "マスキング（Masking）",
+          "ブーミング（Booming）",
+          "スケーリング（Scaling）"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "マスキングはある音の存在によって別の音が聞こえにくくなる聴覚現象です。",
+          2: "ブーミングは低音域の残響過多による音響障害です。",
+          3: "スケーリングは HRTF の個人化で耳介サイズに応じて周波数軸を伸縮する手法です。"
+        },
+        explanation: "音場の可聴化（Auralization：可視化 Visualization に対応する聴覚版）とは、室内音場予測（シミュレーションや縮尺模型）によって耳入力信号を予測・生成し、ドライ音源に畳み込んでヘッドホン等で実際に試聴・評価する技術です。期末試験大問1のリアルタイムシステムも、まさにこの可聴化技術の応用です。",
+        keyPoint: "「耳入力信号を予測・生成して実際に聴く技術」＝音場の可聴化（Auralization）！"
+      },
+      {
+        id: "ac-18",
+        unit: "prediction_noise",
+        tag: "暗騒音とNC曲線",
+        source: "第6-2週のポイント",
+        prompt: "コンサートホールやスタジオなどの室内「暗騒音（空調音や外部からの侵入騒音など）」の許容値をオクターブバンドごとに評価するために用いられる基準曲線であり、人間の「最小可聴値」をベースに作られたものはどれか？",
+        choices: [
+          "NC曲線（Noise Criteria curve）",
+          "ROC曲線",
+          "シグモイド曲線",
+          "パレート曲線"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "ROC曲線は機械学習の分類器評価などに用いられる曲線です。",
+          2: "シグモイド曲線はロジスティック回帰等で用いられるS字関数です。",
+          3: "パレート曲線はABC分析の累積比率を表すグラフです。"
+        },
+        explanation: "NC曲線（Noise Criteria curve）は、人間の耳の「最小可聴値（低音域は感度が低く、中〜高音域は感度が高い）」をベースに設計された暗騒音評価曲線です。例えばコンサートホールでは極めて静粛な NC-15〜NC-20 以下、教室では NC-30〜NC-35 以下が目標とされます。",
+        keyPoint: "暗騒音の評価＝「NC曲線（最小可聴値がベース、数値が小さいほど静か）」！"
+      },
+      {
+        id: "ac-19",
+        unit: "prediction_noise",
+        tag: "点音源 vs 無限長線音源の距離減衰（計算）",
+        source: "第6-2週のポイント",
+        prompt: "自由音場において、音源からの距離が r = 2 m から r = 8 m（距離が 4 倍＝倍距離が 2 回）になったとき、「点音源」と「無限長線音源（交通量の多い直線道路など）」の音圧レベルはそれぞれ約何 dB 減衰するか？",
+        codeBlock: "点音源の距離減衰:  ΔL = 20 log₁₀(r₂ / r₁)  （倍距離ごとに -6 dB）\n無限長線音源の距離減衰:  ΔL = 10 log₁₀(r₂ / r₁)  （倍距離ごとに -3 dB）",
+        choices: [
+          "点音源：約 12 dB 減衰 ／ 無限長線音源：約 6 dB 減衰",
+          "点音源：約 6 dB 減衰 ／ 無限長線音源：約 12 dB 減衰",
+          "点音源：約 6 dB 減衰 ／ 無限長線音源：約 3 dB 減衰",
+          "点音源：約 24 dB 減衰 ／ 無限長線音源：約 12 dB 減衰"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "点音源と線音源の減衰量が逆になっています。点音源は球面状に広がるため距離の2乗に反比例（−6 dB/倍距離）し、円筒状に広がる線音源（−3 dB/倍距離）より速く減衰します。",
+          2: "−6 dB と −3 dB は距離が「2倍」のときの減衰量です。2 m → 8 m は距離が「4倍（2倍×2倍）」なのでそれぞれ2倍の 12 dB、6 dB 減衰します。",
+          3: "距離 4 倍を 4 回倍増と取り違えています（2 m → 4 m → 8 m の2回の倍距離）。"
+        },
+        explanation: "距離が 2 m → 8 m で r₂/r₁ = 4 倍（倍距離が2回）になります。\n・点音源（球面波、強度 ∝ 1/r²）：20 log₁₀(4) ≒ 12.0 dB 減衰（倍距離ごとに −6 dB × 2回）\n・無限長線音源（円筒波、強度 ∝ 1/r）：10 log₁₀(4) ≒ 6.0 dB 減衰（倍距離ごとに −3 dB × 2回）\n線音源（高速道路など）は点音源より減衰しにくく、遠くまで騒音が届きます。",
+        keyPoint: "倍距離減衰：「点音源 ＝ −6 dB/倍距離（20 log₁₀）」「無限長線音源 ＝ −3 dB/倍距離（10 log₁₀）」！"
+      },
+
+      // ========= 単元4: HRTFの基礎・水平面と正中面の方向知覚 (7問) =========
+      {
+        id: "ac-20",
+        unit: "hrtf_perception",
+        tag: "RIR・HRIR・BRIRの違い",
+        source: "第7週のポイント",
+        prompt: "音源から受聴者の左右の鼓膜に至る音波の伝播経路における「RIR」「HRIR」「BRIR」の定義の組み合わせとして正しいものはどれか？",
+        choices: [
+          "RIR：空間インパルス応答（直接音＋反射音）／ HRIR：頭部インパルス応答（入射音→両耳入口）／ BRIR：両耳空間インパルス応答（RIRの各到来音に方向別HRIRを畳み込んで合成したもの）",
+          "RIR：頭部インパルス応答 ／ HRIR：ヘッドホン補正特性 ／ BRIR：残響時間",
+          "RIR：無響室のドライ音源 ／ HRIR：部屋の吸音率 ／ BRIR：暗騒音レベル",
+          "RIR・HRIR・BRIR はすべて同じ関数の別名である"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "RIR が「空間（Room）」、HRIR が「頭部（Head-Related）」です。頭文字の R・HR・BR をしっかり区別しましょう。",
+          2: "いずれもインパルス応答（時間領域の伝達特性）であり、ドライ音源や吸音率・暗騒音ではありません。",
+          3: "空間特性（RIR）、頭部・耳介特性（HRIR）、その両方を方向別に統合したもの（BRIR）という明確な階層構造があります。"
+        },
+        explanation: "第7週のブロックダイアグラム（図2）の通り：\n・RIR（Room Impulse Response：空間インパルス応答）：音源から受音点までの直接音および多数の反射音（1〜N）の空間伝播特性。\n・HRIR（Head-Related Impulse Response：頭部インパルス応答）：ある方向から入射した音波が頭部・耳介による回折・反射を経て左右の外耳道入口へ届くまでの特性（周波数領域が HRTF）。\n・BRIR（Binaural Room Impulse Response：両耳空間インパルス応答）：直接音と各反射音それぞれの到来方向に応じた HRIR を畳み込み、左右耳ごとに加算した空間＋頭部の総合伝達特性。",
+        keyPoint: "BRIR ＝ RIR（空間の直接音＋反射音k）＋ 方向別 HRIR_k の合成！期末大問1の図2の核心！"
+      },
+      {
+        id: "ac-21",
+        unit: "hrtf_perception",
+        tag: "3D音響の定義",
+        source: "第7週のポイント",
+        prompt: "第7週の講義で示された「3D音響」の定義として、最も正確なものはどれか？",
+        choices: [
+          "実在あるいは架空の音空間（原音場）において知覚される音像を、『3次元的な音感覚（方向、距離、広がりなど）』も含めて、時間と空間を超えて再現・生成できる音響",
+          "必ず 3 個のスピーカのみを用いてステレオ音声を大音量で再生する音響",
+          "残響時間が 3.0 秒以上になるように加工したエコー音声",
+          "低音域（100 Hz以下）だけを強調する重低音再生技術"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "スピーカの個数が3個という意味ではなく、3次元空間の音像感覚を再現・生成する音響のことです。",
+          2: "残響時間が3秒という意味ではありません。",
+          3: "周波数帯域の強調ではなく、方向・距離・広がりといった空間音像の再現が本質です。"
+        },
+        explanation: "第7週ポイントより、3D音響とは「実在あるいは架空の音空間（原音場）において知覚される音像を、『3次元的な音感覚（方向、距離、広がりなど）』も含めて、時間と空間を超えて再現・生成できる」音響と定義され、XR・VR やライブの遠隔臨場再現の基盤となります。",
+        keyPoint: "3D音響のキーワード：「3次元的な音感覚（方向・距離・広がり）」「時間と空間を超えて再現・生成」！"
+      },
+      {
+        id: "ac-22",
+        unit: "hrtf_perception",
+        tag: "耳軸座標系と4つの面",
+        source: "第7週のポイント",
+        prompt: "空間音響（HRTFの記述）において、球座標系（方位角 φ, 仰角 θ）ではなく「耳軸座標系」がよく用いられる。耳軸座標系の2つの角度と、両耳を結ぶ軸に垂直で頭の中心を前後に縦断する面の名称の組み合わせとして正しいものはどれか？",
+        choices: [
+          "側方角（α）と 上昇角（β） ／ 正中面",
+          "方位角（φ）と 仰角（θ） ／ 水平面",
+          "入射角（θ₁）と 屈折角（θ₂） ／ 横断面",
+          "側方角（α）と 仰角（θ） ／ 矢状面"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "方位角 φ・仰角 θ は球座標系（極座標系）の角度です。第7週のメモにも「球座標系は空間音響では使わない」とあります。",
+          2: "入射角・屈折角はスネルの法則の角度です。また横断面（前額面）は両耳を含んで頭を前後に分ける面です。",
+          3: "耳軸座標系の2つの角度は側方角 α と「上昇角 β」です。また矢状面は正中面に平行な面（正中面から左右にずれた面）を指します。"
+        },
+        explanation: "耳軸座標系（inter-aural polar coordinate system）では、左右の耳を結ぶ線（耳軸）を基準に：\n・側方角 α：左右方向（両耳間差 ITD/ILD に対応）\n・上昇角 β：前後上下方向（スペクトラルキューに対応、正面 0°・頭上 90°・真後ろ 180°）\nと独立に分離できるため空間音響で標準的に使われます。また4つの基準面は「水平面」「横断面（両耳を通る縦断面）」「正中面（鼻と後頭部を通る中央の縦断面）」「矢状面（正中面に平行な面）」です。",
+        keyPoint: "耳軸座標系＝「側方角 α（左右）」＋「上昇角 β（前後上下）」！正中面＝両耳から等距離の中央縦断面。"
+      },
+      {
+        id: "ac-23",
+        unit: "hrtf_perception",
+        tag: "ITD・ILD と コーン状の混同",
+        source: "第8週のポイント",
+        prompt: "水平面の左右方向知覚の2つの手掛かり（両耳間差情報）と、両耳間差情報だけでは前後・上下の位置を判別できない現象の名称として正しいものはどれか？",
+        choices: [
+          "両耳間時間差（ITD）と 両耳間レベル差（ILD） ／ コーン状の混同（Cone of Confusion）",
+          "残響時間（RT）と 初期残響時間（EDT） ／ ブーミング",
+          "支持度 と 確信度 ／ 頭内定位",
+          "透過損失（TL）と 吸音率（α） ／ フラッターエコー"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "RT・EDT・ブーミングは室内残響に関する指標と障害です。",
+          2: "支持度・確信度はデータマイニング（アソシエーションルール）の指標です。",
+          3: "透過損失・吸音率は建築材料の音響特性です。"
+        },
+        explanation: "左右方向の知覚は、音波が近い耳と遠い耳に届く時間差「ITD（両耳間時間差：主に低域で有効）」と、頭部の回折・遮蔽による音圧差「ILD（両耳間レベル差：主に高域で有効）」の2つの両耳間差情報で決まります。しかし、頭を球とみなすと耳軸を中心とした円錐（コーン）面上のすべての点で ITD と ILD が等しくなるため、両耳間差だけでは前後や上下を区別できません。これを「コーン状の混同（Cone of Confusion）」と呼びます。",
+        keyPoint: "左右＝「ITD（時間差）＋ILD（レベル差）」。前後上下が区別できない円錐＝「コーン状の混同」！"
+      },
+      {
+        id: "ac-24",
+        unit: "hrtf_perception",
+        tag: "正中面HRTFの4つの特徴",
+        source: "第9週のポイント（書き込みメモ含む）",
+        prompt: "正中面の頭部伝達関数（HRTF）の物理的特徴（①〜④）に関する記述として【誤っているもの】はどれか？",
+        choices: [
+          "4 kHz 付近のピークは音源の上昇角 β に依存せず、どの方向でも生じる",
+          "正面方向で 6 kHz と 10 kHz 付近にあるノッチは、音源が上方になるにつれて周波数が高くなり、120° 付近で最も高くなる",
+          "ノッチの深さは、水平面に近い場合は深く、上方になるにつれて浅くなる",
+          "正中面は頭の中央なので、左右の耳のHRTF特性は必ず完全に一致する"
+        ],
+        correctIndex: 3,
+        wrongReasons: {
+          0: "これは正しい特徴です（第9週①：4 kHz付近のピークは外耳道・耳甲介共振由来で上昇角に依存せずどの方向でも生じます）。",
+          1: "これは正しい特徴です（第9週②：ノッチ N1, N2 の中心周波数は上昇角 β に応じて変化し、前後上下知覚の決定的な手掛かりになります）。",
+          2: "これは正しい特徴です（第9週③：水平面近くで深いノッチが生じ、上方へ行くほど浅くなります）。"
+        },
+        explanation: "第9週のポイント（特徴④）にある通り、「正中面といえども、左右の特性は必ずしも等しくない。これは、頭部や耳介の形状が完全な左右対称ではないことによる」のが重要な事実です。①4 kHz付近ピークは方向非依存、②6 kHz・10 kHz付近ノッチは上方ほど高周波化し120°付近で最高、③ノッチは水平面近くで深く上方で浅い、④左右は非対称、の4特徴を確実に押さえましょう。",
+        keyPoint: "正中面でも人間の頭部・耳介は完全な左右対称ではないため、左右のHRTFは完全には一致しない！"
+      },
+      {
+        id: "ac-25",
+        unit: "hrtf_perception",
+        tag: "正中面音像定位の3つの問題",
+        source: "第9週のポイント",
+        prompt: "他人の頭部伝達関数（またはダミーヘッド）を用いたときなどに、正中面での音像定位において典型的に発生する「3つの問題」の組み合わせとして正しいものはどれか？",
+        choices: [
+          "①前後誤判定　②音像の上昇　③頭内定位",
+          "①左右の完全反転　②残響の消失　③ハウリング",
+          "①エコー障害　②ブーミング　③定在波",
+          "①音量低下　②ピッチ変化　③遅延増加"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "他人のHRTFでも ITD/ILD は概ね合うため左右方向はほぼ正しく知覚できます（左右反転ではありません）。",
+          2: "エコー・ブーミング・定在波は室内音響設計における障害です。",
+          3: "音量・ピッチ・遅延ではなく、音像の空間的位置の誤知覚（前後・上昇・頭内）が3大問題です。"
+        },
+        explanation: "第9週ポイント（図3.6）の「正中面音像定位における3つの問題」：\n1) 前後誤判定（前の音が後ろに、後ろの音が前に聞こえる）\n2) 音像の上昇（正面などの音が上方へ浮き上がって聞こえる）\n3) 頭内定位（音が頭の外の空間ではなく頭の中に張り付いて聞こえる）\nこれらは、期末試験大問1で「なぜダミーヘッドや他人のHRTFではダメなのか」を説明する際のキラーキーワードです！",
+        keyPoint: "正中面定位の3問題＝「①前後誤判定」「②音像の上昇」「③頭内定位」→ 期末記述で必ず使う！"
+      },
+      {
+        id: "ac-26",
+        unit: "hrtf_perception",
+        tag: "スペクトラルキュー（ピークとノッチ）",
+        source: "第9週のポイント",
+        prompt: "両耳間差（ITD/ILD）がほぼゼロになる正中面で、人間が「前後・上下方向」を知覚するための最も重要な手掛かりと、それが主に現れる周波数帯域として正しいものはどれか？",
+        choices: [
+          "スペクトラルキュー（耳介形状により生じるピークとノッチ）／ 主に 5 kHz 以上の高周波域",
+          "両耳間時間差（ITD）／ 主に 500 Hz 以下の低周波域",
+          "残響時間（RT60）／ 主に 125 Hz 帯域",
+          "ドップラー効果 ／ 主に 20 Hz 以下の超低周波域"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "正中面は左右の耳から等距離なので ITD も ILD もほぼ 0 になり、方向手掛かりになりません。",
+          2: "125 Hz 付近の低音は波長が約 2.7 m と耳介より遥かに大きいため耳介で回折・干渉せず、方向依存のピーク・ノッチが生じません。",
+          3: "ドップラー効果は移動音源による周波数変化であり、静止音源の前後上下定位の手掛かりではありません。"
+        },
+        explanation: "正中面での前後・上下方向知覚は、耳介（耳たぶ）の複雑な凹凸による反射・干渉によって生じる周波数特性の鋭い谷（ノッチ N1, N2…）と山（ピーク P1…）、すなわち「スペクトラルキュー（spectral cues）」によって行われます。耳介の寸法（数 cm）と同等以下の波長となる「5 kHz 以上の高周波成分」が不可欠です（また後方からの音は耳介に遮られて高域が減衰しやすい特徴があります）。",
+        keyPoint: "前後上下知覚＝「5 kHz 以上のスペクトラルキュー（ピーク＆ノッチ）」！耳介形状の個人差がここに直結する！"
+      },
+
+      // ========= 単元5: HRTF標準化/個人化・期末大問リアルタイム再現 (6問) =========
+      {
+        id: "ac-27",
+        unit: "hrtf_final",
+        tag: "ダミーヘッドの限界とロバストHRTF",
+        source: "第11週のポイント_増補版 p.1",
+        prompt: "第11週で学んだ「ダミーヘッド（標準頭部伝達関数）」および「ロバストな頭部伝達関数（typical HRTF）」に関する記述として最も適切なものはどれか？",
+        choices: [
+          "ダミーヘッドの標準HRTFだけでは個人差により前後誤判定や頭内定位が多発するため「音のVRは実現不可能」である。次善策として多くの人に適用しやすい複数のロバストなHRTFから選ぶ方法があるが、究極的には個人化が求められる",
+          "ダミーヘッドは平均的な頭部形状を持つため、世界中の全受聴者に対して前後誤判定率 0% を達成できる",
+          "ロバストなHRTFとは、5 kHz 以上の高周波をすべてカットしたローパスフィルタのことである",
+          "標準HRTFを用いれば、左右方向は全く分からなくなるが上下方向だけは 100% 正確に分かる"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "第11週ポイントに明確に「標準頭部伝達関数では、音のVRは実現不可能」と結論づけられています。",
+          2: "5 kHz 以上をカットするとスペクトラルキューが消えて前後上下が全く分からなくなります。ロバストHRTFは多数の人に比較的合いやすい代表HRTF群のことです。",
+          3: "逆です！他人のHRTF・標準HRTFでは「左右方向は概ねOK」ですが、「前後・上下方向」で大きな誤判定が生じます。"
+        },
+        explanation: "ダミーヘッド（人間の平均的な頭部・胴体・耳介を模したマイク装置）の標準HRTFは、受聴者自身の耳介形状と異なるため平均定位誤差・頭内定位率・前後誤判定率が大きくなり、音のVRは実現できません。そこで複数の代表HRTFから選ぶ「ロバストHRTF（typical HRTF）」や、さらに踏み込んだ「HRTFの個人化」が世界中で研究されています。",
+        keyPoint: "「標準HRTF（ダミーヘッド）では音のVRは実現不可能」→ だから個人化HRTFが必須！"
+      },
+      {
+        id: "ac-28",
+        unit: "hrtf_final",
+        tag: "HRTF個人化の6手法・PNPモデル",
+        source: "第11週のポイント_増補版 p.1",
+        prompt: "ひとりひとりのリスナーに適合するHRTFを選出・生成する「頭部伝達関数の個人化手法」として、第11週で紹介された6つのアプローチに含まれ【ない】ものはどれか？",
+        choices: [
+          "標準HRTFを受聴者の耳介形状に応じて周波数軸上で伸縮（scaling）する方法や、耳介形状から PCA・DNN・スペクトラルキュー周波数推定（best-matching）を用いる方法",
+          "頭部伝達関数をパラメトリックにモデル化し（PNPモデルなど）、アプリでの試聴調整によって個人化HRTFを生成する方法",
+          "受聴者の耳介形状に近い耳の頭部伝達関数をデータベースから選んで用いる方法",
+          "すべての受聴者の耳介を物理的に同じ形に固定して、単一のモノラル音声だけを再生する方法"
+        ],
+        correctIndex: 3,
+        wrongReasons: {
+          0: "これは第11週の個人化手法 ②スケーリング、③PCA合成、④best-matching HRTF選出、⑤DNNによる選択・生成にすべて該当します。",
+          1: "これは第11週の個人化手法 ⑥「頭部伝達関数をモデル化してアプリによる試聴で生成する方法（PNPモデルを用いた個人化HRTF生成）」そのものです。",
+          2: "これは第11週の個人化手法 ①「受聴者の耳介形状に近い耳の頭部伝達関数を用いる方法」に該当します。"
+        },
+        explanation: "第11週で紹介された個人化HRTFの6手法：\n① 耳介形状に近い耳のHRTFを用いる\n② 耳介形状に応じて標準HRTFを周波数軸上で伸縮（scaling）\n③ 耳介形状から PCA によりHRTFを合成\n④ 耳介形状からスペクトラルキュー周波数を推定し best-matching HRTF を選出\n⑤ 耳介形状から DNN で選択・生成（精度は課題あり）\n⑥ パラメトリックモデル（PNPモデル：ピーク・ノッチモデル）をアプリ試聴で生成\n期末記述では、これらを挙げて「受聴者側（自宅）で本人用HRTFを用意する」と具体的に書けると非常に高評価です！",
+        keyPoint: "個人化6手法（類似耳・スケーリング・PCA・best-matching・DNN・PNPアプリ試聴）のうち3〜4個はスラスラ書けるようにしよう！"
+      },
+      {
+        id: "ac-29",
+        unit: "hrtf_final",
+        tag: "両耳入力信号の合成式（時間領域＆周波数領域）",
+        source: "第11週のポイント_増補版 p.2",
+        prompt: "期末予想問題の核となる「両耳入力信号の合成式」について、時間領域 p_{l,r}(t) と周波数領域 P_{l,r}(ω) の関係および演算子の組み合わせとして正しいものはどれか？",
+        choices: [
+          "時間領域：p_{l,r}(t) = s(t) ∗ rir(t) ∗ hrir(t) ∗ g(t)（∗ は畳込み積分） ／ 周波数領域：P_{l,r}(ω) = S(ω) × RTF(ω) × HRTF(ω) × G(ω)（× は複素乗算）",
+          "時間領域：p_{l,r}(t) = s(t) × rir(t) × hrir(t) × g(t)（単純積） ／ 周波数領域：P_{l,r}(ω) = S(ω) + RTF(ω) + HRTF(ω) + G(ω)（加算）",
+          "時間領域：p_{l,r}(t) = s(t) + rir(t) + hrir(t) + g(t) ／ 周波数領域：P_{l,r}(ω) = S(ω) ∗ RTF(ω) ∗ HRTF(ω) ∗ G(ω)",
+          "時間領域も周波数領域もすべて単純な足し算のみで計算できる"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "線形時不変システムの時間領域の応答は単純積ではなく「畳み込み積分（∗）」であり、周波数領域では加算ではなく「複素乗算（×）」になります。",
+          2: "時間領域と周波数領域の演算が取り違えられています（時間領域で畳み込み ∗ ⇔ 周波数領域で複素乗算 ×）。",
+          3: "異なる伝達系を直列に通過する信号処理は足し算では表せません（時間領域で畳み込み積分、周波数領域で複素乗算）。"
+        },
+        explanation: "第11週 p.2 の核心公式：\n・時間領域：p_{l,r}(t) = s(t) ∗ rir(t) ∗ hrir(t) ∗ g(t)（∗：畳込み積分）\n・周波数領域：P_{l,r}(ω) = S(ω) × RTF(ω) × HRTF(ω) × G(ω)（×：複素乗算）\nここで ①s(t),S(ω)：演奏音源信号、②rir(t),RTF(ω)：空間（ホール）インパルス応答・伝達関数、③hrir(t),HRTF(ω)：頭部インパルス応答・伝達関数、④g(t),G(ω)：ヘッドホン補正特性です。リアルタイム処理では FFT で周波数領域へ変換して複素乗算する高速畳み込みが有効です。",
+        keyPoint: "「時間領域＝畳込み積分（∗）」「周波数領域＝複素乗算（×）」の2式と4記号の定義は期末試験で100%必須！"
+      },
+      {
+        id: "ac-30",
+        unit: "hrtf_final",
+        tag: "各反射音の入射方向を取得する方法",
+        source: "第11週のポイント_増補版 p.2",
+        prompt: "両耳入力信号の合成において、hrir(t) / HRTF(ω) は「受聴者の耳介形状」と「各入射音の入射方向」の2点に依存する。直接音だけでなく多数の反射音の到来方向（入射方向）を高精度に取得する方法として適切な組み合わせはどれか？",
+        choices: [
+          "設計ホールの3D形状・吸音率データを用いた「幾何音響シミュレーション（虚像法・音線法）」や、完成ホールでの「近接4点法」による実測（なお Ambisonics マイクは精度面で劣るためあまり推奨されない）",
+          "無指向性マイクを客席に1本だけ置いて録音すれば、すべての反射音の3次元到来方向が一意に求まる",
+          "ホール内の温度計と湿度計の計測値だけから反射音の到来方向を計算する",
+          "Sabine の残響式 T = 0.161V/A を計算すれば、全反射音の到来方向が自動的に得られる"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "無指向性マイク1本では音圧の時間波形（RIR）しか得られず、どの方向（前・後ろ・上・横）から反射音が来たかの3次元方向情報が完全に失われます。",
+          2: "温度や湿度は音速や空気吸収に影響しますが、反射音の3次元到来方向は分かりません。",
+          3: "Sabine の式は拡散音場を仮定したスカラー量（残響時間 T）を与えるだけで、個々の反射音の入射方向は求まりません。"
+        },
+        explanation: "第11週 p.2 の超重要ポイント！各反射音ごとに正しい方向別の HRTF を畳み込むには、反射音の3次元到来方向が必要です。\n・事前予測：幾何音響シミュレーション（虚像法・音線法：第6週）\n・実測：近接4点法（4本の近接マイクへの到達時間差から各反射音の3次元到来方向を高精度推定）\n※Ambisonics マイクという選択肢もありますが、講義メモにもある通り空間分解能の面で正確性が低いため、幾何音響シミュレーションや近接4点法を主手法として挙げるのが高評価のコツです。",
+        keyPoint: "反射音の入射方向取得＝「幾何音響シミュレーション（虚像法・音線法）」＋「近接4点法」（Ambisonicsは精度面で非推奨と補足できれば完璧！）"
+      },
+      {
+        id: "ac-31",
+        unit: "hrtf_final",
+        tag: "ヘッドホン補正 g(t), G(ω) の役割",
+        source: "第11週のポイント_増補版 p.2",
+        prompt: "両耳入力信号の合成式における第4項「g(t), G(ω)（ヘッドホン補正のインパルス応答・伝達関数）」を畳み込む目的として正しいものはどれか？",
+        choices: [
+          "ヘッドホン自体の周波数特性の偏りやヘッドホン〜外耳道入口間の伝達特性を逆フィルタで打ち消し、外耳道入口に正確な両耳入力信号を再現するため",
+          "ヘッドホンから出る音にさらにホールの残響を2重に追加するため",
+          "音声データを MP3 形式に圧縮してファイルサイズを小さくするため",
+          "演奏者のマイクのハウリングを防止するため"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "ホールの残響を付与するのは ② rir(t), RTF(ω) の役割です。g(t) は再生機器の癖を取り除く補正フィルタです。",
+          2: "g(t) は音声コーデックの圧縮処理ではなく、電気音響伝達特性の補正です。",
+          3: "g(t) は受聴者側のヘッドホン再生系に掛ける補正特性であり、会場マイクのハウリング対策ではありません。"
+        },
+        explanation: "せっかく s(t) ∗ rir(t) ∗ hrir(t) で理想的な両耳入力信号を計算しても、実際に再生するヘッドホンには機種固有の周波数特性（低音が強調されている、高域のスペクトラルキュー帯域に凹凸がある等）や装着時の外耳道結合特性があります。その伝達特性の逆特性（逆フィルタ）を g(t), G(ω) として掛けることで、受聴者の外耳道入口に現地と全く同じ音圧を届けられます。",
+        keyPoint: "g(t), G(ω)＝「ヘッドホン固有の周波数特性・外耳道伝達特性を打ち消す逆フィルタ（ヘッドホン補正）」！"
+      },
+      {
+        id: "ac-32",
+        unit: "hrtf_final",
+        tag: "なぜ現場でダミーヘッド収録してはいけないか",
+        source: "第11週のポイント_増補版 p.2",
+        prompt: "期末予想問題において「会場の客席にダミーヘッドを置いてバイノーラル録音し、そのまま世界中にライブ配信する方式」が本質的な欠陥を持つ理由として最も適切なものはどれか？",
+        choices: [
+          "現場で収録した時点でダミーヘッド（特定形状）のHRTFが音に焼き込まれてしまい、世界中の受聴者それぞれのHRTF個人差から抜け出せず（前後誤判定・音像の上昇・頭内定位が発生）、また受聴者の頭部運動への追従や自由な座席選択も困難になるため",
+          "ダミーヘッドはマイクを1本しか内蔵しておらずモノラル録音しかできないため",
+          "ダミーヘッドで録音するとインターネット回線で音声データを送信することが技術的に不可能になるため",
+          "ダミーヘッドではホールの残響が一切録音されずドライ音源になってしまうため"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "ダミーヘッドは左右の耳に計2本のマイクを内蔵したバイノーラル録音装置です。",
+          2: "2chステレオ音声として配信すること自体は簡単ですが、それが「世界中の人に現地と全く同じ音を届ける」という要件を満たせないのが問題の本質です。",
+          3: "ダミーヘッド録音にはホールの残響もダミーヘッドのHRTFもすべて混ざって収録されてしまい、後から分離できません。"
+        },
+        explanation: "第11週 p.2 の締めの最重要メッセージ：「また、HRTFを含んだ音を現場で収録すると HRTF の個人差から抜け出せない。」\nダミーヘッド配信は手軽ですが、受け手全員に「他人の耳」を強制することになり、正中面での前後誤判定・音像の上昇・頭内定位が避けられません。さらに受聴者が頭を動かしたときの追従（ヘッドトラッキング）もできなくなります。だからこそ、ドライ音源＋空間情報と、受聴者側での個人化HRTF畳み込みを分離する設計が不可欠です。",
+        keyPoint: "「HRTFを含んだ音を現場収録すると個人差から抜け出せない」— 答案の冒頭にこれを書くだけで評価が一気に上がります！"
+      },
+      // ========= エクストラステージ: 未出題範囲 予想問題 (10問) =========
+      {
+        id: "ac-ex01",
+        unit: "extra",
+        tag: "デシベル（dB）の合成計算",
+        source: "第1〜2週 音響基礎・エクストラ予想問題",
+        prompt: "互いに無相関（位相がランダム）で、単独で 70 dB の音圧レベルを発生する音源が2台同時に鳴ったときの合成音圧レベルと、同じ音源が10台同時に鳴ったときの合成音圧レベルの組み合わせとして正しいものはどれか？",
+        choices: [
+          "2台で 73 dB（+3 dB）、10台で 80 dB（+10 dB）",
+          "2台で 140 dB（2倍）、10台で 700 dB（10倍）",
+          "2台で 76 dB（+6 dB）、10台で 90 dB（+20 dB）",
+          "2台でも10台でも 70 dB のまま変化しない"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "デシベルは対数尺度なので単純な足し算や掛け算はできません。",
+          2: "+6 dB（20 log₁₀ 2）や +20 dB（20 log₁₀ 10）になるのは「完全に同位相（コヒーレント）で音圧振幅そのものが2倍・10倍になった場合」です。無相関音源はエネルギー（音圧の2乗）の和になるため 10 log₁₀ N です。",
+          3: "音源が増えれば音響エネルギーも増えるため、音圧レベルは確実に上昇します。"
+        },
+        explanation: "無相関な等レベル音源が N 台重なると、音響エネルギー（I）が N 倍になるため、レベル増加分は ΔL = 10 log₁₀ N [dB] となります。\n・N = 2 台：10 log₁₀ 2 ≈ +3.0 dB → 70 + 3 = 73 dB\n・N = 10 台：10 log₁₀ 10 = +10.0 dB → 70 + 10 = 80 dB\n（音圧振幅 p が2倍なら 20 log₁₀ 2 ≈ +6 dB との対比も頻出です！）",
+        keyPoint: "無相関音源 N 台の合成＝「+10 log₁₀ N dB」（2台で +3 dB、10台で +10 dB）！音圧2倍（+6 dB）と区別！"
+      },
+      {
+        id: "ac-ex02",
+        unit: "extra",
+        tag: "臨界距離（Critical Distance）",
+        source: "第3〜4週 室内音場・エクストラ予想問題",
+        prompt: "室内音場における「臨界距離（r_c）」の物理的定義と、部屋の吸音力（室定数 R）を大きくしたときの変化として正しいものはどれか？",
+        choices: [
+          "直接音のエネルギー密度と拡散残響音のエネルギー密度が等しくなる距離であり、吸音力を大きくするほど r_c は大きく（遠くまで直接音が優勢に）なる",
+          "音が完全に聞こえなくなる最大到達距離であり、吸音力を大きくするほど r_c は小さくなる",
+          "音源から壁までの最短距離であり、吸音率とは無関係である",
+          "直接音と残響音の位相差がちょうど180°になって完全に打ち消し合う距離である"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "吸音力を大きくすると残響音が小さくなるため、直接音が残響音に勝る範囲（臨界距離 r_c）はむしろ「広がり（大きく）」ます。",
+          2: "壁までの幾何学的な距離ではなく、音場エネルギーのバランスで決まる音響指標です（r_c ≈ 0.141 √(Q・R)）。",
+          3: "拡散音場では位相はランダムとみなすため、位相干渉の打ち消し距離ではありません。"
+        },
+        explanation: "音源からの距離 r が増えると直接音は 1/r² で減衰しますが、拡散残響音は室内でほぼ一定です。両者のエネルギーが一致する境界が臨界距離 r_c = √(Q・R / 16π) ≈ 0.141√(Q・R) です。r < r_c では直接音が支配的で明瞭度が高く、r > r_c では残響音が支配的になります。吸音力を増やす（または指向性係数 Q の高いスピーカを使う）と r_c が伸びて遠くまで聞き取りやすくなります。",
+        keyPoint: "臨界距離 r_c＝「直接音＝残響音となる距離」！吸音力A・指向性Qが大きいほど r_c は伸びる！"
+      },
+      {
+        id: "ac-ex03",
+        unit: "extra",
+        tag: "吸音材3タイプの周波数特性比較",
+        source: "第3〜4週 吸音材料・エクストラ予想問題",
+        prompt: "建築音響で用いられる3種類の吸音構造（①多孔質型：グラスウール等、②板・膜振動型：合板＋背後空気層、③共鳴器型：ヘルムホルツ共鳴器・有孔板）の吸音周波数特性の組み合わせとして正しいものはどれか？",
+        choices: [
+          "①多孔質型＝中高音域に有効、②板振動型＝低音域に有効、③共鳴器型＝特定の共鳴周波数付近（中低音域）を選択的に吸音",
+          "①多孔質型＝超低音域のみ、②板振動型＝超高音域のみ、③共鳴器型＝全周波数で常に吸音率1.0",
+          "3種類ともすべての周波数で完全に同一の吸音率を示す",
+          "①多孔質型は背後空気層を設けると低音域の吸音率が必ず低下する"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "多孔質型は空気の粒子速度が大きい壁から λ/4 の位置で摩擦損失が大きいため、波長の短い中高音域で高い吸音率を示します。低音対策に使うのが板振動型・共鳴器型です。",
+          2: "材料の物理メカニズムが全く異なるため、周波数特性を補い合うように組み合わせて設計します。",
+          3: "多孔質材の背後に空気層を設けると、壁面から材料までの距離が広がり、より波長の長い低音域の吸音率が向上します。"
+        },
+        explanation: "室内の残響時間周波数特性を平坦にするには3タイプの使い分けが不可欠です：\n・多孔質型（グラスウール・ロックウール）：細孔内の空気の粘性摩擦で熱変換 → 中〜高音域に有効（背後空気層で低域改善）\n・板・膜振動型（合板・石膏ボード＋空気層）：板の曲げ振動の内部損失 → 低音域に有効（Booming対策！）\n・共鳴器型（ヘルムホルツ共鳴器・有孔板）：穴の空気塊と背後空洞のばねによる共鳴 → 特定の狙った周波数帯を選択吸音",
+        keyPoint: "多孔質＝「中高音」、板振動＝「低音」、共鳴器＝「特定周波数のピンポイント吸音」！"
+      },
+      {
+        id: "ac-ex04",
+        unit: "extra",
+        tag: "遮音の質量則とコインシデンス効果",
+        source: "第3週 遮音・透過損失・エクストラ予想問題",
+        prompt: "単板の壁の遮音性能（透過損失 TL）に関する「質量則」と、高周波数帯で遮音性能が急激に落ち込む「コインシデンス効果」の説明として正しいものはどれか？",
+        choices: [
+          "質量則では面密度（壁の重さ）または周波数が2倍になるごとに透過損失が約 +6 dB（実際には約 5 dB）増加するが、入射音波の壁面上の見かけの波長と壁板の曲げ波の波長が一致する周波数付近ではコインシデンス効果により透過損失が大きく低下する",
+          "壁が軽いほど遮音性能が高く、周波数が低いほど透過損失が大きくなるのが質量則である",
+          "コインシデンス効果とは、壁が完全に音を吸収して透過損失が無限大になる現象である",
+          "二重壁にしても中空層の効果はなく、常に単板と同じ透過損失しか得られない"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "質量則は「重い壁ほど、また高い周波数ほど遮音しやすい（TL ∝ 20 log₁₀(m・f)）」という法則です。",
+          2: "コインシデンス効果は音が壁を筒抜けに透過しやすくなる「遮音の弱点（ディップ）」です。",
+          3: "二重壁は質量則を超える高い遮音性能を得られます（ただし低域の共鳴透過には注意が必要）。"
+        },
+        explanation: "壁を透過する音を抑える基本が質量則（TL ≈ 20 log₁₀(f・m) − 42.5 dB）で、面密度 m や周波数 f が2倍になると理論上 +6 dB（実測では約 4〜5 dB）遮音性能が上がります。しかし斜め入射する音の壁に沿った波長と、板自身の曲げ振動の波長が一致する「臨界周波数（コインシデンス周波数）」では板が大きく共振して音が筒抜けになり、TLが大きく落ち込みます。",
+        keyPoint: "質量則＝「重さ2倍・周波数2倍で約+5〜6 dB遮音」、コインシデンス効果＝「曲げ波一致による透過損失の落ち込み」！"
+      },
+      {
+        id: "ac-ex05",
+        unit: "extra",
+        tag: "ハース効果（先行音効果）と初期反射音",
+        source: "第4〜5週 ホール音響・エクストラ予想問題",
+        prompt: "コンサートホールやスピーカ拡声において、直接音から約 5〜35 ms（最大約 50 ms）以内に到来する初期反射音が人間の聴覚に与える現象「ハース効果（先行音効果）」の説明として正しいものはどれか？",
+        choices: [
+          "後から届く反射音が直接音と融合して1つの音として知覚され、音像の方向は最初に届いた直接音の方向に定位しつつ、音の豊かさ・音量感・見かけの音源の幅（ASW）が増す",
+          "10 ms 遅れた反射音は必ず不快なやまびこ（エコー）として分離して聞こえる",
+          "後から届いた反射音の方向に必ず音像が引きずられて定位する",
+          "初期反射音は一切ない（無響室と同じ）ほうがコンサートホールとして最も心地よい"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "エコーとして分離して聞こえ始めるのは概ね 50 ms（距離差約 17 m）以上の遅延がある場合です。50 ms 以内なら直接音と統合されます。",
+          2: "最初に届いた音（先行音＝直接音）の方向へ定位するからこそ「先行音効果」と呼ばれます。",
+          3: "初期の側方反射音（特にシューボックス型ホールの側壁反射）があるからこそ、豊かな拡がり感（ASW）と包まれ感（LEV）が生まれます。"
+        },
+        explanation: "ハース効果（先行音効果 / Precedence Effect）により、直接音から 30〜50 ms 以内に届く初期反射音は別々の音にならず直接音に統合されます。PA（拡声）では客席スピーカに適切なディレイをかけてステージ上の直接音を先に届かせることで「ステージから自然な大音量が鳴っている」ように聞かせます。またホール設計では側方からの初期反射音が豊かな拡がり感を生みます。",
+        keyPoint: "ハース効果（先行音効果）＝「30〜50 ms以内の反射音は直接音に融合し、先行音の方向に定位＋音量＆拡がり感UP」！"
+      },
+      {
+        id: "ac-ex06",
+        unit: "extra",
+        tag: "フラッターエコーと凹面フォーカシング",
+        source: "第5週 室内音響障害・エクストラ予想問題",
+        prompt: "室内音響設計において避けるべき代表的な音響障害である「フラッターエコー（多重反響・鳴き竜）」と「音の焦点（フォーカシング）」の発生原因と対策の組み合わせとして正しいものはどれか？",
+        choices: [
+          "フラッターエコー＝平行に向かい合う反射性の硬い壁面間で発生（対策：壁面の傾斜・吸音・拡散）／ フォーカシング＝凹面（ドーム天井や円弧状後壁）への集中反射で発生（対策：凸面拡散・吸音処理）",
+          "フラッターエコー＝吸音材を貼りすぎた部屋で発生 ／ フォーカシング＝部屋を完全に四角形にすると必ず発生",
+          "どちらも屋外の無響状態でのみ発生する現象である",
+          "フラッターエコーは低音のみ、フォーカシングは必ず残響時間が0秒の部屋でのみ発生する"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "吸音材を貼るとむしろフラッターエコーは解消されます。フラッターエコーは反射率の高い平行面同士で音が往復してビーンと鳴り響く障害です。",
+          2: "どちらも屋内の壁・天井の幾何学形状によって生じる代表的な建築音響障害です。",
+          3: "フラッターエコーは手を叩いたときの中高域の金属的な響きとして顕著に現れ、フォーカシングはドーム天井や扇形ホールの円弧状後壁で特定座席に音が集中する問題です。"
+        },
+        explanation: "1万人扇形ホールなどの設計レポートでも超重要なチェックポイントです！\n・フラッターエコー：平行な硬い壁面間で音が高速往復する現象 → 壁を数度傾ける、片面に吸音材や拡散体を配置して防止。\n・フォーカシング：円弧状の後壁やドーム天井（凹面）が凹面鏡のように特定点に音を集めてしまう現象 → 凸面状の拡散パネル（リブ）や吸音処理で分散させます。",
+        keyPoint: "平行反射壁＝「フラッターエコー」、凹面壁・ドーム＝「フォーカシング」→ 傾斜・拡散・吸音で対策！"
+      },
+      {
+        id: "ac-ex07",
+        unit: "extra",
+        tag: "シュレーダー周波数（波動 vs 幾何の境界）",
+        source: "第6週 音場シミュレーション・エクストラ予想問題",
+        prompt: "室内音場シミュレーションにおいて、波動音響（FEM/BEM/FDTD）と幾何音響（虚像法・音線法）の適用境界の目安となる「シュレーダー周波数 f_s ≈ 2000 √(T / V)」の正しい解釈はどれか？",
+        choices: [
+          "f_s より低い周波数では波長が長く室内固有モードが疎なため波動音響解析が必要であり、f_s より高い周波数ではモードが密集して統計的・幾何音響近似が妥当になる",
+          "f_s より高い周波数ほど波の回折や干渉が支配的になるため、高音域こそ必ず波動音響解析を使わねばならない",
+          "部屋が広い（容積 V が大きい）ほど f_s は高くなり、大ホールほど幾何音響が使えなくなる",
+          "シュレーダー周波数は人間の可聴上限である 20,000 Hz に常に固定されている"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "逆です。波長が室内寸法に比べて十分短い「高周波数（f > f_s）」ほど音が光線のように直進する幾何音響近似が成り立ちます。",
+          2: "式 f_s ≈ 2000√(T/V) より、容積 V が大きい大ホールほど f_s は低く（数十 Hz）なり、広い帯域で幾何音響が有効になります。",
+          3: "部屋の容積 V と残響時間 T によって決まる固有の境界周波数（大ホールなら約 20〜50 Hz、小部屋なら約 150〜300 Hz）です。"
+        },
+        explanation: "シュレーダー周波数 f_s ≈ 2000√(T/V) [Hz] は、室内の固有モードが互いに重なり合って拡散音場とみなせるようになる境界周波数です。f < f_s の低音域では定在波・回折の影響が大きいため波動音響（FDTD/FEM/BEM）、f > f_s の中高音域では計算コストの低い幾何音響（虚像法・音線法）を使うハイブリッド手法が実用的です。",
+        keyPoint: "f < f_s（低域）＝「波動音響（固有モード支配）」、f > f_s（中高域）＝「幾何音響近似が有効」！"
+      },
+      {
+        id: "ac-ex08",
+        unit: "extra",
+        tag: "時間領域の畳み込み vs 周波数領域の乗算（FFT）",
+        source: "第7・11週 リアルタイム合成・エクストラ予想問題",
+        prompt: "期末大問の両耳入力信号リアルタイム合成において、時間領域の畳み込み演算 y(t) = s(t) * rir(t) * hrir(t) * g(t) を周波数領域 Y(ω) = S(ω)・RTF(ω)・HRTF(ω)・G(ω) へ変換して処理する（オーバーラップセーブ／オーバーラップアド等のFFT高速畳み込み）最大の工学的メリットは何か？",
+        choices: [
+          "時間領域の複雑な畳み込み積分（計算量 O(N²)）が、周波数領域では各周波数ごとの単純な乗算（FFTを含め計算量 O(N log N)）に変換され、長い残響応答でもリアルタイム処理が可能になるため",
+          "周波数領域に変換するとヘッドホン補正 G(ω) や HRTF(ω) が不要になるため",
+          "周波数領域で計算するとホールの残響時間が半分に短縮されるため",
+          "時間領域の畳み込みと周波数領域の乗算は数学的に全く別の結果を与えるため"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "どちらの領域でも4要素すべてが必要であり、数学的に等価な変換です。",
+          2: "残響時間自体は変わりません。計算速度（演算量）が劇的に向上するのが目的です。",
+          3: "畳み込み定理により、時間領域の畳み込みと周波数領域の積は数学的に完全に等価です。"
+        },
+        explanation: "畳み込み定理（Convolution Theorem）により、時間領域の畳み込みはフーリエ変換後の周波数領域では単なる「掛け算」になります。たとえばサンプリング周波数 48 kHz で残響2秒（約10万タップ）のRIRを直接畳み込むと膨大な積和演算が必要ですが、FFTを用いたブロック畳み込み（Overlap-Add / Overlap-Save）を使えば O(N log N) でリアルタイム音声合成が実現できます。",
+        keyPoint: "時間領域「畳み込み O(N²)」⇔ 周波数領域「単純乗算（FFTで O(N log N)）」＝リアルタイム処理の鍵！"
+      },
+      {
+        id: "ac-ex09",
+        unit: "extra",
+        tag: "頭部運動（動的キュー）による前後・上下混同の解消",
+        source: "第8〜9週 3D音響知覚・エクストラ予想問題",
+        prompt: "静止状態では同じ ITD・ILD となる「コーン状の混同（Cone of Confusion）」上で前後誤判定や上下誤判定が起きやすいが、受聴者が頭を少し左右に回す（動的キュー：Dynamic Cues）ことで前後が一瞬で判別できる理由はどれか？",
+        choices: [
+          "頭を右に回したとき、前方の音源なら右耳に近づいて ITD が右優勢へ変化するのに対し、後方の音源なら逆に左耳優勢へ変化するため、頭部回転方向に対する ITD/ILD の変化の符号で前後が一意に判別できる",
+          "頭を動かすと音波の周波数そのものがドップラー効果で2倍に変化するため",
+          "頭を動かすと外耳（耳介）の形が物理的に変形するため",
+          "頭を動かすと部屋の残響時間がゼロになるため"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "人の頭部回転速度は音速（340 m/s）に比べて極めて小さいため、ドップラー効果ではなく ITD/ILD の時間変化の方向が手がかりになります。",
+          2: "耳介の形状は変わりません。音源と両耳の相対角度が変化することが本質です。",
+          3: "部屋の残響時間は頭を動かしても変わりません。"
+        },
+        explanation: "頭を固定した状態では正面 0° と真後ろ 180° はどちらも ITD = 0, ILD = 0 ですが、頭を右へ 10° 回すと、正面の音源は「相対的に左 10°」になり左耳に早く届きます。一方、真後ろの音源は「相対的に右 170°」になり右耳に早く届きます！この「頭部運動に連動した両耳間差の変化（動的キュー）」を再現するには、VR/ヘッドホンでヘッドトラッキングにより HRTF をリアルタイム切替する必要があります。",
+        keyPoint: "頭を回すと前方音源と後方音源で ITD の変化方向が真逆になる＝「動的キュー」が前後混同を強力に解消！"
+      },
+      {
+        id: "ac-ex10",
+        unit: "extra",
+        tag: "ヘッドホン再生 vs スピーカ再生（クロストークキャンセル）",
+        source: "第7・11週 3D音響再生・エクストラ予想問題",
+        prompt: "バイノーラル信号（両耳入力信号）をヘッドホンではなく「前方の2chステレオスピーカ」で再生して3D音響を実現しようとする際に必ず問題となる現象と、その解決技術はどれか？",
+        choices: [
+          "クロストーク（左スピーカの音が右耳にも、右スピーカの音が左耳にも漏れ込む現象）が発生するため、逆フィルタで漏れ込みを打ち消す「クロストークキャンセル（トランスオーラル再生）」が必要になる",
+          "スピーカ再生では直接音が一切耳に届かないため、必ず無響室を撤去する必要がある",
+          "スピーカ再生では低音しか出ないため、サブウーファーだけで解決する",
+          "ヘッドホン再生よりもスピーカ再生のほうがクロストークが完全にゼロで容易である"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "スピーカ再生でも直接音は届きますが、左右チャンネルが両耳に交差して届く（クロストーク）ことが最大の問題です。",
+          2: "帯域の問題ではなく、空間音響の左右分離（クロストーク）の問題です。",
+          3: "左右の耳が物理的に独立しているヘッドホンのほうがクロストークがゼロのためバイノーラル再生には圧倒的に有利です。"
+        },
+        explanation: "ヘッドホンは左チャンネルを左耳のみ、右チャンネルを右耳のみに届けられるため、バイノーラル合成信号を直接再生できます。一方、ステレオスピーカでは左スピーカの音が右耳にも回り込む「クロストーク」が起こり、せっかく畳み込んだ HRTF や ITD/ILD が崩れてしまいます。これを逆行列フィルタで相殺するのが「クロストークキャンセル（トランスオーラル方式）」ですが、スイートスポット（頭の位置）が狭いという課題があります。",
+        keyPoint: "ヘッドホン＝「クロストークなし」、2chスピーカ再生＝「クロストークキャンセル（トランスオーラル）」が必要！"
+      }
+    ];
+
+    /* =====================================================================
+       4. 重要公式・用語解説集データ（タブ3）
+       ===================================================================== */
+    const REF_ITEMS = [
+      { week: "第1・3週", term: "拡散音場（Diffuse Sound Field）", formula: "① 全点でエネルギー密度均一 ／ ② 伝搬方向が全方位等確率", desc: "残響理論の基本仮定。実際の部屋には完全な拡散音場は存在しないが、残響時間の設計・評価の基準モデルとなる。" },
+      { week: "第1・3週", term: "残響時間（RT60 / T）", formula: "音源停止後、エネルギー密度が 60 dB 減衰（10⁻⁶＝100万分の1）する時間", desc: "定常状態（放射エネルギー＝吸収エネルギー）から音源を止めた後の減衰時間。減衰過程は E(t) = (4W / cᾱS) exp(−cᾱS t / 4V)。" },
+      { week: "第1・3・4週", term: "Sabine の残響式・吸音力", formula: "T = 0.161 V / A [s],   A = Sᾱ = ∑ Sᵢαᵢ [m²]", desc: "V：室容積[m³]、A：室全体の吸音力（等価吸音面積[m²]）、Sᵢ・αᵢ：各面の面積と吸音率。平均吸音率が小さい室でよく一致。" },
+      { week: "第1・3週", term: "Eyring の残響式・平均自由行路", formula: "T = 0.161 V / {−S ln(1 − ᾱ)},   d = 4V / S [m]", desc: "平均吸音率 ᾱ が大きい室でも成り立つ式（ᾱ=1でT=0）。d は反射から次の反射までの平均距離。" },
+      { week: "第2週", term: "吸音率・透過損失・スネルの法則", formula: "sin θ₁ / c₁ = sin θ₂ / c₂   （透過損失：コンクリート 30–70 dB、石膏ボード 10–40 dB）", desc: "カーテンやカーペットは低中域であまり吸音しない。音波は音速の遅い側（低温側）へ屈折する。" },
+      { week: "第4週", term: "残響計画・Booming・EDT", formula: "EDT ＝ 初期 10 dB 減衰時間 × 6", desc: "最適残響は教会＞コンサート＞オペラ＞会議場＞スタジオ。音楽は低域やや長め、講演は低域短め。低域吸音不足で Booming 発生。響く＝live、響かない＝dry/dead。" },
+      { week: "第4週", term: "ホール形状と教室・体育館計画", formula: "Shoe box型 / Vineyard型 / Fan shape（扇）型", desc: "Shoe box は側方反射豊か、Vineyard は囲み型、Fan shape は大収容（中間レポート1万人扇形ホール：V=64,000m³, S=17,200m², 目標0.75s）。教室は後壁吸音、体育館は過長残響防止。" },
+      { week: "第6-2週", term: "幾何音響 vs 波動音響シミュレーション", formula: "幾何：虚像法・音線法 ／ 波動：FEM・BEM・FDTD", desc: "幾何音響は大空間・高域に強く各反射音の入射方向を直接算出可能。波動音響は低域の回折・定在波を厳密に解けるが計算負荷大。" },
+      { week: "第6-2週", term: "1/n 縮尺模型・可聴化・NC曲線", formula: "周波数 n 倍 ＋ 窒素置換 ／ 可聴化（Auralization） ／ NC曲線（最小可聴値ベース）", desc: "縮尺模型は波長を 1/n にするため周波数を n 倍し、高域空気吸収を窒素置換で補正。NC曲線は暗騒音の許容基準。" },
+      { week: "第6-2週", term: "点音源 vs 無限長線音源の距離減衰", formula: "点音源：−6 dB/倍距離（20 log₁₀ r₂/r₁） ／ 線音源：−3 dB/倍距離（10 log₁₀ r₂/r₁）", desc: "点音源は球面拡散、無限長線音源（道路騒音など）は円筒拡散のため線音源の方が遠くまで減衰しにくい。" },
+      { week: "第7週", term: "RIR・HRIR・BRIR と 3D音響の定義", formula: "BRIR ＝ 各到来音 RIR_k ∗ 方向別 HRIR_k の左右耳合成", desc: "3D音響＝3次元的な音感覚（方向・距離・広がり等）も含め時間と空間を超えて再現・生成する音響。耳軸座標系（側方角α, 上昇角β）と4つの面（水平・横断・正中・矢状）を用いる。" },
+      { week: "第8週", term: "水平面方向知覚（ITD・ILD・コーン状の混同）", formula: "左右方向＝ITD（時間差）＋ILD（レベル差）", desc: "他人のHRTFでも左右方向は概ねOKだが前後誤判定が生じる。ITD/ILDだけでは円錐面上の前後上下を判別できない（コーン状の混同）。" },
+      { week: "第9週", term: "正中面HRTFとスペクトラルキュー", formula: "前後上下知覚 ＝ 5 kHz 以上のピーク＆ノッチ", desc: "正中面の3問題：①前後誤判定、②音像の上昇、③頭内定位。4kHz付近ピークは方向非依存、6kHz/10kHzノッチは上方ほど高周波化（120°付近最高）、水平面近くで深く上方で浅い、左右は非対称。" },
+      { week: "第11週", term: "HRTFの標準化（限界）と個人化6手法", formula: "①類似耳 ②周波数スケーリング ③PCA合成 ④best-matching ⑤DNN ⑥PNP試聴モデル", desc: "ダミーヘッドの標準HRTFでは音のVRは実現不可能。受聴者本人にフィットする個人化HRTFを自宅側で用意することが不可欠。" },
+      { week: "第11週", term: "期末大問：両耳入力信号のリアルタイム合成式", formula: "p_{l,r}(t) = s(t) ∗ rir(t) ∗ hrir(t) ∗ g(t)  ⇔  P_{l,r}(ω) = S(ω) × RTF(ω) × HRTF(ω) × G(ω)", desc: "①ドライ音源 s(t) ②空間インパルス応答 rir(t)（＋幾何音響／近接4点法による入射方向）③本人の個人化 hrir(t) ④ヘッドホン補正 g(t)。現場ダミーヘッド収録は個人差固定のためNG！" }
+    ];
+
+    /* =====================================================================
+       5. 状態管理（localStorage: MANALABホームと自動連携）
+       ===================================================================== */
+    const STORAGE_KEY = "acoustics_exam_progress_v1";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return { solvedIds: [], weakIds: [], totalAnswered: 0, totalCorrect: 0, essayChecks: {} };
+        }
+        const p = JSON.parse(raw);
+        return {
+          solvedIds: Array.isArray(p.solvedIds) ? p.solvedIds : [],
+          weakIds: Array.isArray(p.weakIds) ? p.weakIds : [],
+          totalAnswered: typeof p.totalAnswered === "number" ? p.totalAnswered : 0,
+          totalCorrect: typeof p.totalCorrect === "number" ? p.totalCorrect : 0,
+          essayChecks: p.essayChecks && typeof p.essayChecks === "object" ? p.essayChecks : {}
+        };
+      } catch (e) {
+        return { solvedIds: [], weakIds: [], totalAnswered: 0, totalCorrect: 0, essayChecks: {} };
+      }
+    }
+
+    let progress = loadProgress();
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       6. タブ切替
+       ===================================================================== */
+    function switchMainTab(tab) {
+      const inPlay = session && !document.getElementById("panelQuiz").classList.contains("hidden") && !document.getElementById("quizPlay").classList.contains("hidden");
+      if (tab !== "quiz" && inPlay && session.records.length > 0) {
+        if (!confirm("確認問題集の演習途中です。タブを切り替えますか？\n（途中経過は自動保存され、いつでも続きから再開できます）")) {
+          return;
+        }
+        saveAcActiveSession();
+      }
+      document.getElementById("panelEssay").classList.toggle("hidden", tab !== "essay");
+      document.getElementById("panelQuiz").classList.toggle("hidden", tab !== "quiz");
+      document.getElementById("panelRef").classList.toggle("hidden", tab !== "ref");
+
+      document.getElementById("tabBtnEssay").classList.toggle("active", tab === "essay");
+      document.getElementById("tabBtnQuiz").classList.toggle("active", tab === "quiz");
+      document.getElementById("tabBtnRef").classList.toggle("active", tab === "ref");
+
+      if (tab === "quiz") {
+        renderQuizHome();
+      }
+      if (window.ManalabSuite && typeof window.ManalabSuite.setQuizActive === "function") {
+        const stillPlaying = tab === "quiz" && Boolean(session) && !document.getElementById("quizPlay").classList.contains("hidden");
+        window.ManalabSuite.setQuizActive(stillPlaying, { label: session ? session.label : "", hasAutoSave: true });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =====================================================================
+       7. タブ1：7大採点ポイントチェックリスト描画
+       ===================================================================== */
+    function renderRubric() {
+      const container = document.getElementById("rubricList");
+      container.innerHTML = "";
+      let checkedCount = 0;
+
+      RUBRIC_ITEMS.forEach((item) => {
+        const isChecked = !!progress.essayChecks[item.id];
+        if (isChecked) checkedCount++;
+        const el = document.createElement("label");
+        el.className = `rubric-item ${isChecked ? "checked" : ""}`;
+        el.style.cursor = "pointer";
+        el.innerHTML = `
+          <input type="checkbox" class="rubric-check" ${isChecked ? "checked" : ""}
+            onchange="toggleRubric('${item.id}', this.checked)" />
+          <div class="rubric-body">
+            <div class="rubric-head">
+              <span class="rubric-title">${item.title}</span>
+              <span class="rubric-pts">${item.pts}</span>
+            </div>
+            <p class="rubric-desc">${item.desc}</p>
+            <div class="rubric-kw">${item.kw}</div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      document.getElementById("rubricProgressBadge").textContent = `理解チェック：${checkedCount} / ${RUBRIC_ITEMS.length}`;
+      const kpiEssay = document.getElementById("kpiEssayPts");
+      if (kpiEssay) kpiEssay.textContent = `${checkedCount} / ${RUBRIC_ITEMS.length}`;
+    }
+
+    function toggleRubric(id, checked) {
+      progress.essayChecks[id] = checked;
+      saveProgress();
+      renderRubric();
+    }
+
+    /* =====================================================================
+       8. タブ2：確認問題集ロジック（誤答ピンポイント解説完備）
+       ===================================================================== */
+    let session = null;
+
+    function getQuestionsByUnit(unitId) {
+      return QUESTIONS.filter((q) => q.unit === unitId);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuizHome() {
+      const solvedSet = new Set(progress.solvedIds);
+      const weakSet = new Set(progress.weakIds);
+      const totalQ = QUESTIONS.length;
+      const solvedCount = solvedSet.size;
+      const solvedPct = Math.round((solvedCount / totalQ) * 100);
+      const accPct = progress.totalAnswered > 0
+        ? Math.round((progress.totalCorrect / progress.totalAnswered) * 100)
+        : null;
+      const essayDone = Object.values(progress.essayChecks).filter(Boolean).length;
+
+      document.getElementById("kpiSolved").textContent = `${solvedCount} / ${totalQ}`;
+      document.getElementById("kpiSolvedPct").textContent = `達成率 ${solvedPct}%`;
+      document.getElementById("kpiAccuracy").textContent = accPct !== null ? `${accPct} %` : "-- %";
+      document.getElementById("kpiTotalAns").textContent = `解答回数 ${progress.totalAnswered} 回`;
+      document.getElementById("kpiWeak").textContent = `${weakSet.size} 問`;
+      document.getElementById("kpiEssayPts").textContent = `${essayDone} / ${RUBRIC_ITEMS.length}`;
+
+      const btnWeak = document.getElementById("btnWeakMode");
+      btnWeak.disabled = weakSet.size === 0;
+      btnWeak.textContent = `🔥 弱点だけ集中復習（${weakSet.size}問）`;
+
+      const dueIds = window.ManalabCore ? window.ManalabCore.getDueItems("ac").map((x) => x.itemId) : [];
+      const srsDueSet = new Set(dueIds);
+      const bmIds = window.ManalabCore ? window.ManalabCore.getBookmarks("ac").map((x) => x.itemId) : [];
+      const btnSrs = document.getElementById("btnSrsMode");
+      if (btnSrs) {
+        const srsCount = QUESTIONS.filter((q) => srsDueSet.has(q.id)).length;
+        btnSrs.textContent = srsCount > 0 ? `⏰ 忘却曲線SRS復習（${srsCount}問）` : `⏰ 忘却曲線SRS復習（未解答から優先）`;
+      }
+      const btnBm = document.getElementById("btnBookmarkMode");
+      if (btnBm) {
+        btnBm.disabled = bmIds.length === 0;
+        btnBm.textContent = `★ 付箋問題（${bmIds.length}問）`;
+      }
+
+      const unitGrid = document.getElementById("unitGrid");
+      unitGrid.innerHTML = "";
+      UNITS.forEach((u) => {
+        const qs = getQuestionsByUnit(u.id);
+        const uSolved = qs.filter((q) => solvedSet.has(q.id)).length;
+        const uPct = Math.round((uSolved / qs.length) * 100);
+        const isDone = uSolved === qs.length;
+        const uDue = qs.filter((q) => srsDueSet.has(q.id)).length;
+
+        const card = document.createElement("article");
+        card.className = "unit-card";
+        card.innerHTML = `
+          <div class="unit-top">
+            <h3 class="unit-title">${u.title}</h3>
+            <div style="display:flex;gap:5px;align-items:center;">
+              ${uDue > 0 ? `<span style="font-size:0.68rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;">⏰ SRS ${uDue}</span>` : ""}
+              <span class="unit-badge ${isDone ? "done" : ""}">${isDone ? "✓ 制覇" : `${qs.length} 問`}</span>
+            </div>
+          </div>
+          <p class="unit-desc">${u.desc}</p>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--text-muted); font-weight:600; margin-bottom:4px;">
+              <span>習得進捗</span>
+              <span>${uSolved} / ${qs.length} (${uPct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${uPct}%;"></div>
+            </div>
+          </div>
+          <div class="unit-footer">
+            <span class="unit-source">${u.lectures}</span>
+            <button type="button" class="btn btn-primary" style="padding:7px 14px; font-size:0.82rem;" onclick="startQuiz('unit', '${u.id}')">
+              演習スタート →
+            </button>
+          </div>
+        `;
+        unitGrid.appendChild(card);
+      });
+      renderAcResumeBanner();
+    }
+
+    const AC_SESSION_KEY = "ac_quiz_active_session_v1";
+
+    function saveAcActiveSession() {
+      if (!session || !session.questions || session.questions.length === 0) return;
+      try {
+        const nextIdx = session.answered ? session.index + 1 : session.index;
+        if (nextIdx >= session.questions.length) {
+          localStorage.removeItem(AC_SESSION_KEY);
+          return;
+        }
+        localStorage.setItem(AC_SESSION_KEY, JSON.stringify({
+          mode: session.mode,
+          unitId: session.unitId || null,
+          label: session.label,
+          questionIds: session.questions.map((q) => q.id),
+          index: nextIdx,
+          startedAt: session.startedAt || Date.now(),
+          records: session.records.map((r) => ({
+            qId: r.question.id,
+            selectedIndex: r.selectedIndex,
+            isCorrect: r.isCorrect,
+            confidence: r.confidence,
+            statusTag: r.statusTag
+          }))
+        }));
+      } catch (e) {}
+    }
+
+    function loadAcActiveSession() {
+      try {
+        const raw = localStorage.getItem(AC_SESSION_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || !Array.isArray(data.questionIds) || data.questionIds.length === 0) return null;
+        const qById = new Map(QUESTIONS.map((q) => [q.id, q]));
+        const qs = data.questionIds.map((id) => qById.get(id)).filter(Boolean);
+        if (qs.length === 0 || data.index >= qs.length) return null;
+        const recs = (data.records || []).map((r) => {
+          const q = qById.get(r.qId);
+          return q ? { question: q, selectedIndex: r.selectedIndex, isCorrect: Boolean(r.isCorrect), confidence: r.confidence || "high", statusTag: r.statusTag || (r.isCorrect ? "mastered" : "weak") } : null;
+        }).filter(Boolean);
+        return {
+          mode: data.mode || "all",
+          unitId: data.unitId || null,
+          label: data.label || "前回の演習",
+          questions: qs,
+          index: Math.max(0, Math.min(data.index || 0, qs.length - 1)),
+          answered: false,
+          startedAt: data.startedAt || Date.now(),
+          records: recs
+        };
+      } catch (e) { return null; }
+    }
+
+    function clearAcActiveSession() {
+      try { localStorage.removeItem(AC_SESSION_KEY); } catch (e) {}
+    }
+
+    function renderAcResumeBanner() {
+      const slot = document.getElementById("acResumeBannerSlot");
+      if (!slot) return;
+      const saved = loadAcActiveSession();
+      if (!saved || saved.records.length === 0) {
+        slot.innerHTML = "";
+        return;
+      }
+      slot.innerHTML = `
+        <div class="mls-resume-banner" role="region" aria-label="前回の演習の続き">
+          <div>
+            <div class="mls-resume-title">⏯ 前回の演習の途中から再開できます</div>
+            <div class="mls-resume-sub">${escapeHtml(saved.label)} — 問 ${saved.index + 1} / ${saved.questions.length}（${saved.records.length}問解答済み）</div>
+          </div>
+          <div class="mls-resume-actions">
+            <button type="button" class="btn btn-primary" style="padding:8px 15px;font-size:0.84rem;" onclick="resumeAcSavedSession()">▶ 問${saved.index + 1}から再開する</button>
+            <button type="button" class="btn btn-outline" style="padding:7px 11px;font-size:0.78rem;" onclick="discardAcSavedSession()">破棄</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resumeAcSavedSession() {
+      const saved = loadAcActiveSession();
+      if (!saved) { renderAcResumeBanner(); return; }
+      session = saved;
+      switchQuizSubView("play");
+      renderQuestion();
+      if (window.ManalabSuite) ManalabSuite.toast(`▶ 問 ${session.index + 1} / ${session.questions.length} から再開しました`);
+    }
+
+    function discardAcSavedSession() {
+      clearAcActiveSession();
+      renderAcResumeBanner();
+    }
+
+    function switchQuizSubView(sub) {
+      document.getElementById("quizHome").classList.toggle("hidden", sub !== "home");
+      document.getElementById("quizPlay").classList.toggle("hidden", sub !== "play");
+      document.getElementById("quizResult").classList.toggle("hidden", sub !== "result");
+      if (window.ManalabSuite && typeof window.ManalabSuite.setQuizActive === "function") {
+        window.ManalabSuite.setQuizActive(sub === "play" && Boolean(session), { label: session ? session.label : "", hasAutoSave: true });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let acActiveRecallBar = null;
+    let acCurrentHintUsed = false;
+
+    function startQuiz(mode, unitId) {
+      let list = [];
+      let label = "";
+
+      if (mode === "unit") {
+        const u = UNITS.find((x) => x.id === unitId);
+        list = getQuestionsByUnit(unitId);
+        label = u ? u.title : "単元演習";
+      } else if (mode === "mock") {
+        list = shuffle(QUESTIONS).slice(0, 10);
+        label = "🎯 全範囲ランダム模試（10問）";
+      } else if (mode === "weak") {
+        const weakSet = new Set(progress.weakIds);
+        list = QUESTIONS.filter((q) => weakSet.has(q.id));
+        if (list.length === 0) return;
+        label = "🔥 弱点集中復習モード";
+      } else if (mode === "srs") {
+        const dueIds = window.ManalabCore ? window.ManalabCore.getDueItems("ac").map((x) => x.itemId) : [];
+        const qById = new Map(QUESTIONS.map((q) => [q.id, q]));
+        list = dueIds.map((id) => qById.get(id)).filter(Boolean);
+        if (list.length === 0) {
+          const solvedSet = new Set(progress.solvedIds);
+          const unseen = QUESTIONS.filter((q) => !solvedSet.has(q.id));
+          list = shuffle(unseen.length > 0 ? unseen : QUESTIONS).slice(0, 10);
+          label = "⏰ 忘却曲線SRS（新規・優先10問）";
+        } else {
+          label = `⏰ 忘却曲線SRS復習（${list.length}問）`;
+        }
+      } else if (mode === "bookmarks") {
+        const bmSet = new Set(window.ManalabCore ? window.ManalabCore.getBookmarks("ac").map((x) => x.itemId) : []);
+        list = QUESTIONS.filter((q) => bmSet.has(q.id));
+        if (list.length === 0) return;
+        label = `★ 付箋問題 集中演習（${list.length}問）`;
+      } else if (mode === "all") {
+        list = [...QUESTIONS];
+        label = `📚 全${QUESTIONS.length}問 通し演習`;
+      }
+
+      session = {
+        mode,
+        unitId: unitId || null,
+        label,
+        questions: list,
+        index: 0,
+        answered: false,
+        startedAt: Date.now(),
+        records: []
+      };
+      saveAcActiveSession();
+
+      switchQuizSubView("play");
+      renderQuestion();
+    }
+
+    function exitQuiz() {
+      if (session && session.records.length > 0 && session.records.length < session.questions.length) {
+        saveAcActiveSession();
+        if (window.ManalabSuite) ManalabSuite.toast("💾 途中経過を保存しました（「続きから再開」から戻れます）");
+      }
+      session = null;
+      renderQuizHome();
+      switchQuizSubView("home");
+    }
+
+    function confirmResetProgress() {
+      if (!confirm("音響工学応用の問題集進捗（解答履歴・チェックリスト）をリセットしますか？")) return;
+      progress = { solvedIds: [], weakIds: [], totalAnswered: 0, totalCorrect: 0, essayChecks: {} };
+      saveProgress();
+      renderRubric();
+      renderQuizHome();
+    }
+
+    function renderQuestion() {
+      const q = session.questions[session.index];
+      session.answered = false;
+
+      document.getElementById("quizModeLabel").textContent = session.label;
+      document.getElementById("quizCounter").textContent = `${session.index + 1} / ${session.questions.length}`;
+      const pct = Math.round((session.index / session.questions.length) * 100);
+      document.getElementById("quizProgressBar").style.width = `${pct}%`;
+
+      document.getElementById("qTag").textContent = q.tag;
+      document.getElementById("qSource").textContent = `出典：${q.source}`;
+      document.getElementById("qPrompt").textContent = q.prompt;
+
+      const extra = document.getElementById("qExtraContainer");
+      extra.innerHTML = "";
+      if (q.codeBlock) {
+        extra.className = "q-extra-box";
+        const pre = document.createElement("pre");
+        pre.className = "q-code";
+        pre.textContent = q.codeBlock;
+        extra.appendChild(pre);
+      } else {
+        extra.className = "hidden";
+      }
+
+      const choicesEl = document.getElementById("choicesContainer");
+      choicesEl.innerHTML = "";
+      q.choices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span style="flex:1;min-width:0;">${escapeHtml(choiceText)}</span>`;
+        btn.onclick = () => handleSelectChoice(idx);
+        choicesEl.appendChild(btn);
+      });
+
+      // アクティブ・リコールバー（確信度・段階ヒント・50/50・付箋）
+      acCurrentHintUsed = false;
+      const arSlot = document.getElementById("acActiveRecallSlot");
+      const hintDrawer = document.getElementById("acHintDrawer");
+      arSlot.innerHTML = "";
+      hintDrawer.classList.add("hidden");
+      hintDrawer.innerHTML = "";
+      let hintStage = 0;
+
+      if (window.ManalabSuite) {
+        acActiveRecallBar = ManalabSuite.createActiveRecallBar({
+          subject: "ac",
+          itemId: q.id,
+          title: q.tag,
+          unit: q.unit,
+          onHint: (btn) => {
+            acCurrentHintUsed = true;
+            hintStage += 1;
+            hintDrawer.classList.remove("hidden");
+            const unitObj = UNITS.find((u) => u.id === q.unit);
+            if (hintStage === 1) {
+              hintDrawer.innerHTML = `<strong>💡 ヒント1（単元・出題観点）：</strong>${escapeHtml(unitObj ? unitObj.title : q.unit)}（出典：${escapeHtml(q.source)}）の論点「<strong>${escapeHtml(q.tag)}</strong>」に着目しよう！`;
+              btn.textContent = "💡 さらにヒント";
+            } else {
+              const kp = q.keyPoint || q.explanation || "";
+              const clipped = kp.length > 46 ? kp.slice(0, 46) + "…" : kp;
+              hintDrawer.innerHTML += `<div style="margin-top:5px;border-top:1px dashed #FCD34D;padding-top:5px;"><strong>💡 ヒント2（着眼点）：</strong>${escapeHtml(clipped)}</div>`;
+              btn.disabled = true;
+            }
+          },
+          onFiftyFifty: () => {
+            acCurrentHintUsed = true;
+            const wrongIdxs = q.choices.map((_, i) => i).filter((i) => i !== q.correctIndex);
+            const toCut = shuffle(wrongIdxs).slice(0, Math.min(2, wrongIdxs.length));
+            const btns = document.querySelectorAll("#choicesContainer .choice-btn");
+            toCut.forEach((i) => {
+              if (btns[i]) {
+                btns[i].classList.add("is-eliminated");
+                btns[i].disabled = true;
+              }
+            });
+          }
+        });
+        arSlot.appendChild(acActiveRecallBar);
+      }
+
+      document.getElementById("acPostAnswerSlot").innerHTML = "";
+      document.getElementById("feedbackPanel").classList.add("hidden");
+    }
+
+    function handleSelectChoice(selectedIdx) {
+      if (!session || session.answered) return;
+      session.answered = true;
+
+      const q = session.questions[session.index];
+      const isCorrect = selectedIdx === q.correctIndex;
+      const confidence = acActiveRecallBar ? acActiveRecallBar.getConfidence() : "mid";
+      if (acActiveRecallBar) acActiveRecallBar.lockControls();
+
+      const solvedSet = new Set(progress.solvedIds);
+      const weakSet = new Set(progress.weakIds);
+      if (isCorrect) {
+        solvedSet.add(q.id);
+        weakSet.delete(q.id);
+      } else {
+        weakSet.add(q.id);
+      }
+      progress.solvedIds = Array.from(solvedSet);
+      progress.weakIds = Array.from(weakSet);
+      progress.totalAnswered += 1;
+      if (isCorrect) progress.totalCorrect += 1;
+      saveProgress();
+
+      let srsResult = null;
+      if (window.ManalabCore) {
+        srsResult = window.ManalabCore.recordReview("ac", q.id, {
+          isCorrect,
+          confidence,
+          title: q.tag,
+          unit: q.unit,
+          hintUsed: acCurrentHintUsed
+        });
+        if (srsResult.goalReachedJustNow && window.ManalabSuite) {
+          ManalabSuite.toast("🎉 今日の問題演習目標を達成しました！", "success");
+        }
+      }
+
+      session.records.push({
+        question: q,
+        selectedIndex: selectedIdx,
+        isCorrect,
+        confidence,
+        statusTag: srsResult ? srsResult.statusTag : (isCorrect ? "solid" : "weak")
+      });
+      saveAcActiveSession();
+
+      const pct = Math.round(((session.index + 1) / session.questions.length) * 100);
+      document.getElementById("quizProgressBar").style.width = `${pct}%`;
+
+      const buttons = document.querySelectorAll("#choicesContainer .choice-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.classList.add("is-correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add("is-wrong");
+        } else {
+          btn.classList.add("is-dimmed");
+        }
+      });
+
+      const panel = document.getElementById("feedbackPanel");
+      panel.className = `feedback-panel ${isCorrect ? "correct" : "wrong"}`;
+
+      document.getElementById("fbTitle").textContent = isCorrect
+        ? "✅ 正解！ばっちり理解できています！"
+        : "❌ 不正解… 誤答ポイントを確認して試験本番に備えよう！";
+      document.getElementById("fbBadge").textContent = isCorrect
+        ? "習得済みに記録"
+        : "弱点リストへ自動登録";
+
+      const compareEl = document.getElementById("fbCompare");
+      const wrongReasonBox = document.getElementById("fbWrongReasonBox");
+
+      if (!isCorrect) {
+        compareEl.classList.remove("hidden");
+        document.getElementById("fbYourChoice").textContent = `(${selectedIdx + 1}) ${q.choices[selectedIdx]}`;
+        document.getElementById("fbCorrectChoice").textContent = `(${q.correctIndex + 1}) ${q.choices[q.correctIndex]}`;
+
+        const specificReason = q.wrongReasons && q.wrongReasons[selectedIdx];
+        if (specificReason) {
+          wrongReasonBox.classList.remove("hidden");
+          document.getElementById("fbWrongReasonText").textContent = specificReason;
+        } else {
+          wrongReasonBox.classList.add("hidden");
+        }
+      } else {
+        compareEl.classList.add("hidden");
+        wrongReasonBox.classList.add("hidden");
+      }
+
+      document.getElementById("fbExplanation").textContent = q.explanation;
+      const diagSlot = document.getElementById("fbDiagramSlot");
+      if (diagSlot) {
+        diagSlot.innerHTML = window.ManalabDiagrams ? window.ManalabDiagrams.getDiagramHtml("ac", q.id, q.tag) : "";
+      }
+      document.getElementById("fbKeyPoint").textContent = q.keyPoint;
+
+      const postSlot = document.getElementById("acPostAnswerSlot");
+      postSlot.innerHTML = "";
+      if (window.ManalabSuite) {
+        postSlot.appendChild(ManalabSuite.createPostAnswerPanel({
+          subject: "ac",
+          itemId: q.id,
+          title: q.tag,
+          unit: q.unit,
+          isCorrect,
+          srsResult
+        }));
+      }
+
+      const isLast = session.index + 1 >= session.questions.length;
+      document.getElementById("btnNextQuestion").textContent = isLast
+        ? "結果と誤答解説まとめを見る →（Enter）"
+        : "次の問題へ →（Enter）";
+
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function nextQuestion() {
+      if (!session || !session.answered) return;
+      if (session.index + 1 < session.questions.length) {
+        session.index += 1;
+        saveAcActiveSession();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        clearAcActiveSession();
+        renderResult();
+        switchQuizSubView("result");
+      }
+    }
+
+    function renderResult() {
+      const total = session.records.length;
+      const correct = session.records.filter((r) => r.isCorrect).length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const missed = session.records.filter((r) => !r.isCorrect);
+      const durationSec = session.startedAt ? Math.max(1, Math.round((Date.now() - session.startedAt) / 1000)) : null;
+
+      const resultBox = document.getElementById("quizResult");
+      if (window.ManalabSuite && typeof window.ManalabSuite.renderExamResult === "function" && resultBox) {
+        const actions = [];
+        if (missed.length > 0) {
+          actions.push({
+            label: `🔥 間違えた ${missed.length} 問だけ解き直す`,
+            variant: "danger",
+            onClick: retryMissedFromSession
+          });
+        }
+        actions.push({
+          label: "🔄 もう一度挑戦する",
+          variant: "primary",
+          onClick: retryCurrentSession
+        });
+        actions.push({
+          label: "🏠 単元一覧に戻る",
+          onClick: exitQuiz
+        });
+
+        window.ManalabSuite.renderExamResult(resultBox, {
+          subject: "ac",
+          modeLabel: session.label,
+          total,
+          correct,
+          durationSec,
+          message:
+            pct === 100
+              ? "🎉 パーフェクト達成！記述本番でも自信を持って書けるレベルです。"
+              : pct >= 70
+                ? "👍 高得点！下の「不正解・未回答のみ」から根拠と公式を確認して満点を目指しましょう。"
+                : "📖 下の『今回の解答結果』で各問題の「なぜこの答えになるのか」解説を読んで解き直すと一気に定着します！",
+          actions,
+          items: session.records.map((rec, idx) => {
+            const q = rec.question;
+            return {
+              id: q.id,
+              number: idx + 1,
+              isCorrect: rec.isCorrect,
+              tag: q.tag,
+              source: q.source,
+              statusTag: rec.statusTag,
+              prompt: q.prompt,
+              userAnswer: `(${rec.selectedIndex + 1}) ${q.choices[rec.selectedIndex]}`,
+              correctAnswer: `(${q.correctIndex + 1}) ${q.choices[q.correctIndex]}`,
+              wrongReason: !rec.isCorrect && q.wrongReasons ? (q.wrongReasons[rec.selectedIndex] || "") : "",
+              explanation: q.explanation,
+              keyPoint: q.keyPoint
+            };
+          })
+        });
+        return;
+      }
+    }
+
+    function retryCurrentSession() {
+      if (!session) return;
+      startQuiz(session.mode === "retry_missed" ? "all" : session.mode, session.unitId);
+    }
+
+    function retryMissedFromSession() {
+      if (!session) return;
+      const missedQs = session.records.filter((r) => !r.isCorrect).map((r) => r.question);
+      if (missedQs.length === 0) return;
+      session = {
+        mode: "retry_missed",
+        unitId: session.unitId,
+        label: `🔥 誤答リベンジ演習（${missedQs.length}問）`,
+        questions: missedQs,
+        index: 0,
+        answered: false,
+        startedAt: Date.now(),
+        records: []
+      };
+      switchQuizSubView("play");
+      renderQuestion();
+    }
+
+    /* =====================================================================
+       9. タブ3：重要公式・用語解説集描画＆検索
+       ===================================================================== */
+    function renderRefGrid() {
+      const qStr = (document.getElementById("refSearchInput").value || "").trim().normalize("NFKC").toLowerCase();
+      const matched = REF_ITEMS.filter((item) => {
+        if (!qStr) return true;
+        const hay = `${item.week} ${item.term} ${item.formula} ${item.desc}`.normalize("NFKC").toLowerCase();
+        return qStr.split(/\s+/).every((t) => hay.includes(t));
+      });
+
+      document.getElementById("refCountLabel").textContent = `${matched.length} / ${REF_ITEMS.length} 項目表示中`;
+      const grid = document.getElementById("refGrid");
+      grid.innerHTML = "";
+      matched.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "ref-card";
+        card.innerHTML = `
+          <div class="ref-card-head">
+            <h3 class="ref-term">${escapeHtml(item.term)}</h3>
+            <span class="ref-week">${escapeHtml(item.week)}</span>
+          </div>
+          <div class="ref-formula">${escapeHtml(item.formula)}</div>
+          <p class="ref-desc">${escapeHtml(item.desc)}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("refSearchInput").addEventListener("input", renderRefGrid);
+
+    /* =====================================================================
+       10. キーボード操作 & URLパラメータ起動対応 & Sabine/Eyringシミュレータ
+       ===================================================================== */
+    function applyAcPreset(v, s, a, q) {
+      document.getElementById("acSimV").value = v;
+      document.getElementById("acSimS").value = s;
+      document.getElementById("acSimA").value = a;
+      document.getElementById("acSimQ").value = q;
+      updateAcSimulator();
+    }
+
+    function updateAcSimulator() {
+      const vEl = document.getElementById("acSimV");
+      if (!vEl) return;
+      const V = Number(vEl.value);
+      const S = Number(document.getElementById("acSimS").value);
+      const a = Number(document.getElementById("acSimA").value);
+      const Q = Number(document.getElementById("acSimQ").value);
+
+      document.getElementById("acSimVV").textContent = V.toLocaleString();
+      document.getElementById("acSimSV").textContent = S.toLocaleString();
+      document.getElementById("acSimAV").textContent = a.toFixed(2);
+      document.getElementById("acSimQV").textContent = Q.toFixed(1);
+
+      const tSabine = (0.161 * V) / Math.max(1e-6, S * a);
+      const tEyring = (0.161 * V) / Math.max(1e-6, -S * Math.log(1 - Math.min(0.999, a)));
+      const rc = 0.057 * Math.sqrt((Q * V) / Math.max(0.05, tEyring));
+
+      document.getElementById("acTsVal").textContent = `${tSabine.toFixed(2)} s`;
+      document.getElementById("acTeVal").textContent = `${tEyring.toFixed(2)} s`;
+      document.getElementById("acRcVal").textContent = `${rc.toFixed(1)} m`;
+
+      const diffPct = Math.round(((tSabine - tEyring) / Math.max(0.01, tEyring)) * 100);
+      const insight = document.getElementById("acSimInsight");
+      if (a >= 0.4) {
+        insight.textContent = `⚠ 平均吸音率 ᾱ=${a.toFixed(2)} と大きいため、Sabine式はEyring式より約 ${diffPct}% 長く過大評価されます（吸音率大ではEyring式が妥当）。`;
+      } else {
+        insight.textContent = `✓ ᾱ=${a.toFixed(2)} の範囲ではSabine式とEyring式の差は約 ${diffPct}%。臨界距離 ${rc.toFixed(1)} m 以遠では拡散残響音が支配的です。`;
+      }
+
+      const maxT = Math.max(2, Math.ceil(Math.max(tSabine, tEyring) * 1.15));
+      const xOf = (t) => 42 + (t / maxT) * 300;
+      const yOf = (db) => 16 + ((-db) / 60) * 140;
+      const sEndX = xOf(Math.min(maxT, tSabine));
+      const eEndX = xOf(Math.min(maxT, tEyring));
+      const svg = document.getElementById("acDecaySvg");
+      if (svg) {
+        svg.innerHTML = `
+          <line x1="42" y1="16" x2="42" y2="156" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="42" y1="156" x2="345" y2="156" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="42" y1="${yOf(-60)}" x2="345" y2="${yOf(-60)}" stroke="#CBD5E1" stroke-dasharray="4,3"/>
+          <text x="6" y="20" font-size="9" fill="#64748B">0 dB</text>
+          <text x="2" y="158" font-size="9" fill="#64748B">-60 dB</text>
+          <text x="310" y="174" font-size="9" fill="#64748B">${maxT.toFixed(1)} s</text>
+          <line x1="42" y1="16" x2="${sEndX.toFixed(1)}" y2="156" stroke="#F59E0B" stroke-width="2.6" stroke-dasharray="6,3"/>
+          <line x1="42" y1="16" x2="${eEndX.toFixed(1)}" y2="156" stroke="#7C3AED" stroke-width="2.8"/>
+          <circle cx="${sEndX.toFixed(1)}" cy="156" r="4" fill="#F59E0B"/>
+          <circle cx="${eEndX.toFixed(1)}" cy="156" r="4" fill="#7C3AED"/>
+          <rect x="210" y="14" width="132" height="36" rx="6" fill="#FFFFFF" stroke="#DDD6FE"/>
+          <line x1="218" y1="26" x2="236" y2="26" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="4,2"/>
+          <text x="241" y="29" font-size="9.5" font-weight="700" fill="#92400E">Sabine (${tSabine.toFixed(2)}s)</text>
+          <line x1="218" y1="40" x2="236" y2="40" stroke="#7C3AED" stroke-width="2.6"/>
+          <text x="241" y="43" font-size="9.5" font-weight="700" fill="#4C1D95">Eyring (${tEyring.toFixed(2)}s)</text>
+        `;
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (!session || document.getElementById("quizPlay").classList.contains("hidden")) return;
+      const key = e.key.toLowerCase();
+      if (!session.answered) {
+        if (["1", "2", "3", "4"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const q = session.questions[session.index];
+          const btns = document.querySelectorAll("#choicesContainer .choice-btn");
+          if (idx >= 0 && idx < q.choices.length && btns[idx] && !btns[idx].disabled) {
+            e.preventDefault();
+            handleSelectChoice(idx);
+          }
+        } else if (key === "z" && acActiveRecallBar) {
+          acActiveRecallBar.setConfidence("high");
+        } else if (key === "x" && acActiveRecallBar) {
+          acActiveRecallBar.setConfidence("mid");
+        } else if (key === "c" && acActiveRecallBar) {
+          acActiveRecallBar.setConfidence("low");
+        } else if (key === "h" && acActiveRecallBar) {
+          acActiveRecallBar.triggerHint();
+        } else if (key === "b" && acActiveRecallBar) {
+          acActiveRecallBar.triggerStar();
+        }
+      } else if (session.answered) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          nextQuestion();
+        } else if (key === "b" && acActiveRecallBar) {
+          acActiveRecallBar.triggerStar();
+        }
+      }
+    });
+
+    // 初期描画
+    renderRubric();
+    renderQuizHome();
+    renderRefGrid();
+    updateAcSimulator();
+
+    (function initFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get("tab");
+      const unit = params.get("unit");
+      const mode = params.get("mode");
+      if (unit && UNITS.some((u) => u.id === unit)) {
+        switchMainTab("quiz");
+        startQuiz("unit", unit);
+      } else if (mode === "srs" || mode === "mock" || mode === "all") {
+        switchMainTab("quiz");
+        startQuiz(mode);
+      } else if (mode === "bookmarks") {
+        switchMainTab("quiz");
+        const bmCount = window.ManalabCore ? window.ManalabCore.getBookmarks("ac").length : 0;
+        if (bmCount > 0) startQuiz("bookmarks");
+      } else if (tab === "quiz" || tab === "ref" || tab === "essay") {
+        switchMainTab(tab);
+      }
+    })();
+
+    let acRedSheetOn = false;
+    function toggleAcRedSheet() {
+      acRedSheetOn = !acRedSheetOn;
+      document.body.classList.toggle("ac-redsheet", acRedSheetOn);
+      const btn = document.getElementById("acRedSheetBtn");
+      btn.classList.toggle("active", acRedSheetOn);
+      btn.textContent = acRedSheetOn
+        ? "🔴 赤シート：ON（赤い公式をタップして確認！）"
+        : "🔴 赤シート（公式を隠す）：OFF";
+      if (!acRedSheetOn) {
+        document.querySelectorAll(".ref-formula.revealed").forEach((el) => el.classList.remove("revealed"));
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!acRedSheetOn) return;
+      const fm = e.target.closest(".ref-formula");
+      if (fm) fm.classList.toggle("revealed");
+    });
+
+    function playAcRewardMovie() {
+      if (window.ManalabReward) {
+        window.ManalabReward.play({
+          kicker: "🎵 ACOUSTIC RESONANCE • INPUT COMPLETE 🎵",
+          title: "SOUND MASTERED!!",
+          subtitle: "残響理論・HRTF個人化・リアルタイムBRIR合成を完全チャージ！いざ確認テストへ！",
+          badges: ["✓ 残響理論＆1万人扇形ホール", "✓ HRTF方向知覚＆個人化6手法", "✓ 両耳入力信号合成式"],
+          palette: ["#C4B5FD", "#7C3AED", "#38BDF8", "#FDE68A", "#F472B6", "#34D399", "#FFFFFF"],
+          goLabel: `🚀 いざ STEP 2：確認問題集（全${QUESTIONS.length}問）へ！ →`,
+          onGo: () => switchMainTab("quiz")
+        });
+      } else {
+        switchMainTab("quiz");
+      }
+    }
+  </script>
+  <script src="../shared-reward.js"></script>
+</body>
+</html>

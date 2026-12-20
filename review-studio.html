@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MANALAB | 全科目横断・復習＆アナリティクススタジオ</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0A1E3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MANALAB" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
+  <style>
+    :root {
+      --bg-page: #F4F7FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF2F7;
+      --navy-dark: #0A1E3D;
+      --navy-main: #0F2C59;
+      --navy-light: #1E4079;
+      --blue-accent: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --green-accent: #059669;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 2px 6px rgba(15, 44, 89, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 44, 89, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-manalab-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-color: #1F2937;
+      --border-strong: #334155;
+      --blue-soft: rgba(37, 99, 235, 0.2);
+      --blue-border: rgba(96, 165, 250, 0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .hub-topbar {
+      background: var(--navy-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .hub-topbar-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hub-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .hub-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      color: #CBD5E1;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .hub-nav-link:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .hub-nav-link.active {
+      background: rgba(37, 99, 235, 0.38);
+      border: 1px solid rgba(147, 197, 253, 0.55);
+      color: #FFFFFF;
+    }
+    .hub-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hub-action-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .hero {
+      background: linear-gradient(135deg, #0A1E3D 0%, #0F2C59 55%, #1D4ED8 100%);
+      color: #FFFFFF;
+      padding: 24px 20px 36px;
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-title { margin: 4px 0 4px; font-size: clamp(1.35rem, 2.6vw, 1.85rem); font-weight: 900; }
+    .hero-sub { margin: 0; font-size: 0.85rem; color: #CBD5E1; }
+
+    .main-wrap {
+      max-width: 1240px;
+      width: 100%;
+      margin: -20px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .kpi-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.55rem; font-weight: 900; color: var(--navy-main); margin: 2px 0; }
+    [data-manalab-theme="dark"] .kpi-val { color: #93C5FD; }
+    .kpi-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+    .studio-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--navy-main); }
+    [data-manalab-theme="dark"] .card-title { color: #93C5FD; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .f-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .f-pill.active {
+      background: var(--navy-main);
+      border-color: var(--navy-main);
+      color: #FFFFFF;
+    }
+    [data-manalab-theme="dark"] .f-pill.active { background: #2563EB; border-color: #60A5FA; }
+
+    .queue-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #2563EB;
+      border-radius: 10px;
+      background: var(--bg-page);
+      margin-bottom: 8px;
+    }
+    .ret-bar-track {
+      width: 84px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border-color);
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ret-bar-fill { height: 100%; border-radius: 999px; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #0F2C59, #2563EB);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--blue-accent); color: var(--blue-accent); }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+    }
+    .meta-table th, .meta-table td {
+      border: 1px solid var(--border-color);
+      padding: 8px;
+      text-align: center;
+    }
+    .meta-table th { background: var(--bg-subtle); font-weight: 800; }
+
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .note-item {
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #2563EB;
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--bg-page);
+    }
+    .search-inp {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-width: 240px;
+    }
+
+    .site-footer {
+      background: var(--navy-dark);
+      color: #94A3B8;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.76rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .note-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .main-wrap { padding: 0 12px; }
+      .studio-card { padding: 14px; min-width: 0; max-width: 100%; overflow-x: clip; }
+      #stMetaTableWrap, #stForecastChart { overflow-x: auto; max-width: 100%; }
+      #stForecastChart { gap: 4px !important; }
+      #stCurveSvg { width: 100%; max-width: 100%; height: auto; }
+      .search-inp { min-width: 0; width: 100%; }
+      .queue-item .btn-primary { width: 100%; justify-content: center; min-height: 42px; }
+      .meta-table { font-size: 0.72rem; }
+      .meta-table th, .meta-table td { padding: 5px 4px; }
+    }
+
+    @media print {
+      .hub-topbar, .hero, .no-print, .site-footer { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .main-wrap { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .studio-card { box-shadow: none !important; border: 1px solid #94A3B8 !important; break-inside: avoid; }
+      .note-item { break-inside: avoid; background: #FFFFFF !important; }
+      #printHeader { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="hub-topbar" aria-label="MANALABナビゲーション">
+    <div class="hub-topbar-inner">
+      <a href="./index.html" class="hub-brand">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>MANALAB</span>
+      </a>
+      <div class="hub-nav-links">
+        <a href="./index.html" class="hub-nav-link">ホーム</a>
+        <span class="hub-nav-link active" aria-current="page">🧠 復習スタジオ</span>
+        <a href="./bosc-portal/index.html" class="hub-nav-link">BoSC 参考文献</a>
+        <a href="./db-quest/index.html?from=portal" class="hub-nav-link">DB工学クエスト</a>
+        <a href="./dm-quiz/index.html" class="hub-nav-link">データマイニング問題集</a>
+        <a href="./acoustics-exam/index.html" class="hub-nav-link">音響工学応用</a>
+        <a href="./physics-10-11/index.html" class="hub-nav-link">物理の世界と先端技術</a>
+        <a href="./card-quiz/index.html" class="hub-nav-link">カード名当てクイズ</a>
+        <button type="button" class="hub-action-btn" onclick="ManalabSuite.openCommandPalette()">⌘K</button>
+        <button type="button" class="hub-action-btn" onclick="ManalabSuite.openWhatsNew()">✨ 更新情報 <span class="mls-new-dot mls-whatsnew-dot" style="display:none;"></span></button>
+        <button type="button" class="hub-action-btn" data-mls-theme-btn onclick="ManalabSuite.toggleTheme()" title="ダークモードに切替" aria-label="テーマ切替">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;color:#BAE6FD;letter-spacing:0.06em;">MANALAB LEARNING SCIENCE STUDIO</div>
+        <h1 class="hero-title">🧠 全科目横断・スマート復習 ＆ アナリティクススタジオ</h1>
+        <p class="hero-sub">忘却曲線SRSキュー・記憶保持率予測・確信度キャリブレーション・誤答パターン分析・直前印刷シートを一元管理</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" style="border:1.5px solid #34D399;background:linear-gradient(135deg,#065F46,#059669);" onclick="ManalabSuite.openAnkiExport()">📱 Anki (.apkg) スマホ書き出し</button>
+        <button type="button" class="btn-primary" style="border:1.5px solid #A5B4FC;background:linear-gradient(135deg,#1E1B4B,#4338CA);" onclick="ManalabSuite.openGitHubSync()">🐙 GitHub クラウド同期</button>
+        <button type="button" class="btn-primary" style="border:1.5px solid #93C5FD;" onclick="window.print()">🖨 直前まとめシートを印刷</button>
+        <a href="./index.html" class="hub-action-btn" style="padding:7px 12px;">← ホームへ戻る</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div id="printHeader" style="display:none;margin-bottom:14px;border-bottom:2px solid #0F2C59;padding-bottom:8px;">
+      <h1 style="margin:0;font-size:1.3rem;">MANALAB 試験直前まとめシート（マイ復習ノート ＆ 付箋）</h1>
+      <div id="printDateLine" style="font-size:0.8rem;color:#475569;"></div>
+    </div>
+
+    <!-- KPI Row -->
+    <section class="kpi-row no-print" aria-label="学習サマリー">
+      <div class="kpi-card">
+        <div class="kpi-label">今日のSRS復習キュー</div>
+        <div id="stDueCount" class="kpi-val">0 問</div>
+        <div id="stDueSub" class="kpi-sub">思い込み誤答・まぐれ正解を最優先</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">連続学習ストリーク</div>
+        <div id="stStreak" class="kpi-val">0 日</div>
+        <div id="stStreakSub" class="kpi-sub">今日の演習 0問 / 集中 0分</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">平均記憶保持率 R(t)</div>
+        <div id="stAvgRet" class="kpi-val">-- %</div>
+        <div id="stTrackedSub" class="kpi-sub">SRS追跡中 0 問</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">復習メモ ＆ 付箋</div>
+        <div id="stNotesCount" class="kpi-val">0 件</div>
+        <div class="kpi-sub">A4直前シートとして印刷可能</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Unified SRS Review Queue -->
+    <section class="studio-card no-print">
+      <div class="card-head">
+        <h2 class="card-title">⏰ 全科目横断・今日の最適復習キュー（記憶保持率の低い順）</h2>
+        <div id="stQueueFilters" class="filter-pills"></div>
+      </div>
+      <div id="stQueueList"></div>
+    </section>
+
+    <!-- Section 2: Forgetting Curve + 7-Day Forecast -->
+    <section class="grid-2 no-print">
+      <div class="studio-card">
+        <div class="card-head">
+          <h2 class="card-title">📉 エビングハウス忘却曲線 ＆ 間隔反復シミュレーション</h2>
+        </div>
+        <svg id="stCurveSvg" width="100%" height="190" viewBox="0 0 420 190" style="background:var(--bg-page);border:1px solid var(--border-color);border-radius:10px;display:block;"></svg>
+        <p style="margin:8px 0 0;font-size:0.76rem;color:var(--text-muted);">
+          復習なしでは急速に低下する記憶保持率 R(t)=e^(-t/S) も、<strong>1日後 → 3日後 → 7日後</strong>と間隔を広げてアクティブ・リコールすることで記憶安定度 S が飛躍的に伸び、長期記憶へ定着します。
+        </p>
+      </div>
+
+      <div class="studio-card">
+        <div class="card-head">
+          <h2 class="card-title">📅 今後7日間のSRS復習負荷予測</h2>
+        </div>
+        <div id="stForecastChart" style="display:flex;align-items:flex-end;gap:10px;height:155px;padding:12px 6px 6px;"></div>
+        <p style="margin:8px 0 0;font-size:0.76rem;color:var(--text-muted);">毎日の復習キューを消化することで、試験直前の詰め込み負荷を平準化できます。</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Metacognition & Mistake Pattern Analyzer -->
+    <section class="grid-2 no-print">
+      <div class="studio-card">
+        <div class="card-head">
+          <h2 class="card-title">🧠 確信度キャリブレーション（メタ認知マトリクス）</h2>
+        </div>
+        <div id="stMetaTableWrap"></div>
+      </div>
+
+      <div class="studio-card">
+        <div class="card-head">
+          <h2 class="card-title">🏷 誤答原因パターン分析（自分の弱点クセを可視化）</h2>
+        </div>
+        <div id="stErrorPatternWrap"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Unified Study Notebook & Printable Cheat-Sheet -->
+    <section id="notes" class="studio-card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">📝 マイ復習ノート ＆ ★ 付箋（試験直前まとめシート）</h2>
+          <p style="margin:2px 0 0;font-size:0.76rem;color:var(--text-muted);" class="no-print">各科目の演習画面で残したメモ・誤答タグ・付箋がここに集約されます。そのままA4印刷できます。</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;" class="no-print">
+          <input id="stNoteSearch" class="search-inp" type="search" placeholder="メモ・問題名・科目で絞り込み..." oninput="renderStudioNotes()" />
+          <button type="button" class="btn-outline" onclick="ManalabSuite.openAnkiExport()">📱 Anki (.apkg)</button>
+          <button type="button" class="btn-outline" onclick="exportStudioMd()">⬇ Markdown出力</button>
+          <button type="button" class="btn-primary" onclick="window.print()">🖨 A4印刷</button>
+        </div>
+      </div>
+      <div id="stNoteSubjectPills" class="filter-pills no-print" style="margin-bottom:12px;"></div>
+      <h3 style="margin:8px 0;font-size:0.88rem;">📝 振り返りメモ</h3>
+      <div id="stNotesGrid" class="note-grid" style="margin-bottom:18px;"></div>
+      <h3 style="margin:8px 0;font-size:0.88rem;">★ 付箋（直前チェック問題）</h3>
+      <div id="stBookmarksGrid" class="note-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>MANALAB 復習スタジオ</strong> — 全6科目横断 SRS・メタ認知・学習ノート統合プラットフォーム
+  </footer>
+
+  <script src="./manalab-core.js"></script>
+  <script src="./manalab-changelog.js"></script>
+  <script src="./manalab-suite.js"></script>
+  <script>
+    let queueSubFilter = "ALL";
+    let noteSubFilter = "ALL";
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderForgettingCurveSvg() {
+      const svg = document.getElementById("stCurveSvg");
+      if (!svg) return;
+      const xOf = (d) => 42 + (d / 14) * 355;
+      const yOf = (r) => 162 - (r / 100) * 140;
+      const makeCurve = (startDay, S, endDay) => {
+        const pts = [];
+        for (let t = startDay; t <= endDay; t += 0.25) {
+          const r = 100 * Math.exp(-(t - startDay) / S);
+          pts.push(`${xOf(t).toFixed(1)},${yOf(r).toFixed(1)}`);
+        }
+        return pts.join(" ");
+      };
+
+      svg.innerHTML = `
+        <line x1="42" y1="20" x2="42" y2="162" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="42" y1="162" x2="398" y2="162" stroke="#94A3B8" stroke-width="1.2"/>
+        <line x1="42" y1="${yOf(80)}" x2="398" y2="${yOf(80)}" stroke="#10B981" stroke-dasharray="4,3" opacity="0.6"/>
+        <text x="6" y="25" font-size="9" fill="#64748B">100%</text>
+        <text x="10" y="${yOf(80) + 3}" font-size="9" fill="#059669" font-weight="700">80%</text>
+        <text x="16" y="164" font-size="9" fill="#64748B">0%</text>
+        <text x="${xOf(1)}" y="178" text-anchor="middle" font-size="9" fill="#64748B">1日</text>
+        <text x="${xOf(4)}" y="178" text-anchor="middle" font-size="9" fill="#64748B">4日</text>
+        <text x="${xOf(10)}" y="178" text-anchor="middle" font-size="9" fill="#64748B">10日</text>
+        <text x="${xOf(14)}" y="178" text-anchor="middle" font-size="9" fill="#64748B">14日</text>
+
+        <polyline points="${makeCurve(0, 1.8, 14)}" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,3" opacity="0.8"/>
+        <polyline points="${makeCurve(0, 1.8, 1)}" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+        <line x1="${xOf(1)}" y1="${yOf(100 * Math.exp(-1/1.8))}" x2="${xOf(1)}" y2="${yOf(100)}" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="2,2"/>
+        <polyline points="${makeCurve(1, 5.2, 4)}" fill="none" stroke="#2563EB" stroke-width="2.6"/>
+        <line x1="${xOf(4)}" y1="${yOf(100 * Math.exp(-3/5.2))}" x2="${xOf(4)}" y2="${yOf(100)}" stroke="#059669" stroke-width="1.6" stroke-dasharray="2,2"/>
+        <polyline points="${makeCurve(4, 15.0, 14)}" fill="none" stroke="#059669" stroke-width="2.8"/>
+
+        <circle cx="${xOf(1)}" cy="${yOf(100)}" r="4" fill="#2563EB"/>
+        <circle cx="${xOf(4)}" cy="${yOf(100)}" r="4" fill="#059669"/>
+        <text x="235" y="34" font-size="9.5" font-weight="800" fill="#059669">── SRS最適反復（長期定着）</text>
+        <text x="235" y="48" font-size="9.5" font-weight="700" fill="#EF4444">--- 復習なし（急激な忘却）</text>
+      `;
+    }
+
+    function renderStudio() {
+      const core = window.ManalabCore;
+      if (!core) return;
+      document.getElementById("printDateLine").textContent = `出力日：${core.toDateKey(new Date())}`;
+
+      const dueAll = core.getDueItems();
+      const allSrs = core.getAllSrsItems();
+      const streak = core.getStreakInfo();
+      const notes = core.getAllNotes();
+      const bookmarks = core.getBookmarks();
+      const meta = core.getMetacognitionStats();
+
+      // KPIs
+      document.getElementById("stDueCount").textContent = `${dueAll.length} 問`;
+      document.getElementById("stDueSub").textContent =
+        `思い込み誤答 ${meta.overconfidentErrors.length} ・ まぐれ正解 ${meta.luckyGuesses.length}`;
+      document.getElementById("stStreak").textContent = `${streak.current} 日`;
+      document.getElementById("stStreakSub").textContent = `今日の演習 ${streak.todayAnswered}問 / 集中 ${streak.todayMinutes}分`;
+      const avgRet = allSrs.length > 0
+        ? Math.round(allSrs.reduce((a, c) => a + c.retention, 0) / allSrs.length)
+        : null;
+      document.getElementById("stAvgRet").textContent = avgRet !== null ? `${avgRet} %` : "-- %";
+      document.getElementById("stTrackedSub").textContent = `SRS追跡中 ${allSrs.length} 問`;
+      document.getElementById("stNotesCount").textContent = `${notes.length + bookmarks.length} 件`;
+
+      // Queue filters
+      const subs = ["ALL", ...Object.keys(core.SUBJECT_META)];
+      document.getElementById("stQueueFilters").innerHTML = subs.map((s) => {
+        const label = s === "ALL" ? `すべて (${dueAll.length})` : `${core.SUBJECT_META[s].short} (${dueAll.filter((x) => x.subject === s).length})`;
+        return `<button type="button" class="f-pill ${queueSubFilter === s ? "active" : ""}" onclick="queueSubFilter='${s}';renderStudio();">${esc(label)}</button>`;
+      }).join("");
+
+      const filteredDue = dueAll.filter((d) => queueSubFilter === "ALL" || d.subject === queueSubFilter);
+      const qList = document.getElementById("stQueueList");
+      if (filteredDue.length === 0) {
+        qList.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">🎉 現在この範囲に期限切れのSRS復習問題はありません！新しい問題を解くとここに自動追加されます。</div>`;
+      } else {
+        qList.innerHTML = filteredDue.slice(0, 30).map((item) => {
+          const sub = core.SUBJECT_META[item.subject] || { short: item.subject, color: "#2563EB", srsHref: "index.html" };
+          const retColor = item.retention < 50 ? "#DC2626" : item.retention < 80 ? "#D97706" : "#059669";
+          const badges = [];
+          if (item.flags && item.flags.includes("overconfident_error")) badges.push(`<span style="font-size:0.68rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#FEF2F2;color:#B91C1C;">🚨 思い込み誤答</span>`);
+          if (item.flags && item.flags.includes("lucky_guess")) badges.push(`<span style="font-size:0.68rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#FEF3C7;color:#92400E;">⚡ まぐれ正解</span>`);
+          if (!item.lastCorrect) badges.push(`<span style="font-size:0.68rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#FEE2E2;color:#DC2626;">✕ 直近誤答</span>`);
+          return `
+            <div class="queue-item" style="border-left-color:${sub.color};">
+              <div style="min-width:200px;flex:1;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                  <span style="font-size:0.72rem;font-weight:800;color:${sub.color};">[${esc(sub.short)}]</span>
+                  <strong style="font-size:0.86rem;">${esc(item.title)}</strong>
+                  ${badges.join("")}
+                </div>
+                <div style="font-size:0.73rem;color:var(--text-muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span>推定記憶保持率: <strong style="color:${retColor};font-family:var(--font-mono);">${item.retention}%</strong>
+                    <span class="ret-bar-track"><span class="ret-bar-fill" style="width:${item.retention}%;background:${retColor};"></span></span>
+                  </span>
+                  <span>正解/挑戦: ${item.totalCorrect || 0}/${item.totalAttempts || 0}</span>
+                </div>
+              </div>
+              <a class="btn-primary" href="./${esc(sub.srsHref)}">この科目をSRS復習 →</a>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // 7-day Forecast
+      const forecast = core.getUpcomingForecast(7);
+      const maxF = Math.max(1, ...forecast.map((f) => f.count));
+      document.getElementById("stForecastChart").innerHTML = forecast.map((f) => {
+        const h = Math.max(8, Math.round((f.count / maxF) * 115));
+        return `
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%;">
+            <span style="font-family:var(--font-mono);font-size:0.76rem;font-weight:800;">${f.count}</span>
+            <div style="width:100%;max-width:46px;height:${h}px;background:${f.label === "今日" ? "linear-gradient(180deg,#2563EB,#0F2C59)" : "#93C5FD"};border-radius:6px 6px 2px 2px;"></div>
+            <span style="font-size:0.72rem;font-weight:700;color:var(--text-muted);">${esc(f.label)}(${esc(f.weekday)})</span>
+          </div>
+        `;
+      }).join("");
+
+      // Metacognition table
+      document.getElementById("stMetaTableWrap").innerHTML = `
+        <table class="meta-table">
+          <thead><tr><th>解答マーク</th><th>✅ 正解</th><th>❌ 不正解</th><th>意味・対策</th></tr></thead>
+          <tbody>
+            <tr><td><strong>✅ 通常解答（未マーク）</strong></td><td style="color:#059669;font-weight:800;">${meta.highCorrect}</td><td style="color:#DC2626;font-weight:800;">${meta.highWrong}</td><td style="text-align:left;font-size:0.74rem;">通常どおり解答（誤答は即復習キューへ）</td></tr>
+            <tr><td><strong>🤔 曖昧マーク</strong></td><td style="color:#2563EB;font-weight:800;">${meta.midCorrect}</td><td style="color:#D97706;font-weight:800;">${meta.midWrong}</td><td style="text-align:left;font-size:0.74rem;">正解でも翌日にもう一度定着確認</td></tr>
+            <tr><td><strong>🎲 テキトウ・勘マーク</strong></td><td style="color:#D97706;font-weight:800;">${meta.lowCorrect}</td><td style="color:#64748B;font-weight:800;">${meta.lowWrong}</td><td style="text-align:left;font-size:0.74rem;">正解でも「まぐれ」扱い→12時間後に再出題</td></tr>
+          </tbody>
+        </table>
+      `;
+
+      // Error Pattern Analysis
+      const counts = {};
+      core.ERROR_TYPES.forEach((e) => { counts[e.id] = 0; });
+      notes.forEach((n) => { if (n.errorType && counts[n.errorType] !== undefined) counts[n.errorType]++; });
+      const maxErr = Math.max(1, ...Object.values(counts));
+      const totalTagged = Object.values(counts).reduce((a, b) => a + b, 0);
+      document.getElementById("stErrorPatternWrap").innerHTML = totalTagged === 0
+        ? `<p style="font-size:0.82rem;color:var(--text-muted);margin:0;">まだ誤答原因タグが記録されていません。各科目の誤答解説で原因タグ（公式混同・読み違い等）を1タップ記録すると、自分の失点クセが可視化されます。</p>`
+        : core.ERROR_TYPES.map((e) => {
+            const c = counts[e.id];
+            const w = Math.round((c / maxErr) * 100);
+            return `
+              <div style="margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.77rem;font-weight:700;margin-bottom:3px;">
+                  <span>🏷 ${esc(e.label)}</span>
+                  <span style="font-family:var(--font-mono);">${c} 件</span>
+                </div>
+                <div style="height:8px;background:var(--bg-subtle);border-radius:999px;overflow:hidden;">
+                  <div style="height:100%;width:${w}%;background:linear-gradient(90deg,#EF4444,#F97316);border-radius:999px;"></div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      renderForgettingCurveSvg();
+      renderStudioNotes();
+    }
+
+    function renderStudioNotes() {
+      const core = window.ManalabCore;
+      if (!core) return;
+      const q = (document.getElementById("stNoteSearch").value || "").trim().normalize("NFKC").toLowerCase();
+      const notes = core.getAllNotes();
+      const bookmarks = core.getBookmarks();
+      const errMap = Object.fromEntries(core.ERROR_TYPES.map((e) => [e.id, e.label]));
+
+      const subs = ["ALL", ...Object.keys(core.SUBJECT_META)];
+      document.getElementById("stNoteSubjectPills").innerHTML = subs.map((s) => {
+        const label = s === "ALL" ? "全科目" : core.SUBJECT_META[s].short;
+        return `<button type="button" class="f-pill ${noteSubFilter === s ? "active" : ""}" onclick="noteSubFilter='${s}';renderStudioNotes();">${esc(label)}</button>`;
+      }).join("");
+
+      const filteredNotes = notes.filter((n) => {
+        if (noteSubFilter !== "ALL" && n.subject !== noteSubFilter) return false;
+        if (!q) return true;
+        const sub = core.SUBJECT_META[n.subject];
+        const hay = `${sub ? sub.name : ""} ${n.title} ${n.text} ${errMap[n.errorType] || ""}`.normalize("NFKC").toLowerCase();
+        return hay.includes(q);
+      });
+
+      const notesEl = document.getElementById("stNotesGrid");
+      notesEl.innerHTML = filteredNotes.length === 0
+        ? `<div style="font-size:0.82rem;color:var(--text-muted);grid-column:1/-1;">該当する振り返りメモはありません。</div>`
+        : filteredNotes.map((n) => {
+            const sub = core.SUBJECT_META[n.subject] || { short: n.subject, color: "#2563EB" };
+            return `
+              <article class="note-item" style="border-left-color:${sub.color};">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                  <strong style="font-size:0.82rem;color:${sub.color};">[${esc(sub.short)}] ${esc(n.title)}</strong>
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    ${n.errorType ? `<span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:#FEF2F2;color:#B91C1C;font-weight:800;">🏷 ${esc(errMap[n.errorType] || n.errorType)}</span>` : ""}
+                    <button type="button" class="btn-outline no-print" style="padding:2px 7px;font-size:0.68rem;" onclick="deleteStudioNote('${esc(n.subject)}','${esc(n.itemId)}')">削除</button>
+                  </div>
+                </div>
+                <div style="font-size:0.82rem;white-space:pre-wrap;">${esc(n.text || "（誤答原因タグのみ記録）")}</div>
+              </article>
+            `;
+          }).join("");
+
+      const filteredBm = bookmarks.filter((b) => {
+        if (noteSubFilter !== "ALL" && b.subject !== noteSubFilter) return false;
+        if (!q) return true;
+        const sub = core.SUBJECT_META[b.subject];
+        return `${sub ? sub.name : ""} ${b.title}`.normalize("NFKC").toLowerCase().includes(q);
+      });
+
+      const bmEl = document.getElementById("stBookmarksGrid");
+      bmEl.innerHTML = filteredBm.length === 0
+        ? `<div style="font-size:0.82rem;color:var(--text-muted);grid-column:1/-1;">該当する付箋問題はありません。</div>`
+        : filteredBm.map((b) => {
+            const sub = core.SUBJECT_META[b.subject] || { short: b.subject, color: "#2563EB", href: "index.html" };
+            return `
+              <article class="note-item" style="border-left-color:#F59E0B;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div>
+                  <span style="font-size:0.74rem;font-weight:800;color:${sub.color};">★ [${esc(sub.short)}]</span>
+                  <strong style="font-size:0.84rem;margin-left:4px;">${esc(b.title)}</strong>
+                </div>
+                <a class="btn-outline no-print" href="./${esc(sub.href)}">開く →</a>
+              </article>
+            `;
+          }).join("");
+    }
+
+    function deleteStudioNote(subject, itemId) {
+      if (!confirm("この振り返りメモを削除しますか？")) return;
+      window.ManalabCore.saveNote(subject, itemId, { text: "", errorType: "" });
+      renderStudio();
+      ManalabSuite.toast("メモを削除しました");
+    }
+
+    function exportStudioMd() {
+      const core = window.ManalabCore;
+      const notes = core.getAllNotes();
+      const bookmarks = core.getBookmarks();
+      const errMap = Object.fromEntries(core.ERROR_TYPES.map((e) => [e.id, e.label]));
+      const lines = [
+        `# MANALAB 試験直前まとめシート (${core.toDateKey(new Date())})`,
+        "",
+        "## 📝 振り返りメモ",
+        ...notes.map((n) => `- **[${core.SUBJECT_META[n.subject]?.short || n.subject}] ${n.title}**${n.errorType ? ` [${errMap[n.errorType]}]` : ""}\n  ${n.text || ""}`),
+        "",
+        "## ★ 付箋（直前チェック）",
+        ...bookmarks.map((b) => `- [${core.SUBJECT_META[b.subject]?.short || b.subject}] ${b.title}`)
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `manalab-review-sheet-${core.toDateKey(new Date())}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      ManalabSuite.toast("⬇ まとめシートをMarkdown出力しました", "success");
+    }
+
+    renderStudio();
+    window.addEventListener("manalab:updated", renderStudio);
+    window.addEventListener("storage", renderStudio);
+    if (window.location.hash === "#print") {
+      setTimeout(() => {
+        const el = document.getElementById("notes");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 150);
+    }
+  </script>
+</body>
+</html>

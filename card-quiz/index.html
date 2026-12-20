@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#0A1E3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MANALAB" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <title>カード名当てクイズ大会 対策問題集 ＆ 全カード図鑑 | MANALAB</title>
+  <style>
+    /* =====================================================================
+       0. MANALAB 共通トップナビゲーション
+       ===================================================================== */
+    .hub-topbar {
+      background-color: #0A1E3D;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .hub-topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .hub-brand:hover {
+      color: #FDA4AF;
+    }
+
+    .hub-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hub-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #CBD5E1;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .hub-nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .hub-nav-link.active {
+      background-color: rgba(225, 29, 72, 0.45);
+      border: 1px solid rgba(253, 164, 175, 0.7);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       1. デザインシステム（クリムゾン・ローズ＆クリーンライト基調）
+       ===================================================================== */
+    :root {
+      --bg-page: #FFF9FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #FFF1F2;
+      --accent-dark: #881337;
+      --accent-main: #BE123C;
+      --accent-bright: #E11D48;
+      --accent-soft: #FFF1F2;
+      --accent-border: #FECDD3;
+      --green-accent: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --red-accent: #DC2626;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --amber-accent: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #F1DDE1;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 2px 6px rgba(136, 19, 55, 0.05);
+      --shadow-md: 0 8px 22px rgba(136, 19, 55, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select {
+      font-family: var(--font-sans);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       2. ヘッダー & 2ステップ切替バー
+       ===================================================================== */
+    .site-header {
+      background: linear-gradient(135deg, #4C0519 0%, var(--accent-main) 55%, var(--accent-bright) 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid #FDA4AF;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(253, 164, 175, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: #FFE4E6;
+    }
+
+    .header-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFF1F2;
+    }
+
+    .step-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-tab {
+      border: 1.8px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--accent-bright);
+      color: var(--accent-main);
+      background: var(--accent-soft);
+    }
+
+    .step-tab.active {
+      background: linear-gradient(135deg, var(--accent-main), var(--accent-bright));
+      border-color: var(--accent-main);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.26);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .step-tab.active .step-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .overall-status {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       3. 共通コンテナ・ボタン
+       ===================================================================== */
+    .container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.12s, background-color 0.12s;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-main), var(--accent-bright));
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.24);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-main);
+    }
+
+    .redsheet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.8px solid #DC2626;
+      background: #FFFFFF;
+      color: #B91C1C;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .redsheet-btn.active {
+      background: #DC2626;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    }
+
+    /* =====================================================================
+       4. STEP 1：全341枚インプット図鑑（赤シート対応）
+       ===================================================================== */
+    .lecture-banner {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lecture-banner h2 {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .lecture-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .filter-toolbar {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .type-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .type-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .type-pill:hover {
+      border-color: var(--accent-bright);
+      color: var(--accent-main);
+    }
+
+    .type-pill.active {
+      background: var(--accent-main);
+      border-color: var(--accent-main);
+      color: #FFFFFF;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+    }
+
+    .concept-select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .catalog-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .dex-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-bright);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dex-card[data-type="A.学生"] { border-left-color: #2563EB; }
+    .dex-card[data-type="B.教師"] { border-left-color: #7C3AED; }
+    .dex-card[data-type="C.ヴァンパイア"] { border-left-color: #BE123C; }
+    .dex-card[data-type="D.持ち物"] { border-left-color: #D97706; }
+    .dex-card[data-type="E.環境"] { border-left-color: #059669; }
+
+    .dex-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dex-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+
+    /* 赤シートモード：カード名＋カード名キーワードを赤く隠す */
+    body.redsheet-on .dex-name,
+    body.redsheet-on .key-term {
+      background: #DC2626;
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 5px;
+    }
+
+    body.redsheet-on .dex-name.revealed,
+    body.redsheet-on .key-term.revealed {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #6EE7B7;
+    }
+
+    .dex-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .stat-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .stat-badge.type { background: #FFF1F2; color: #9F1239; border-color: #FECDD3; }
+    .stat-badge.curated { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+    .stat-badge.solved { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+
+    .dex-effect {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      line-height: 1.65;
+    }
+
+    .dex-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-color);
+      padding-top: 6px;
+      margin-top: auto;
+    }
+
+    .lecture-cta-box {
+      background: linear-gradient(135deg, #4C0519 0%, #9F1239 55%, #E11D48 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-cta-box h3 {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .lecture-cta-box p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #FFE4E6;
+    }
+
+    /* =====================================================================
+       5. STEP 2：クイズ演習画面（4択・タイピング両対応）
+       ===================================================================== */
+    .quiz-setup-card, .quiz-stage-card, .result-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-bright);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.14s;
+    }
+
+    .mode-btn:hover {
+      border-color: #FB7185;
+      background: #FFF1F2;
+    }
+
+    .mode-btn.active {
+      border-color: var(--accent-bright);
+      background: #FFF1F2;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.14);
+    }
+
+    .mode-btn strong {
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+    }
+
+    .mode-btn span {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .setup-options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #F8FAFC;
+    }
+
+    .toggle-opt {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .toggle-opt.active {
+      background: var(--accent-main);
+      color: #FFFFFF;
+    }
+
+    /* 問題カード */
+    .q-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-progress-track {
+      height: 8px;
+      background: #F1F5F9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .q-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-main), #FB7185);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .diff-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .diff-badge.Easy { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .diff-badge.Medium { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .diff-badge.Hard { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+    .q-prompt-box {
+      background: #FFFBFD;
+      border: 1.5px solid var(--accent-border);
+      border-left: 5px solid var(--accent-bright);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.85;
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1.8px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent-bright);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn:disabled { cursor: default; }
+    .choice-btn.is-correct { border-color: var(--green-accent); background: var(--green-soft); color: #064E3B; }
+    .choice-btn.is-wrong { border-color: var(--red-accent); background: var(--red-soft); color: #7F1D1D; }
+    .choice-btn.is-dimmed { opacity: 0.5; }
+
+    /* タイピング解答欄 */
+    .typing-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .typing-input {
+      flex: 1 1 260px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .typing-input:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.16);
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #92400E;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* フィードバック・誤答比較解説 */
+    .feedback-box {
+      margin-top: 16px;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+
+    .feedback-box.correct {
+      background: var(--green-soft);
+      border: 1.5px solid var(--green-border);
+      color: #064E3B;
+    }
+
+    .feedback-box.wrong {
+      background: var(--red-soft);
+      border: 1.5px solid var(--red-border);
+      color: #7F1D1D;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .compare-card {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .compare-card.wrong-picked {
+      border-left: 4px solid var(--red-accent);
+    }
+
+    .compare-card.right-ans {
+      border-left: 4px solid var(--green-accent);
+    }
+
+    .site-footer {
+      background: #0A1E3D;
+      color: #94A3B8;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      border-top: 3px solid #1E4079;
+    }
+
+    .site-footer strong { color: #E2E8F0; }
+
+    @media (max-width: 820px) {
+      .card-grid, .choices-grid, .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .mode-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .choice-btn.is-eliminated {
+      opacity: 0.32;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+    .speed-hud {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      border: 1.5px solid #F43F5E;
+      color: #BE123C;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MANALAB 共通トップナビゲーション -->
+  <nav class="hub-topbar" aria-label="MANALABナビゲーション">
+    <div class="hub-topbar-inner">
+      <a href="../index.html" class="hub-brand">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>MANALAB</span>
+      </a>
+      <div class="hub-nav-links">
+        <a href="../index.html" class="hub-nav-link">ホーム</a>
+        <a href="../review-studio.html" class="hub-nav-link">🧠 復習スタジオ</a>
+        <a href="../bosc-portal/index.html" class="hub-nav-link">BoSC 参考文献</a>
+        <a href="../db-quest/index.html?from=portal" class="hub-nav-link">DB工学クエスト</a>
+        <a href="../dm-quiz/index.html" class="hub-nav-link">データマイニング問題集</a>
+        <a href="../acoustics-exam/index.html" class="hub-nav-link">音響工学応用</a>
+        <a href="../physics-10-11/index.html" class="hub-nav-link">物理の世界と先端技術</a>
+        <span class="hub-nav-link active" aria-current="page">🃏 カード名当てクイズ</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">🃏</div>
+        <div>
+          <h1 class="brand-title">カード名当てクイズ大会 対策道場</h1>
+          <p class="brand-sub">実装済 全341枚 完全図鑑（赤シート暗記）＆ 大会対策 厳選50問・全カード演習（4択 / タイピング両対応）</p>
+        </div>
+      </div>
+      <div class="header-pills">
+        <span class="meta-pill">実装済 全341枚 収録</span>
+        <span class="meta-pill">厳選50問＋無限特訓</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2ステップ切替バー -->
+  <div class="step-bar">
+    <div class="step-bar-inner">
+      <div class="step-tabs" role="tablist" aria-label="学習ステップ切替">
+        <button id="tabLecture" class="step-tab active" type="button" role="tab" aria-selected="true" onclick="switchStep('lecture')">
+          <span class="step-num">STEP 1</span>
+          <span>📖 全341枚 カード図鑑インプット</span>
+        </button>
+        <span style="color:var(--text-muted); font-weight:800;">→</span>
+        <button id="tabQuiz" class="step-tab" type="button" role="tab" aria-selected="false" onclick="switchStep('quiz')">
+          <span class="step-num">STEP 2</span>
+          <span>🏆 カード名当てクイズ演習</span>
+        </button>
+      </div>
+      <div id="overallStatus" class="overall-status">厳選50問: 0/50 ／ 全カード習得: 0/341</div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ===================================================================
+         STEP 1：インプット図鑑（全341枚＋赤シート暗記＋ご褒美ムービー）
+         =================================================================== -->
+    <div id="panelLecture">
+      <div class="lecture-banner">
+        <div>
+          <h2>まずは「カード図鑑＋赤シート」でカード名と効果をインプット！</h2>
+          <p>赤シートをONにすると<strong>カード名が赤く隠れる</strong>ので、効果とステータスだけを見てカード名を当てる大会特訓ができます（カード名タップで答え表示）。</p>
+        </div>
+        <button id="btnRedSheet" type="button" class="redsheet-btn" onclick="toggleRedSheet()">
+          🔴 赤シート（カード名を隠す）：OFF
+        </button>
+      </div>
+
+      <div class="filter-toolbar">
+        <div id="typeFilterPills" class="type-pills"></div>
+        <div class="search-row">
+          <input id="dexSearchInput" class="search-input" type="search" placeholder="カード名・効果・英語IDで検索（例：U太、食堂、陽気、aggro…）" />
+          <select id="conceptFilterSelect" class="concept-select" aria-label="コンセプトで絞り込み">
+            <option value="ALL">すべてのコンセプト</option>
+          </select>
+          <span id="dexCountMeta" class="catalog-meta">341 枚表示中</span>
+          <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.8rem;" onclick="startQuizFromCurrentFilter()">
+            表示中の条件でクイズ →
+          </button>
+        </div>
+      </div>
+
+      <div id="dexGrid" class="card-grid"></div>
+
+      <div style="text-align:center; margin-bottom:22px;">
+        <button id="btnShowMore" type="button" class="btn btn-outline hidden" onclick="showMoreCards()">
+          さらに表示する ▾
+        </button>
+      </div>
+
+      <!-- ご褒美ムービー CTA -->
+      <div class="lecture-cta-box">
+        <div>
+          <h3>🎉 カード図鑑インプット完了！ご褒美ムービーでテンションMAXにしてクイズ大会へ！</h3>
+          <p>シネマティックエフェクトムービーを再生して、そのまま STEP 2（厳選50問・全カード演習）へ突入しよう！</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn btn-primary" style="border:1.5px solid #FDE68A; padding:12px 20px;" onclick="playCardRewardMovie()">
+            🎬 インプット完了！ご褒美ムービーを再生 →
+          </button>
+          <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.14); color:#FFFFFF; border-color:rgba(255,255,255,0.38);" onclick="switchStep('quiz')">
+            すぐクイズへ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         STEP 2：カード名当てクイズ演習（4択 / タイピング両対応）
+         =================================================================== -->
+    <div id="panelQuiz" class="hidden">
+
+      <section class="quiz-setup-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:1.12rem; font-weight:800; color:var(--accent-dark);">クイズ出題モードを選ぶ</h2>
+            <p style="margin:2px 0 0; font-size:0.83rem; color:var(--text-secondary);">厳選50問セットや全341枚ランダム演習を、4択／記述タイピングのどちらでも特訓できます。</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">解答方式：</span>
+            <div class="toggle-group" role="group" aria-label="解答方式切替">
+              <button id="ansModeChoice" type="button" class="toggle-opt active" onclick="setAnswerMode('choice')">🔘 4択クイズ</button>
+              <button id="ansModeTyping" type="button" class="toggle-opt" onclick="setAnswerMode('typing')">⌨️ カード名入力</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <button id="modeBtn_curated" type="button" class="mode-btn active" onclick="selectQuizMode('curated')">
+            <strong>🏆 厳選50問セット</strong>
+            <span>Easy/Medium/Hard の大会対策問題</span>
+          </button>
+          <button id="modeBtn_random10" type="button" class="mode-btn" onclick="selectQuizMode('random10')">
+            <strong>🎲 全341枚 ランダム10問</strong>
+            <span>毎回シャッフルで実力チェック</span>
+          </button>
+          <button id="modeBtn_byType" type="button" class="mode-btn" onclick="selectQuizMode('byType')">
+            <strong>📂 タイプ別特訓</strong>
+            <span>学生・教師・持ち物・環境ごとに集中</span>
+          </button>
+          <button id="modeBtn_weak" type="button" class="mode-btn" onclick="selectQuizMode('weak')">
+            <strong>🩹 弱点克服モード</strong>
+            <span id="weakBtnSub">間違えたカード：0枚</span>
+          </button>
+          <button id="modeBtn_srs" type="button" class="mode-btn" onclick="selectQuizMode('srs')">
+            <strong>⏰ 忘却曲線SRS復習</strong>
+            <span id="srsBtnSub">最適復習：0枚</span>
+          </button>
+          <button id="modeBtn_bookmarks" type="button" class="mode-btn" onclick="selectQuizMode('bookmarks')">
+            <strong>★ 付箋カード特訓</strong>
+            <span id="bmBtnSub">付箋登録：0枚</span>
+          </button>
+          <button id="modeBtn_speed60" type="button" class="mode-btn" onclick="selectQuizMode('speed60')">
+            <strong>⚡ 早押し60秒アタック</strong>
+            <span id="speedBestSub">自己ベスト：0問</span>
+          </button>
+        </div>
+
+        <div class="setup-options">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <div id="curatedDiffWrap" style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">難易度：</span>
+              <select id="curatedDiffSelect" class="concept-select">
+                <option value="ALL">すべて（50問）</option>
+                <option value="Easy">Easy のみ（18問）</option>
+                <option value="Medium">Medium のみ（17問）</option>
+                <option value="Hard">Hard のみ（15問）</option>
+              </select>
+            </div>
+            <div id="quizTypeWrap" class="hidden" style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">タイプ：</span>
+              <select id="quizTypeSelect" class="concept-select">
+                <option value="A.学生">A.学生（125枚）</option>
+                <option value="B.教師">B.教師（27枚）</option>
+                <option value="C.ヴァンパイア">C.ヴァンパイア（13枚）</option>
+                <option value="D.持ち物">D.持ち物（144枚）</option>
+                <option value="E.環境">E.環境（32枚）</option>
+              </select>
+            </div>
+            <div id="quizCountWrap" class="hidden" style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">出題数：</span>
+              <select id="quizCountSelect" class="concept-select">
+                <option value="10">10問</option>
+                <option value="20">20問</option>
+                <option value="50">50問</option>
+                <option value="ALL">全問</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-primary" onclick="startQuizSession()">
+              ▶ クイズをスタート！
+            </button>
+            <button type="button" class="btn btn-outline" style="font-size:0.8rem;" onclick="resetAllProgress()">
+              🗑 進捗リセット
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- アクティブ出題エリア -->
+      <section id="quizStage" class="quiz-stage-card hidden">
+        <div class="q-top-bar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="qIndexLabel" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-dark);">Q 1 / 10</span>
+            <span id="qDiffBadge" class="diff-badge Easy">Easy</span>
+            <span id="qCatBadge" class="stat-badge type">A.学生</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="cqSpeedHud" class="speed-hud hidden">⏱ 60s</span>
+            <div id="qSessionScore" style="font-family:var(--font-mono); font-size:0.84rem; font-weight:800; color:var(--green-accent);">
+              正解: 0
+            </div>
+          </div>
+        </div>
+        <div class="q-progress-track"><div id="qProgressFill" class="q-progress-fill"></div></div>
+
+        <div id="qPromptBox" class="q-prompt-box"></div>
+        <div id="cqActiveRecallSlot"></div>
+
+        <!-- 4択エリア -->
+        <div id="qChoicesGrid" class="choices-grid"></div>
+
+        <!-- タイピング入力エリア -->
+        <div id="qTypingArea" class="hidden">
+          <div class="typing-row">
+            <input id="typingInput" class="typing-input" type="text" placeholder="カード名を入力して Enter（例：ミジンコ）" autocomplete="off" />
+            <button id="btnSubmitTyping" type="button" class="btn btn-primary" onclick="submitTypingAnswer()">解答する</button>
+            <button id="btnTypingHint" type="button" class="btn btn-outline" onclick="showTypingHint()">💡 ヒント</button>
+            <button id="btnTypingGiveUp" type="button" class="btn btn-outline" onclick="giveUpTyping()">降参して答えを見る</button>
+          </div>
+          <div id="typingHintBox" class="hint-box hidden"></div>
+        </div>
+
+        <!-- 採点・誤答比較解説 -->
+        <div id="qFeedbackBox" class="feedback-box hidden"></div>
+        <div id="cqPostAnswerSlot"></div>
+
+        <div id="qNextRow" class="hidden" style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button id="btnNextQ" type="button" class="btn btn-primary" onclick="nextQuestion()">次の問題へ →</button>
+        </div>
+      </section>
+
+      <!-- セッション結果エリア -->
+      <section id="resultCard" class="result-card hidden">
+        <h2 style="margin:0 0 8px; font-size:1.3rem; color:var(--accent-dark);">🏁 クイズ結果</h2>
+        <p id="resultScoreText" style="margin:0 0 14px; font-size:1.05rem; font-weight:800;"></p>
+        <div id="resultWrongList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary" onclick="startQuizSession()">🔁 同じ条件でもう一度</button>
+          <button id="btnResultWeak" type="button" class="btn btn-outline hidden" onclick="selectQuizMode('weak'); startQuizSession();">🩹 間違えた問題だけ復習する</button>
+          <button type="button" class="btn btn-outline" onclick="switchStep('lecture')">📖 図鑑に戻って確認</button>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0;">
+      <strong>MANALAB — カード名当てクイズ大会 対策道場</strong>（実装済 全341枚 ＆ 厳選50問バンク収録）
+    </p>
+  </footer>
+
+  <script src="../manalab-core.js"></script>
+  <script src="../manalab-changelog.js"></script>
+  <script src="../manalab-suite.js"></script>
+  <script src="../shared-reward.js"></script>
+  <script>
+    /* =====================================================================
+       1. カードデータ（実装済 全341枚）＆ 厳選50問データ
+       ===================================================================== */
+    const ALL_CARDS = [{"name":"ミジンコ","type":"A.学生","concept":"展開・敵増殖","cost":"戦意なし","atk":"2","hp":"2","effect":"[進化]：「単細胞生物」。進化したとき、相手の出席者1人をランダムに指名し、1ダメージを与える。自分の講義室に「ミジンコ」が2人いる場合、先に出席した「ミジンコ」を「生物」に特殊進化させ、もう1人を破壊する。","id":"midge"},{"name":"生物","type":"A.学生","concept":"展開・敵増殖","cost":"戦意なし","atk":"6","hp":"6","effect":"[進化]：「ミジンコ」。[陽気]を持つ。進化したとき、相手の出席者すべてに2ダメージを与える。自分の講義室に「生物」「ミジンコ」「単細胞生物」が1人ずついる場合、「生物」を「完全変異体」に特殊進化させ、「ミジンコ」と「単細胞生物」を破壊する。","id":"organism"},{"name":"完全変異体","type":"A.学生","concept":"展開・敵増殖","cost":"戦意なし","atk":"13","hp":"13","effect":"[進化]：「生物」。[超陽気]を持つ。進化したとき、相手の出席者すべてを破壊する。","id":"perfect_mutant"},{"name":"アグロキング","type":"A.学生","concept":"展開・敵増殖","cost":"1","atk":"1","hp":"1","effect":"このカードが3行1列にいる状態で自分のターンを2回終了したとき、1度だけこのカードの攻撃力を+2、体力を+1する。","id":"aggro_king"},{"name":"単細胞生物","type":"A.学生","concept":"展開・敵増殖","cost":"1","atk":"1","hp":"1","effect":"自分の講義室に「単細胞生物」が2人いる場合、先に出席した「単細胞生物」を「ミジンコ」に特殊進化させ、もう1人を破壊する。","id":"single_cell"},{"name":"アグロクイーン","type":"A.学生","concept":"展開・敵増殖","cost":"2","atk":"1","hp":"1","effect":"このカードが2行3列にいる状態で自分のターンを終了したとき、相手の学生1人をランダムに指名し、2ダメージを与える。","id":"aggro_queen"},{"name":"一般学生","type":"A.学生","concept":"共通カード","cost":"2","atk":"2","hp":"2","effect":"効果なし。","id":"general_student"},{"name":"冷蔵庫泥棒","type":"A.学生","concept":"共通カード","cost":"3","atk":"2","hp":"2","effect":"このカードが出席したとき、相手のデッキに「水2L」がある場合、それを1枚校外エリアへ送る。ない場合でも出席できる。","id":"fridge_thief"},{"name":"学生お笑い","type":"A.学生","concept":"妨害・LO","cost":"5","atk":"2","hp":"3","effect":"このカードが席マスに出席したとき、周囲1マスにいる自分の学生すべての攻撃力と体力を+1する。","id":"student_comedy"},{"name":"席取り軍団","type":"A.学生","concept":"展開・敵増殖","cost":"6","atk":"3","hp":"3","effect":"このカードは2行2列にのみ出席できる。このカードを手札から出席させたとき、自分の2行1列と2行3列の空いている席マスに、「席取り軍団」を1人ずつ出席させる。","id":"seat_taking_group"},{"name":"エキストラの皆さん","type":"A.学生","concept":"展開・敵増殖","cost":"9","atk":"2","hp":"2","effect":"このカードが出席したとき、自分の空いている席マスすべてに、1/1で[陽気]を持つ「エキストラ学生」を1人ずつ出席させる。","id":"extra_people"},{"name":"何をやってもダメな学生","type":"A.学生","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"3","effect":"このカードが出席したとき、自分の手札を2枚選び、校外エリアへ送る。","id":"failure_student"},{"name":"何をやっても成功する学生","type":"A.学生","concept":"学友会・持ち物","cost":"0","atk":"2","hp":"4","effect":"[進化]：「何をやってもダメな学生」。進化したとき、自分の校外エリアにある学生の人数分、相手の気力と相手の講義室にいる出席者に1ダメージずつランダムに割り振る。","id":"success_student"},{"name":"バウンスディ","type":"A.学生","concept":"妨害・LO","cost":"3","atk":"1","hp":"3","effect":"このカードが攻撃したとき、このカードを校外エリアへ送る。出席者を攻撃していたなら、その出席者を持ち主の手札に戻す。相手本体を攻撃していたなら、相手の気力に、このカードの攻撃力分のダメージ。","id":"bounce_day"},{"name":"狼(いっぴきおおかみ)","type":"A.学生","concept":"バカでかい型","cost":"5","atk":"2","hp":"2","effect":"[注目]\nこのカードの周囲1マスに出席者がいないかぎり、このカードの攻撃力を+3、体力を+3する。","id":"lone_wolf"},{"name":"TA","type":"A.学生","concept":"共通カード","cost":"0","atk":"2","hp":"1","effect":"カードの効果によって出席される学生トークン。","id":"ta"},{"name":"U太","type":"A.学生","concept":"学友会・持ち物","cost":"3","atk":"3","hp":"3","effect":"[余裕]\nこのカードに装備カードがついたとき、[陽気]を持つ。","id":"yuta"},{"name":"裏U太","type":"A.学生","concept":"学友会・持ち物","cost":"戦意なし","atk":"5","hp":"5","effect":"[進化]：「U太」。進化元についていた装備カードとその効果を引き継ぐ。このカードには装備カードを2枚までつけられる。進化したとき、「U太」1枚を手札に生成する。このカードは、装備カードがついているかぎり[陽気]を持つ。","id":"dark_yuta"},{"name":"形容詞学生","type":"A.学生","concept":"遅刻","cost":"1","atk":"2","hp":"4","effect":"[遅刻4]\nこのカードを出席させるとき、コインを1回投げ、表ならこのカードの攻撃力を+3する。","id":"adjective_student"},{"name":"急いできた学生","type":"A.学生","concept":"遅刻","cost":"2","atk":"2","hp":"2","effect":"[遅刻1]\n[陽気]を持つ。","id":"hurried_student"},{"name":"ドタキャン学生","type":"A.学生","concept":"遅刻","cost":"3","atk":"3","hp":"3","effect":"[遅刻2]\n出席したとき、相手の学生にランダムに3ダメージを割り振る。","id":"cancel_student"},{"name":"飯を食ってきた学生","type":"A.学生","concept":"遅刻","cost":"4","atk":"3","hp":"1","effect":"[遅刻1]\n[陽気]を持つ。相手の講義室に学生と教師がいるなら、[超陽気]を持つ。","id":"eaten_student"},{"name":"あえー学生","type":"A.学生","concept":"バカでかい型","cost":"2","atk":"0","hp":"4","effect":"[注目]","id":"ae_student"},{"name":"大学生って感じの学生","type":"A.学生","concept":"展開・敵増殖","cost":"4","atk":"1","hp":"3","effect":"[注目]\nこのカードが席マスに出席したとき、右隣の席マスが空いていれば、このカードのコピーを出席させる。","id":"college_student_vibe"},{"name":"ピンク色のありえないデブ","type":"A.学生","concept":"共通カード","cost":"4","atk":"2","hp":"2","effect":"このカードが出席したとき、自分の講義室の出席者1人とこのカードに[注目]を付与する。","id":"impossible_pink_fat"},{"name":"声が大きい集団","type":"A.学生","concept":"展開・敵増殖","cost":"8","atk":"2","hp":"3","effect":"[注目]を持つ。このカードは自分の3行目の席マスにのみ出席できる。このカードが席マスに出席したとき、右隣の空き席マスにこのカードのコピーを最大2人出席させる。自分の講義室にこのカード以外の[注目]を持つ出席者がいれば、体力+1する。","id":"loud_group"},{"name":"TRPGサークルメンバー","type":"A.学生","concept":"展開・敵増殖","cost":"3","atk":"1","hp":"2","effect":"このカードが出席したとき、自分のデッキから学生カード2枚をランダムに引く。","id":"trpg_member"},{"name":"アグロ大学生","type":"A.学生","concept":"妨害・LO","cost":"1","atk":"1","hp":"1","effect":"このカードが出席している相手の講義室の席には、どのカードも出席できない。","id":"aggro_student"},{"name":"冷笑学生","type":"A.学生","concept":"妨害・LO","cost":"4","atk":"3","hp":"3","effect":"自分のターン終了時、このカードが自分の講義室にいる場合、相手は手札をすべてデッキに戻してシャッフルする。その後、戻した枚数と同じ枚数のカードを引く。","id":"cynical_student"},{"name":"エリートオープンチャッター","type":"A.学生","concept":"妨害・LO","cost":"4","atk":"3","hp":"6","effect":"席マスにのみ出席できる。このカードが出席したとき、相手はデッキからカードを3枚引く。","id":"elite_open_chatter"},{"name":"スナイパー","type":"A.学生","concept":"妨害・LO","cost":"4","atk":"2","hp":"1","effect":"このカードが出席したとき、相手の手札からカード1枚をランダムに選び、そのカードを校外エリアへ送る。","id":"sniper"},{"name":"アングリーメイカー","type":"A.学生","concept":"妨害・LO","cost":"3","atk":"2","hp":"2","effect":"席マスにのみ出席できる。このカードが出席したとき、お互いのプレイヤーは自分のデッキからカードを2枚引く。","id":"angry_maker"},{"name":"捕食者","type":"A.学生","concept":"バカでかい型","cost":"5","atk":"5","hp":"5","effect":"[陽気]を持つ。このカードを出席させるには、自分の講義室の出席者1人を破壊する。その場所に、このカードを出席させる。このカードが出席したとき、右隣の席マスが空いているなら、そのマスに「ベストフレンド」を1人出席させる。","id":"predator"},{"name":"不真面目な学生","type":"A.学生","concept":"遅刻","cost":"2","atk":"4","hp":"4","effect":"[遅刻1]","id":"lazy_student"},{"name":"超あえー学生","type":"A.学生","concept":"バカでかい型","cost":"2","atk":"0","hp":"2","effect":"[超注目]","id":"super_ae_student"},{"name":"ミーハー学生","type":"A.学生","concept":"学友会・持ち物","cost":"4","atk":"2","hp":"2","effect":"このカードが攻撃した出席者の体力を0にした場合、反撃ダメージを受けない。その出席者を校外エリアへ送るたび、このカードはもう一度攻撃できる。","id":"trendy_student"},{"name":"再\"履\"生","type":"A.学生","concept":"バカでかい型","cost":"5","atk":"2","hp":"2","effect":"このカードは一度だけ、体力が0以下になっても校外エリアへ送られず、体力を全回復する。","id":"rebirth_student"},{"name":"後ろから質問する学生","type":"A.学生","concept":"デザイン","cost":"2","atk":"1","hp":"1","effect":"このカードが自分の3行目の席マスに出席したとき、相手の教卓マスにいる出席者に4ダメージを与える。","id":"back_question_student"},{"name":"TTB","type":"A.学生","concept":"妨害・LO","cost":"4","atk":"3","hp":"3","effect":"このカードが出席したとき、お互いのデッキのランダムな位置に「怪しげな文書」を2枚ずつ生成する。自分のターン終了時、このカードが自分の講義室にいるなら、相手のデッキのランダムな位置に「怪しげな文書」を1枚生成する。","id":"ttb"},{"name":"よっちゃん","type":"A.学生","concept":"学友会・持ち物","cost":"4","atk":"0","hp":"1","effect":"[超陽気]\nこのカードが手札にあるかぎり、自分が持ち物カードを使うたび、このカードの攻撃力と体力を+1する。","id":"yocchan"},{"name":"プロテインドリンカー","type":"A.学生","concept":"バカでかい型","cost":"4","atk":"0","hp":"7","effect":"自分のターン終了時、このカードの攻撃力を+1する。","id":"protein_drinker"},{"name":"遅延する学生","type":"A.学生","concept":"学友会・持ち物","cost":"4","atk":"1","hp":"2","effect":"このカードは自分の3行目の席マスにのみ出席できる。このカードが出席したとき、お互いのカウントダウン中の効果すべての残りカウントを2増やす。","id":"delayed_student"},{"name":"ライブ人","type":"A.学生","concept":"妨害・LO","cost":"3","atk":"1","hp":"1","effect":"このカードが出席したとき、相手の出席者すべての攻撃力を2にする。","id":"live_person"},{"name":"ドービィ","type":"A.学生","concept":"妨害・LO","cost":"6","atk":"2","hp":"2","effect":"このカードが出席したとき、攻撃力3以上の相手の出席者すべての攻撃力を-2する。","id":"dobby"},{"name":"インファイト将棋部","type":"A.学生","concept":"将棋部","cost":"10","atk":"8","hp":"5","effect":"[超陽気]\nこのカードが出席したとき、自分の最大気力を1にする。次の相手ターン終了時まで、自分の気力はダメージを受けない。","id":"infight_shogi"},{"name":"バカでかい班員たち","type":"A.学生","concept":"バカでかい型","cost":"6","atk":"8","hp":"4","effect":"連続する2行×2列の席マス4つを占有し、1人の出席者として扱う。出席した時、お互いの席マスにいるこのカード以外の出席者すべてに1ダメージを与える。お互いの教卓マスにいる出席者には2ダメージを与える。","id":"loud_members"},{"name":"TAキラー","type":"A.学生","concept":"バカでかい型","cost":"2","atk":"1","hp":"1","effect":"これは講義のダメージを受けない。手札から出席させたとき、相手のランダムな教師に1ダメージを与える。","id":"ta_killer"},{"name":"ワードインクリーサー","type":"A.学生","concept":"共通カード","cost":"2","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、自分の手札をすべてデッキに戻してシャッフルする。その後、デッキの上からカードを7枚まで引く。","id":"word_increaser"},{"name":"アイベン","type":"A.学生","concept":"将棋部","cost":"3","atk":"2","hp":"8","effect":"手札からこのカードを出席させたとき、相手の講義室の空いている席マス1つに「にょてい」1人をランダムに出席させる。この効果で出席した「にょてい」は、相手の次のターン終了時まで攻撃できない。相手講義室に「にょてい」がいるかぎり、相手はこのカードを「にょてい」以外で攻撃対象にできず、このカードは「にょてい」以外を攻撃対象に選択できない。このカードが「アイベン」「にょてい」のどちらかの効果で出席しているなら、自分講義室に存在する出席者の攻撃力の合計だけ攻撃力が上がり、このカードは他のカードの効果を受けない。","id":"aiben"},{"name":"にょてい","type":"A.学生","concept":"将棋部","cost":"3","atk":"2","hp":"8","effect":"手札からこのカードを出席させたとき、相手の講義室の空いている席マス1つに「アイベン」1人をランダムに出席させる。この効果で出席した「アイベン」は、相手の次のターン終了時まで攻撃できない。相手講義室に「アイベン」がいるかぎり、相手はこのカードを「アイベン」以外で攻撃対象にできず、このカードは「アイベン」以外を攻撃対象に選択できない。このカードが「アイベン」「にょてい」のどちらかの効果で出席しているなら、自分講義室に存在する出席者の元々の体力の合計だけ攻撃力が上がり、このカードは他のカードの効果を受けない。","id":"nyotei"},{"name":"斥候学生","type":"A.学生","concept":"展開・敵増殖","cost":"2","atk":"2","hp":"1","effect":"[陽気]を持つ。このカードが出席したとき、相手の講義室に出席者がいないなら、[超陽気]を持つ。","id":"scout_student"},{"name":"スーツを着た学生","type":"A.学生","concept":"展開・敵増殖","cost":"5","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、自分のデッキからカードを1枚引く。このカードの戦意は、この対戦中にお互いの講義室へ出た「スーツを着た学生」1人につき-1される。このカードは教師からダメージを受けない。","id":"suit_student"},{"name":"TA隊長","type":"A.学生","concept":"展開・敵増殖","cost":"4","atk":"2","hp":"1","effect":"このカードは自分の2行目の席マスにのみ出席できる。このカードを手札から出席させたとき、自分の2行目の空いている席マスすべてに、「TA」を1人ずつ出席させる。","id":"ta_squad"},{"name":"幸せの青い鳥","type":"A.学生","concept":"共通カード","cost":"2","atk":"5","hp":"5","effect":"このカードは相手本体に攻撃することはできない。このカードが相手の出席者を攻撃し、校外に送った場合、その出席者のいた位置に「幸せの青い鳥」を出席させる。自分のターン終了時、このカードが攻撃可能ならば、ランダムな相手の出席者を1人指名して攻撃する。","id":"happy_blue_bird"},{"name":"パッドプレゼンクリエイター","type":"A.学生","concept":"共通カード","cost":"3","atk":"1","hp":"1","effect":"このカードがある限り、自分の最大戦意は3になる。ターン開始時、自分の講義室に出席している全ての出席者の体力は相手の最大戦意の差だけ上がる。","id":"pad_present_creator"},{"name":"Ultimate U太","type":"A.学生","concept":"学友会・持ち物","cost":"3","atk":"3","hp":"3","effect":"[超陽気]\nこのカードを手札から出席させたとき、相手の出席者すべてを破壊する。\nその後、この対戦中、自分のターン開始時に、自分の空いている席マスに「U太」を1人出席させる。その「U太」は[超陽気]を持つ。この効果は重複しない。","id":"ultimate_yuta"},{"name":"来てなかった学生","type":"A.学生","concept":"遅刻","cost":"2","atk":"2","hp":"2","effect":"[遅刻3]\nこのカードが自分の講義室から校外エリアへ送られたとき、相手の講義室にいる教師1人をランダムに指名し、破壊する。","id":"absent_student"},{"name":"「絶対」女","type":"A.学生","concept":"共通カード","cost":"7","atk":"1","hp":"3","effect":"[陽気]\nこのカードが出席者を攻撃したとき、その出席者を破壊する。このカードは1ターンに3回まで攻撃できる。","id":"absolute_woman"},{"name":"強靭な学生","type":"A.学生","concept":"共通カード","cost":"6","atk":"7","hp":"7","effect":"効果なし。","id":"strong_student"},{"name":"呪われた学生たち","type":"A.学生","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"このカードが出席したとき、自分の講義室の空いている席マスを3つ選ぶ。それぞれに「アグロ大学生」1人を出席させる。","id":"cursed_students"},{"name":"敵","type":"A.学生","concept":"展開・敵増殖","cost":"2","atk":"1","hp":"2","effect":"このカードはデッキに4枚以上入れられる。相手の講義室に「TRPGサークルメンバー」がいるかぎり、このカードの攻撃力を+5し、[陽気]を持つ。","id":"enemy_student"},{"name":"アクティングアウトマン","type":"A.学生","concept":"デザイン","cost":"4","atk":"3","hp":"3","effect":"このカードを手札から出席させたとき、相手の3行目にいる学生すべてと、このカード以外の自分の講義室にいる学生すべてに1ダメージ。自分の講義室にこのカード以外の「アクティングアウト」とつく学生がいるなら、1ターンに2回攻撃できる。さらに学生への攻撃なら、攻撃中は攻撃力を+1し、反撃を受けない。","id":"acting_out_man"},{"name":"バカでかい声の学生","type":"A.学生","concept":"バカでかい型","cost":"8","atk":"7","hp":"9","effect":"[陽気]\nこのカードを手札から出席させたとき、お互いの講義室の他の出席者すべてに1ダメージを与える。教師はこのカードを攻撃できない。このカードは[注目]と[超注目]を無視して攻撃できる。「ベストフレンド」とつく出席者と隣接しているかぎり、[超陽気]を持つ。","id":"loud_student"},{"name":"パチンウニー","type":"A.学生","concept":"展開・敵増殖","cost":"3","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、相手の3行目の空いている席マスすべてに「一般学生」を1人ずつ出席させる。それらは攻撃できない。","id":"pachin_uni"},{"name":"帽子男","type":"A.学生","concept":"共通カード","cost":"5","atk":"3","hp":"3","effect":"[陽気]\nこのカードを出席させる席マスと同じ列に相手の学生が2人以上いるなら、このカードの戦意を-3する。","id":"hat_man"},{"name":"ジェスチャー学生","type":"A.学生","concept":"共通カード","cost":"3","atk":"2","hp":"2","effect":"このカードを手札から出席させたとき、「３つジェスチャー」2枚を手札に生成する。","id":"gesture_student"},{"name":"熱心な学生","type":"A.学生","concept":"共通カード","cost":"3","atk":"2","hp":"3","effect":"このカードは自分の1行目の席マスにのみ出席できる。このカードが相手の教師から講義のダメージを受ける場合、代わりに体力を1回復する。","id":"diligent_student"},{"name":"アグロプリンセス","type":"A.学生","concept":"共通カード","cost":"1","atk":"1","hp":"1","effect":"[超陽気]を持つ。このカードが相手本体を攻撃したとき、自分の気力に1ダメージ。","id":"aggro_princess"},{"name":"病に臥すU太","type":"A.学生","concept":"学友会・持ち物","cost":"戦意なし","atk":"4","hp":"4","effect":"特殊進化：「U太」に「病」を装備させる。進化時、お互いの講義室にいる出席者をランダムに1人ずつ指名し、「病」を装備させる。自分のターン終了時、相手の出席者1人をランダムに指名し、「病」を装備させる。このカードは「病」を装備できない。","id":"sick_yuta"},{"name":"病に打ち勝った裏U太","type":"A.学生","concept":"学友会・持ち物","cost":"戦意なし","atk":"4","hp":"4","effect":"特殊進化：「病に臥すU太」に「裏U太」を進化させる。進化時、お互いの出席者に装備されている「病」すべてを校外エリアへ送る。その後、送った枚数分、このカードの攻撃力と体力を上昇させる。「病」を送られた出席者の攻撃力を0、体力を1にする。このカードは「病」を装備できない。","id":"recovered_dark_yuta"},{"name":"変数学生","type":"A.学生","concept":"デザイン","cost":"2","atk":"1","hp":"1","effect":"このカードが講義室にいるかぎり、相手の席マスに出席者が出席するたび、その出席者を相手の空いている席マス1つへランダムに移動させる。","id":"variable_student"},{"name":"スプーンの魔術師","type":"A.学生","concept":"共通カード","cost":"7","atk":"2","hp":"3","effect":"相手の校外エリアに「グリーンカレー」があるなら、このカードを戦意を消費せずに出席させられる。このカードを手札から出席させたとき、自分の講義室の出席者を好きな人数だけ破壊する。その後、破壊した人数と同じ人数の相手の出席者をランダムに破壊する。","id":"spoon_wizard"},{"name":"形容詞学生vs冷笑学生","type":"A.学生","concept":"共通カード","cost":"6","atk":"5","hp":"5","effect":"このカードは横に連続した席マスを2つ使用する。このカードを手札から出席させたとき、2つの効果から1つを選んで使用する。\n1. 相手の出席者1人をランダムに破壊する。コインを1回投げ、表ならこの効果を繰り返す。\n2. 次の相手のターン終了まで、相手の手札と講義室にある出席者カードすべての攻撃力を-3する。","id":"adjective_vs_cynical"},{"name":"片手にスタバ学生","type":"A.学生","concept":"デザイン","cost":"7","atk":"3","hp":"3","effect":"このカードを手札から出席させたとき、自分の講義室にいる学生すべてに1ダメージを与える。その後、自分の校外エリアにある戦意が固定で4以下の教師1人をランダムに指名し、手札から出席させたものとして自分の教卓マスへ出席させる。","id":"starbucks_student"},{"name":"過学習学生","type":"A.学生","concept":"妨害・LO","cost":"3","atk":"2","hp":"2","effect":"このカードを手札から出席させたとき、相手の手札からカードをランダムに2枚まで選び、[負荷]を付与する。","id":"overfitting_student"},{"name":"バカでかいタイピング音の学生","type":"A.学生","concept":"未分類","cost":"8","atk":"4","hp":"4","effect":"このカードを手札から出席させたとき、周囲1マスにいる学生すべてに1ダメージを与える。その後、相手の講義室にいる学生すべてに5ダメージを与える。","id":"loud_typing_student"},{"name":"小刻みリズム学生","type":"A.学生","concept":"学友会・持ち物","cost":"8","atk":"2","hp":"2","effect":"このカードを手札から出席させたとき、自分の手札にある戦意5以下の融合で生成された出席者カードを3枚まで選び、コピーごとに自分の空いている席マス1つを選び、そのマスに出席させる。","id":"tiny_rhythm_student"},{"name":"見習いベストフレンド","type":"A.学生","concept":"バカでかい型","cost":"3","atk":"2","hp":"2","effect":"このカードを手札から出席させたとき、自分の講義室に「バカでかい」とつく出席者がいるなら、自分の空いている席マスへ「見習いベストフレンド」を2人までランダムに出席させる。","id":"apprentice_best_friend"},{"name":"白い学生","type":"A.学生","concept":"妨害・LO","cost":"1","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、相手の手札にある[負荷]を持つカード1枚をランダムに選び、それに[負荷]を付与する。","id":"white_student"},{"name":"ベストフレンド","type":"A.学生","concept":"バカでかい型","cost":"2","atk":"1","hp":"2","effect":"このカードを手札から出席させたとき、自分のデッキから「バカでかい」とつくカード1枚を引く。このカードは「バカでかい」とつくカードの効果によるダメージを受けない。このカードが「バカでかい」とつくカードと隣接しているかぎり、攻撃力と体力を+2する。","id":"best_friend"},{"name":"ふくよかな学生","type":"A.学生","concept":"バカでかい型","cost":"5","atk":"4","hp":"5","effect":"[陽気]\nこのカードを出席させるには、横に連続した席マスを2つ使用する。","id":"plump_student"},{"name":"敵の幹部","type":"A.学生","concept":"展開・敵増殖","cost":"4","atk":"1","hp":"2","effect":"このカードを手札から出席させたとき、自分の講義室に「敵」とつく出席者が2人以上いる場合、自分の空いている席マスに「敵」を2人までランダムに出席させる。","id":"enemy_boss"},{"name":"増殖する敵","type":"A.学生","concept":"展開・敵増殖","cost":"5","atk":"1","hp":"2","effect":"このカードが自分の講義室にいるかぎり、相手の講義室に出席者が出席するたび、自分の空いている席マス1つをランダムに選び、「敵」1人を出席させる。","id":"proliferating_enemy"},{"name":"真の敵","type":"A.学生","concept":"展開・敵増殖","cost":"6","atk":"1","hp":"2","effect":"このカードが攻撃するとき、自分のデッキからカードを1枚引く。それが「敵」とつく出席者カードなら、このカードはもう一度攻撃できる。自分の空いている席マスがあるなら、そのカードを手札から出席させ、[超陽気]を付与する。","id":"true_enemy"},{"name":"敵の群れ","type":"A.学生","concept":"展開・敵増殖","cost":"4","atk":"1","hp":"2","effect":"このカードを手札から出席させたとき、自分の手札に「敵」1枚を生成する。その後、自分の空いている席マスに「敵」1人をランダムに出席させる。","id":"enemy_horde"},{"name":"敵の敵","type":"A.学生","concept":"展開・敵増殖","cost":"2","atk":"1","hp":"2","effect":"このカードを手札から出席させたとき、自分の講義室にいる「敵」とつく出席者の人数だけカードを引く。その後、このカード以外の自分の講義室にいる「敵」とつく出席者すべてをデッキに戻してシャッフルする。","id":"enemy_enemy"},{"name":"復活の敵","type":"A.学生","concept":"展開・敵増殖","cost":"5","atk":"1","hp":"2","effect":"このカードを手札から出席させたとき、自分の校外エリアにある「敵」を好きな人数だけ選び、自分の空いている席マスへ出席させる。","id":"enemy_revive"},{"name":"三敵","type":"A.学生","concept":"展開・敵増殖","cost":"3","atk":"1","hp":"2","effect":"このカードを手札から出席させたとき、自分のデッキの上から3枚を見る。その中の「敵」とつく出席者カードすべてを手札に加え、残りをデッキの下に置く。その後、加えたカードの中から好きな人数を選び、選んだ順に自分のランダムな空き席マスへ手札から出席させてもよい。出席させなかったカードは手札に残す。","id":"triple_enemy"},{"name":"前で積極的に笑う学生","type":"A.学生","concept":"共通カード","cost":"3","atk":"1","hp":"3","effect":"[超注目]\nこのカードは1行目にのみ出席できる。自分のターン終了時、自分の教卓マスに教師がいるなら、自分の気力を3回復する。","id":"laughing_front_student"},{"name":"アクティングアウトマン2号","type":"A.学生","concept":"共通カード","cost":"2","atk":"0","hp":"3","effect":"[注目]\nこのカードは1行目にのみ出席できる。このカードが自分の講義室にいるかぎり、自分の「アクティングアウト」とつく、このカード以外の出席者すべては[陽気]を持つ。","id":"acting_out_man_2"},{"name":"アクティングアウトウーマン","type":"A.学生","concept":"共通カード","cost":"3","atk":"1","hp":"3","effect":"このカードは1行目にのみ出席できる。自分の講義室にこのカード以外の「アクティングアウト」とつく出席者がいるなら、このカードが自分の講義室にいるかぎり、自分本体と自分の「アクティングアウト」とつく出席者すべてが学生から受けるダメージを-2する。この効果は重複しない。","id":"acting_out_woman"},{"name":"どこのウマの骨のマイボだよの学生","type":"A.学生","concept":"学友会・持ち物","cost":"6","atk":"4","hp":"4","effect":"このカードを手札から出席させたとき、自分の気力を3回復する。その後、自分の講義室にいる出席者すべての攻撃力と体力を+1し、相手の講義室にいる出席者すべてに2ダメージを与える。その後、相手の気力に3ダメージ。","id":"where_uma_bone_maibo"},{"name":"遠くから参加する学生","type":"A.学生","concept":"学友会・持ち物","cost":"5","atk":"1","hp":"2","effect":"このカードを手札から出席させたとき、自分のデッキと手札にある「ウマ」「マイボ」「骨」「どこ」の中から、名前の異なるカードを2枚まで選び、それぞれを1枚ずつ手札に生成する。その後、自分の手札にある戦意5以下の融合で生成された出席者カード1枚を選び、自分の空いている席マス1つを選び、そのマスにコピーを出席させる。","id":"remote_participant_student"},{"name":"情報に疲れた学生","type":"A.学生","concept":"学友会・持ち物","cost":"2","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、自分のデッキと手札にある「ウマ」「マイボ」「骨」「どこ」の中から1枚をランダムに選び、そのカードを1枚手札に生成する。","id":"information_tired_student"},{"name":"通路で粘る学生","type":"A.学生","concept":"学友会・持ち物","cost":"3","atk":"2","hp":"2","effect":"このカードを手札から出席させたとき、自分のデッキと手札にある「ウマ」「マイボ」「骨」「どこ」の中から、名前の異なるカードをランダムに2枚選び、それぞれを1枚ずつ手札に生成する。","id":"corridor_student"},{"name":"窓からスナイプ学生","type":"A.学生","concept":"共通カード","cost":"3","atk":"2","hp":"1","effect":"このカードを手札から3行3列に出席させたとき、相手の講義室にいる出席者1人を指名し、3ダメージを与える。","id":"window_snipe_student"},{"name":"ウマイボ","type":"A.学生","concept":"学友会・持ち物","cost":"5","atk":"1","hp":"5","effect":"自分のターン終了時、自分の気力を3回復する。","id":"umaibo"},{"name":"ウマの骨","type":"A.学生","concept":"学友会・持ち物","cost":"5","atk":"2","hp":"4","effect":"自分のターン終了時、自分の講義室にいる融合で生成されていない出席者を2人まで指名し、それらの体力を+1する。","id":"uma_bone"},{"name":"どこのウマ","type":"A.学生","concept":"学友会・持ち物","cost":"5","atk":"3","hp":"3","effect":"自分のターン終了時、自分の講義室にいる融合で生成されていない出席者1人をランダムに指名し、その攻撃力と体力を+1する。","id":"where_uma"},{"name":"マイボの骨","type":"A.学生","concept":"学友会・持ち物","cost":"5","atk":"3","hp":"3","effect":"自分のターン終了時、相手の講義室にいる出席者を2人まで指名し、それぞれに3ダメージを与える。","id":"maibo_bone"},{"name":"どこのマイボ","type":"A.学生","concept":"学友会・持ち物","cost":"5","atk":"4","hp":"2","effect":"自分のターン終了時、相手の講義室にいる出席者1人をランダムに指名し、7ダメージを与える。","id":"where_maibo"},{"name":"どこの骨","type":"A.学生","concept":"学友会・持ち物","cost":"5","atk":"2","hp":"2","effect":"自分のターン終了時、相手の気力に3ダメージ。","id":"where_bone"},{"name":"グラサンTA","type":"A.学生","concept":"共通カード","cost":"3","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、自分の講義室に「プロ言の長」がいるなら、相手の講義室にいる学生すべてに1ダメージを与える。","id":"sunglasses_ta"},{"name":"2人で成し遂げた学生たち","type":"A.学生","concept":"バカでかい型","cost":"6","atk":"5","hp":"3","effect":"このカードは横に連続した席マスを2つ使用する。このカードを手札から出席させたとき、相手の講義室にいる出席者1人をランダムに指名し、1ダメージを与える。これを4回行う。その後、2つの効果から1つを選んで使用する。\n1. 自分のデッキから学生カードをランダムに2枚まで引く。\n2. 相手の手札からカードをランダムに2枚まで選び、[負荷]を付与する。","id":"two_achievers"},{"name":"東工ニキ","type":"A.学生","concept":"遅刻","cost":"5","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、自分の遅刻ゾーンにいるすべての出席者を出席させる。","id":"tokyo_tech_bro"},{"name":"半袖の学生","type":"A.学生","concept":"共通カード","cost":"2","atk":"1","hp":"1","effect":"[点数]\nこのカードを手札から出席させたとき、相手の出席者1人をランダムに指名し、2ダメージを与える。\n単位取得済みなら、代わりに相手の出席者2人までを指名し、それぞれに3ダメージを与える。","id":"short_sleeve_student"},{"name":"ヤモリを背負う学生","type":"A.学生","concept":"共通カード","cost":"7","atk":"3","hp":"3","effect":"[点数]\n[陽気]を持つ。\nこのカードを手札から出席させたとき、2つの効果から1つを選んで使用する。選んだ効果を番号順に行う。\n1. 左右に隣接する空いている席マスすべてに「ヤモリを背負う学生」を1人ずつ出席させる。\n2. このカードは[超陽気]を持つ。\n単位取得済みなら、1つではなく2つを選ぶ。","id":"gecko_carrier_student"},{"name":"福男","type":"A.学生","concept":"共通カード","cost":"5","atk":"2","hp":"2","effect":"[点数]\nこのカードを手札から出席させたとき、相手の出席者1人を指名し、3ダメージを与える。その後、自分の気力を2回復する。\n単位取得済みなら、代わりに次の効果を2回行う。\n「相手の出席者1人を指名し、3ダメージを与える。その後、自分の気力を2回復する。」","id":"lucky_man"},{"name":"長袖の学生","type":"A.学生","concept":"共通カード","cost":"4","atk":"1","hp":"3","effect":"[点数]\n[陽気]\nこのカードは1ターンに2回攻撃できる。\n単位取得済みなら、このカードの攻撃力と体力は+3される。","id":"long_sleeve_student"},{"name":"集団スナイパー","type":"A.学生","concept":"共通カード","cost":"5","atk":"2","hp":"1","effect":"[点数]\nこのカードを手札から出席させたとき、左右に隣接する空いている席マスすべてに「集団スナイパー」を1人ずつ出席させる。\nこのカードが出席したとき、相手の出席者1人を指名し、それに1ダメージを与える。\n単位取得済みなら、代わりに「相手の出席者1人または相手本体を指名する。出席者なら2ダメージを与え、相手本体なら相手の気力に2ダメージ。」を行う。","id":"group_sniper"},{"name":"逃げられなかった学生","type":"A.学生","concept":"共通カード","cost":"9","atk":"4","hp":"5","effect":"[点数]\nこのカードを手札から出席させたとき、相手の出席者4人までをランダムに指名し、破壊する。\n単位取得済みなら、さらに自分の1行目の空いている席マスすべてに「あえー学生」を1人ずつ出席させる。それらの攻撃力を+2する。","id":"could_not_escape_student"},{"name":"スポーツを観戦する学生","type":"A.学生","concept":"共通カード","cost":"3","atk":"1","hp":"1","effect":"[点数]\nこのカードを手札から出席させたとき、2つの効果から1つを選んで使用する。\n1. 「相手の出席者1人をランダムに指名し、1ダメージを与える。」を2回行う。\n2. このカードの攻撃力と体力を+2する。\n単位取得済みなら、代わりに1と2の効果を番号順に行う。これを2回行う。","id":"sports_spectator_student"},{"name":"謎多き女学生","type":"A.学生","concept":"共通カード","cost":"4","atk":"1","hp":"1","effect":"[点数]\nこのカードは3行3列にのみ出席できる。\nこのカードを手札から出席させたとき、相手の出席者1人をランダムに指名し、体力を1にする。その出席者は体力が1であるかぎり、攻撃できない。\n単位取得済みなら、代わりに相手の出席者1人を指名し、破壊する。","id":"secretly_mocked_student"},{"name":"後ろにいるクイーン","type":"A.学生","concept":"共通カード","cost":"4","atk":"2","hp":"2","effect":"[融合]\n自分の手札のカードを合計2枚まで、このカードに融合できる。このカードは2枚融合した後にのみ手札から出席できる。\nこのカードを手札から出席させたとき、左右に隣接する空いている席マス1つを選び、「爆発する学生」を1人出席させる。","id":"rear_queen"},{"name":"チュギデス","type":"A.学生","concept":"未分類","cost":"7","atk":"3","hp":"5","effect":"[陽気]\n[融合]\n自分の手札のカードを合計3枚まで、このカードに融合できる。このカードは2枚以上融合した後にのみ手札から出席できる。\nこのカードを手札から出席させたとき、左右に隣接する空いている席マス1つを選び、「爆発する学生」を1人出席させる。\n3枚融合しているなら、代わりに左右に隣接する空いている席マスを2つまで選び、それぞれに「爆発する学生」を1人出席させる。その後、自分のデッキからカードを2枚引き、自分の気力を2回復する。","id":"chugidesu"},{"name":"爆発する学生","type":"A.学生","concept":"共通カード","cost":"2","atk":"3","hp":"3","effect":"[融合]\n[陽気]\n自分の手札のカード1枚を、このカードに融合できる。このカードは融合した後にのみ手札から出席できる。\nこのカードが破壊されたとき、相手本体に2ダメージを与える。","id":"exploding_student"},{"name":"あえー女学生","type":"A.学生","concept":"共通カード","cost":"1","atk":"1","hp":"1","effect":"[注目]","id":"ae_female_student"},{"name":"エンドレストーカー","type":"A.学生","concept":"共通カード","cost":"10","atk":"1","hp":"1","effect":"このカードの戦意が10のときにのみ出席できる。\nこのカードを手札から出席させたとき、お互いの最大戦意を3にする。その後、このカード以外のお互いの講義室・手札・校外エリアにある出席者カードすべてを、持ち主のデッキに戻してシャッフルする。進化・融合している出席者は、分解してから戻す。\nその後、お互いのデッキにある出席者カードすべての戦意を−3する。","id":"endless_talker"},{"name":"ミニテストスター","type":"A.学生","concept":"共通カード","cost":"3","atk":"1","hp":"1","effect":"[足軽]\nこのカードが移動したとき、自分の空き席マスに能力を持たない「ミニテストスター」1人を出席させる。","id":"mini_test_star"},{"name":"夢の国バイト学生","type":"A.学生","concept":"共通カード","cost":"3","atk":"1","hp":"1","effect":"[足軽]\n[陽気]\nこのカードが別の列から1列目に移動したとき、[超注目]を持つ。\nこのカードが別の列から3列目に移動したとき、[超陽気]を持つ。","id":"dream_park_student"},{"name":"パ学生パ","type":"A.学生","concept":"共通カード","cost":"1","atk":"0","hp":"1","effect":"[陽気]\nこのカードが出席者を攻撃したとき、その出席者の左隣か右隣にある出席可能な空き席マスを1つ選び、そこに移動させる。","id":"pa_student_pa"},{"name":"数独女王（スウドクイーン）","type":"A.学生","concept":"共通カード","cost":"4","atk":"1","hp":"1","effect":"[足軽]\nこのカードが別の行から1行目に移動したとき、自分の1行目にいる出席者すべての攻撃力と体力を+1する。\nこのカードが別の行から2行目に移動したとき、相手の講義室にいる学生1人を指名し、それに2ダメージを与える。\nこのカードが別の行から3行目に移動したとき、自分の気力を1回復する。","id":"sudoku_queen"},{"name":"あきくん係","type":"A.学生","concept":"共通カード","cost":"2","atk":"1","hp":"2","effect":"このカードを手札から出席させたとき、自分の講義室にいる出席者1人を指名する。その出席者が出席可能な3行目の空き席マスを1つ選び、そこに移動させる。","id":"aki_helper"},{"name":"アグロボス","type":"A.学生","concept":"共通カード","cost":"4","atk":"0","hp":"2","effect":"[超陽気]を持つ。\nこのカードを手札から出席させたとき、左右に隣接する空いている席マスを1つずつ選び、そこに「アグロキング」と「アグロプリンセス」を1人ずつ出席させる。\n自分の「アグロ」とつく出席者が相手本体を攻撃するたび、ターン終了時まで、このカードの攻撃力を+1する。","id":"aggro_boss"},{"name":"キングキングキング","type":"A.学生","concept":"共通カード","cost":"3","atk":"3","hp":"3","effect":"[キング]\n(キング)「***キング***」キング一キングをキングしてキングする。このキングにキングする。キング、これは[超キング]を持つ。","id":"triple_king"},{"name":"一般教師","type":"B.教師","concept":"共通カード","cost":"3","atk":"1","hp":"2","effect":"講義。教卓マスにいるかぎり、[陽気]を持つ。","id":"general_teacher"},{"name":"朱雀","type":"B.教師","concept":"デザイン","cost":"3","atk":"1","hp":"1","effect":"自分の教卓マスに「デザイン」とつく出席者がいなければ出席できない。このカードが席マスに出席したとき、相手のヴァンパイアを2人までランダムに指名し、それらに3ダメージを与える。","id":"suzaku"},{"name":"愛ちゃん","type":"B.教師","concept":"共通カード","cost":"4","atk":"2","hp":"3","effect":"このカードが席マスに出席したとき、[陽気]を持つ。","id":"ai_chan"},{"name":"論文マスター","type":"B.教師","concept":"展開・敵増殖","cost":"5","atk":"4","hp":"4","effect":"このカードが教卓マスに出席したとき、自分の1行2列に、[陽気]を持つTAを1人出席させる。","id":"kyushu_info_c"},{"name":"ロジックハンター","type":"B.教師","concept":"妨害・LO","cost":"5","atk":"1","hp":"3","effect":"このカードが教卓マスに出席したとき、相手の手札を見て、その中から1枚を選び、校外エリアへ送る。","id":"logic_hunter"},{"name":"ボイスローダー","type":"B.教師","concept":"学友会・持ち物","cost":"7","atk":"2","hp":"4","effect":"このカードが教卓マスに出席したとき、相手の出席者1人を指名する。その出席者は攻撃できない。","id":"kansai_voice_t"},{"name":"ネガティブトーカー","type":"B.教師","concept":"妨害・LO","cost":"7","atk":"3","hp":"3","effect":"このカードが教卓マスに出席したとき、相手の学生すべての攻撃力を+2し、それらに2ダメージを与える。","id":"kyoto_sound_i"},{"name":"細い教授","type":"B.教師","concept":"妨害・LO","cost":"8","atk":"3","hp":"3","effect":"このカードが教卓マスに出席したとき、相手の1列目と3列目、および自分の2列目にいる出席者すべてを破壊する。","id":"thin_professor_h"},{"name":"驚異の93歳講師","type":"B.教師","concept":"妨害・LO","cost":"9","atk":"3","hp":"4","effect":"[陽気]を持つ。このカードが教卓マスに出席したとき、相手の気力に3ダメージ。このカードが教卓マスにいるかぎり、相手ターン開始時に相手の気力に1ダメージ。","id":"ninety_three_teacher"},{"name":"デザインデストロイファルコン","type":"B.教師","concept":"デザイン","cost":"9","atk":"10","hp":"10","effect":"[進化]：「デザインファルコン」。このカードは進化するために戦意9を消費する。進化したとき、「相手の講義室の出席者1人をランダムに指名し、1ダメージを与える。」を10回行う。-我が光に仇なす者よ。今この翼を以って頽落せしめん。羽ばたけ-","id":"demon_a_plus"},{"name":"学長","type":"B.教師","concept":"バカでかい型","cost":"10","atk":"3","hp":"3","effect":"このカードが教卓マスに出席したとき、相手の出席者すべてに3ダメージを与える。このカードが教卓マスにいるかぎり、お互いの講義室の他の出席者は[眠気]を持つ。","id":"president"},{"name":"ビッグ小俣","type":"B.教師","concept":"バカでかい型","cost":"戦意なし","atk":"9","hp":"9","effect":"[注目]と[陽気]を持つ。自分の席マスすべてを占有し、1人の出席者として扱う。出席した時、相手の講義室の出席者すべては1ターン攻撃できない。","id":"big_omata"},{"name":"夏井先生","type":"B.教師","concept":"共通カード","cost":"0","atk":"2","hp":"2","effect":"[融合]\n自分の手札の「ミーハー学生」「エキストラの皆さん」「ネガティブトーカー」のいずれか1枚を、このカードに融合できる。このカードは融合した後にのみ出席できる。\n「ミーハー学生」を融合したなら、このカードの戦意は4になり、[陽気]を持つ。このカードは攻撃による反撃を受けない。このカードが攻撃で相手の出席者を破壊したとき、もう一度攻撃できる。\n「エキストラの皆さん」を融合したなら、このカードの戦意は9になる。このカードを手札から出席させたとき、自分の空いている席マスすべてに、2/2で[陽気]を持つ「エキストラ学生」を1人ずつ出席させる。\n「ネガティブトーカー」を融合したなら、このカードの戦意は6になる。このカードを手札から教卓マスに出席させたとき、相手の学生すべての攻撃力を+2する。その後、それらに3ダメージを与える。その後、このカードの体力を+3する。\nこのカードは講義を持たない。","id":"summer_teacher"},{"name":"デザインスレンダーウーマン","type":"B.教師","concept":"デザイン","cost":"5","atk":"2","hp":"3","effect":"このカードを手札から教卓マスに出席させたとき、自分の1行1列に「デザインフェアリー」1人を出席させる。このカードが教卓マスにいるかぎり、自分の「デザイン」とつく教師は[陽気]を持つ。","id":"popular_c"},{"name":"デザインファルコン","type":"B.教師","concept":"デザイン","cost":"7","atk":"7","hp":"5","effect":"このカードを手札から教卓マスに出席させたとき、相手の1行目にいる出席者すべてに2ダメージを与える。このカードを手札から席マスに出席させたとき、相手の講義室の出席者1人をランダムに指名し、破壊する。","id":"bird_a"},{"name":"遅刻に厳しい教師","type":"B.教師","concept":"共通カード","cost":"4","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、お互いの講義室にいる[遅刻]を持つ学生すべてを破壊する。その後、お互いの遅刻ゾーンにいる学生すべてを校外エリアへ送る。","id":"strict_lateness_teacher"},{"name":"スモール小俣","type":"B.教師","concept":"バカでかい型","cost":"4","atk":"1","hp":"1","effect":"このカードは教卓マスにのみ出席できる。このカードを手札から出席させたとき、相手の出席者1人を指名する。その出席者は1ターン攻撃できない。このカードを戦意10で手札から出席させたとき、このカードと自分の席マスにいる出席者すべてを破壊する。その後、自分の席マスすべてを使って「ビッグ小俣」を出席させる。","id":"small_omata"},{"name":"木っち（ぎっち）","type":"B.教師","concept":"食堂","cost":"3","atk":"1","hp":"1","effect":"このカードを手札から出席させたとき、自分の手札に効果を持たない「木っち（ぎっち）」1枚を生成する。このカードは講義を持たない。","id":"wood_gitch"},{"name":"定時帰りの講師","type":"B.教師","concept":"共通カード","cost":"4","atk":"1","hp":"8","effect":"[陽気]\nこのカードを出席させた後、自分が2回ターンを終了したとき、このカードを校外エリアへ送る。","id":"leaving_on_time_lecturer"},{"name":"ガン詰め講師","type":"B.教師","concept":"共通カード","cost":"4","atk":"2","hp":"3","effect":"このカードを手札から教卓マスに出席させたとき、2つの効果から1つを選んで使用する。\n1. 自分のデッキに「怖い質問」10枚を生成する。\n2. 自分の手札にある「怖い質問」すべてをデッキに戻してシャッフルする。その後、戻した枚数と同じ回数、「怖い質問」の効果を発動する。指名できる相手の出席者がいない場合、相手本体を対象としてその効果を発動する。","id":"cornering_lecturer"},{"name":"スタディアブローダー","type":"B.教師","concept":"遅刻","cost":"10","atk":"2","hp":"4","effect":"このカードを手札から教卓マスに出席させたとき、相手の講義室にいる出席者すべてに2ダメージを与える。その後、相手の手札すべてに[負荷]を付与する。","id":"signal_professor_m"},{"name":"技議っち","type":"B.教師","concept":"食堂","cost":"0","atk":"1","hp":"4","effect":"[進化]：「木っち（ぎっち）」。進化したとき、自分のデッキからカードを2枚引く。その後、自分の講義室の空いているマスに効果を持たない「木っち（ぎっち）」を2人までランダムに出席させる。このカードは講義を持たない。","id":"gitch"},{"name":"かき揚げ教師","type":"B.教師","concept":"共通カード","cost":"6","atk":"2","hp":"4","effect":"[陽気]\nこのカードが教卓マスにいるかぎり、自分のターン終了時に自分本体の気力を1回復する。","id":"kakiage_teacher"},{"name":"微笑み講師","type":"B.教師","concept":"共通カード","cost":"4","atk":"0","hp":"4","effect":"このカードを手札から出席させたとき、自分の気力を1回復する。このカードが自分の講義室にいるかぎり、「微笑み講師」の効果以外で自分の気力が回復したとき、自分の気力を1回復する。このカードは講義を持たない。","id":"smiling_lecturer"},{"name":"二等兵講師","type":"B.教師","concept":"共通カード","cost":"4","atk":"2","hp":"2","effect":"[融合]\n自分の手札のカードを合計2枚まで、このカードに融合できる。\n2枚目を融合したとき、これの攻撃力と体力を+2し、[陽気]を持つ。\nこのカードを手札から出席させたとき、自分の手札に「爆発する学生」2枚を生成する。","id":"private_teacher"},{"name":"質問する講師","type":"B.教師","concept":"共通カード","cost":"4","atk":"1","hp":"3","effect":"このカードを手札から出席させたとき、相手の教卓マスが空いているなら、相手の席マスにいる、教卓マスへ移動できる出席者1人までを指名し、相手の教卓マスへ移動させる。\n相手の教卓マスに出席者がいるかぎり、このカードは攻撃できず、[陽気]を持つ。\nこのカードの講義は、相手の教卓マスにいる出席者にのみダメージを与える。そのダメージは、相手の講義室にいる出席者の数と同じになる。\nこのカードの講義で出席者を破壊したとき、自分の手札に「Hapa英会話」1枚を生成する。","id":"questioning_lecturer"},{"name":"プロ言の長","type":"B.教師","concept":"展開・敵増殖","cost":"5","atk":"2","hp":"2","effect":"このカードを手札から教卓マスに出席させたとき、自分の1行1列と1行3列にTAを1人ずつ出席させ、「咆哮」1枚を手札に生成する。このカードが教卓マスにいるかぎり、自分の講義室にいる「TA」とつく出席者すべての体力を+1する。","id":"pro_k"},{"name":"ゾンビ","type":"C.ヴァンパイア","concept":"食堂","cost":"3","atk":"2","hp":"1","effect":"[陽気]\nこのカードが出席者を攻撃したとき、その出席者を「ゾンビ」にする。ヴァンパイアにはこの効果は使用しない。","id":"zombie"},{"name":"食堂のおばちゃん","type":"C.ヴァンパイア","concept":"食堂","cost":"4","atk":"1","hp":"2","effect":"環境が「食堂」であるかぎり、このカードの戦意を-1、攻撃力を+1、体力を+2する。","id":"cafeteria_lady"},{"name":"ティッシュ配り","type":"C.ヴァンパイア","concept":"食堂","cost":"5","atk":"2","hp":"2","effect":"このカードが自分の講義室にいるかぎり、自分の講義室にいるヴァンパイアすべての体力を+1する。環境が「食堂」であるかぎり、このカードの戦意を-2し、自分の講義室にいるヴァンパイアすべての体力をさらに+1する。この効果は重複しない。","id":"tissue_distributor"},{"name":"カレーの驕り人","type":"C.ヴァンパイア","concept":"食堂","cost":"7","atk":"3","hp":"4","effect":"このカードが出席したとき、自分のデッキから「グリーンカレー」1枚を引く。環境が「食堂」であるかぎり、このカードの攻撃力を+1、体力を+1し、[陽気]を与える。","id":"curry_treater"},{"name":"CITヴァンパイア","type":"C.ヴァンパイア","concept":"食堂","cost":"10","atk":"10","hp":"10","effect":"[陽気]\n環境が「食堂」なら、このカードの[陽気]は[超陽気]として扱う。","id":"vampire"},{"name":"見習いヴァンパイア","type":"C.ヴァンパイア","concept":"食堂","cost":"5","atk":"2","hp":"2","effect":"このカードを手札から席マスに出席させたとき、右隣の席マスが空いているなら、そのマスにこのカードのコピーを1人出席させる。環境が「食堂」であるかぎり、このカードの戦意を-3する。","id":"apprentice_vampire"},{"name":"陳さん","type":"C.ヴァンパイア","concept":"食堂","cost":"7","atk":"3","hp":"3","effect":"このカードを手札から出席させたとき、相手の席マスにいる出席者1人をランダムに指名し、破壊する。環境が「食堂」であるかぎり、このカードの戦意を-2する。","id":"chen_san"},{"name":"ありえない高音","type":"C.ヴァンパイア","concept":"食堂","cost":"8","atk":"3","hp":"3","effect":"このカードを手札から出席させたとき、相手の出席者1人をランダムに指名し、その攻撃力を-2、体力を-1する。環境が「食堂」である場合、このカードの戦意を-3し、この効果の対象は相手の出席者すべてになる。","id":"impossible_high_note"},{"name":"偽魏義ッ血","type":"C.ヴァンパイア","concept":"食堂","cost":"8","atk":"2","hp":"4","effect":"[進化]：「技議っち」。進化したとき、自分の手札すべてを「怨念」に変化させる。","id":"gigi_blood"},{"name":"59番パイア","type":"C.ヴァンパイア","concept":"食堂","cost":"10","atk":"5","hp":"9","effect":"このカードを手札から席マスに出席させたとき、右隣の空いている席マスにこのカードのコピーを1人出席させる。環境が「食堂」であるかぎり、このカードの戦意を-2する。","id":"fifty_ninth_paia"},{"name":"ジョブズウッディ","type":"C.ヴァンパイア","concept":"食堂","cost":"6","atk":"3","hp":"3","effect":"このカードを手札から出席させたとき、自分の空いている席マス1つを選び、そこに「見習いヴァンパイア」を1人出席させる。環境が「食堂」なら、この効果をもう一度発動する。環境が「食堂」であるかぎり、このカードの戦意を-1する。","id":"jobs_woody"},{"name":"大盛りおばあちゃん","type":"C.ヴァンパイア","concept":"食堂","cost":"3","atk":"2","hp":"2","effect":"[超吸血]\n環境が「食堂」であるかぎり、このカードの戦意を-2し、[陽気]を持つ。","id":"hearty_grandma"},{"name":"窓辺イーター","type":"C.ヴァンパイア","concept":"食堂","cost":"9","atk":"4","hp":"5","effect":"このカードを手札から出席させたとき、相手の席マスの列を1つ選び、その列にいる出席者すべてを破壊する。環境が「食堂」なら、1つではなく2つの列を選ぶ。環境が「食堂」であるかぎり、このカードの戦意を-2する。","id":"window_eater"},{"name":"ナイトプール水","type":"D.持ち物","concept":"展開・敵増殖","cost":"4","atk":"0","hp":"0","effect":"自分の空いている席マスに「単細胞生物」をランダムに2人出席させる。","id":"night_pool_water"},{"name":"咆哮","type":"D.持ち物","concept":"展開・敵増殖","cost":"5","atk":"0","hp":"0","effect":"お互いの学生すべてに、それぞれの体力が1になるまでダメージを与える。","id":"roar"},{"name":"輸血パック","type":"D.持ち物","concept":"食堂","cost":"2","atk":"0","hp":"0","effect":"自分のデッキからヴァンパイアをランダムに2枚まで引く。","id":"iv_pack"},{"name":"吸血鬼化","type":"D.持ち物","concept":"食堂","cost":"7","atk":"0","hp":"0","effect":"相手の出席者1人を指名し、それをタイプ「ヴァンパイア」にした後、自分の講義室に移す。","id":"vampirization"},{"name":"グリーンカレー","type":"D.持ち物","concept":"食堂","cost":"9","atk":"0","hp":"0","effect":"環境が「食堂」であり、自分の講義室にヴァンパイアの出席者がいる場合、このカードの戦意を-3する。相手の出席者すべてを破壊する。","id":"green_curry"},{"name":"定規","type":"D.持ち物","concept":"デザイン","cost":"1","atk":"0","hp":"0","effect":"[融合]：「定規」と融合し、「ダブルダイヤモンドクロス」になる。\n相手の出席者1人または相手本体を指名する。出席者なら1ダメージを与え、相手本体なら相手の気力に1ダメージ。","id":"ruler"},{"name":"ダブルダイヤモンドクロス","type":"D.持ち物","concept":"デザイン","cost":"2","atk":"0","hp":"0","effect":"相手の出席者1人または相手本体を指名する。相手本体を指名した場合、相手の気力に4ダメージ。出席者を指名した場合、その出席者に4ダメージを与える。その後、その出席者に隣接する別の出席者1人を指名し、2ダメージを与える。","id":"double_diamond"},{"name":"music洗剤","type":"D.持ち物","concept":"デザイン","cost":"3","atk":"0","hp":"0","effect":"自分のデッキから「デザイン」とつく教師カードを1種類ずつ表示し、その中から1枚を選び、手札に加える。その後、自分の講義室にいる「デザイン」とつく教師の人数だけカードを引く。","id":"music_detergent"},{"name":"アクセラレート","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[装備]\n「U太」または「裏U太」1人に装備できる。自分のターン終了時、このカードを装備している出席者が自分の講義室にいるなら、カードを1枚引く。装備カードは通常、1人につき1枚まで。","id":"accelerate"},{"name":"U太の傘","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[装備]\n「U太」または「裏U太」1人に装備できる。次の相手ターン終了時まで、このカードを装備している出席者は一度だけ攻撃を受けない。攻撃を受けた場合、このカードを校外エリアへ送る。装備カードは通常、1人につき1枚まで。","id":"yuta_umbrella"},{"name":"U太くんU太くん","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"校外エリアから「U太」を1枚手札に加える。校外エリアに「U太」がない場合は使えない。","id":"yutakun_yutakun"},{"name":"カメレオン","type":"D.持ち物","concept":"学友会・持ち物","cost":"1","atk":"0","hp":"0","effect":"[装備]\n「U太」または「裏U太」1人に装備できる。このカードを装備している出席者の体力を+2する。装備カードは通常、1人につき1枚まで。","id":"chameleon"},{"name":"赤はっぴ","type":"D.持ち物","concept":"学友会・持ち物","cost":"1","atk":"0","hp":"0","effect":"[装備]\n「U太」または「裏U太」1人に装備できる。このカードを装備している出席者の攻撃力を+2する。装備カードは通常、1人につき1枚まで。","id":"red_happi"},{"name":"挨拶だけで3000字","type":"D.持ち物","concept":"学友会・持ち物","cost":"7","atk":"0","hp":"0","effect":"相手の気力に、自分の校外エリアにある「U太」と「裏U太」の合計人数分のダメージ。","id":"greeting_3000"},{"name":"代返","type":"D.持ち物","concept":"遅刻","cost":"3","atk":"0","hp":"0","effect":"遅刻ゾーンにいるカード1枚をランダムに選び、そのカードの遅刻カウントを0にする。","id":"substitute_attendance"},{"name":"流動性パスタ","type":"D.持ち物","concept":"食堂","cost":"1","atk":"0","hp":"0","effect":"自分の気力を3回復する。","id":"fluid_pasta"},{"name":"焼肉","type":"D.持ち物","concept":"食堂","cost":"2","atk":"0","hp":"0","effect":"お互いの出席者すべての攻撃力を+1し、体力を2回復する。","id":"yakiniku"},{"name":"心安らか","type":"D.持ち物","concept":"妨害・LO","cost":"2","atk":"0","hp":"0","effect":"お互いの気力を5回復する。","id":"peaceful_mind"},{"name":"全ての学生に感謝を込めて","type":"D.持ち物","concept":"妨害・LO","cost":"6","atk":"0","hp":"0","effect":"お互いの学生すべての最大体力を+1し、体力をすべて回復する。","id":"thanks_all_students"},{"name":"○○○ガニ","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"自分の気力を4回復する。自分のターン終了時、手札に「○○○ガニ」が2枚以上、「毛蟹」と「どこにも居場所がないカニ」が1枚以上ずつある場合、カニカウントが4で開始する。以後、自分のターン終了時に1ずつ減り、0になるとカニ勝利する。カニカウントはお互いに見える。","id":"circle_crab"},{"name":"どこにも居場所がないカニ","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"自分の気力を4回復する。自分のターン終了時、手札に「○○○ガニ」が2枚以上、「毛蟹」と「どこにも居場所がないカニ」が1枚以上ずつある場合、カニカウントが4で開始する。以後、自分のターン終了時に1ずつ減り、0になるとカニ勝利する。カニカウントはお互いに見える。","id":"homeless_crab"},{"name":"水2L","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"自分の校外エリアから、カニ勝利に必要なカードを2枚まで手札に回収する。","id":"water_2l"},{"name":"毛蟹","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"自分の気力を4回復する。自分のターン終了時、手札に「○○○ガニ」が2枚以上、「毛蟹」と「どこにも居場所がないカニ」が1枚以上ずつある場合、カニカウントが4で開始する。以後、自分のターン終了時に1ずつ減り、0になるとカニ勝利する。カニカウントはお互いに見える。","id":"hair_crab"},{"name":"ガンマ","type":"D.持ち物","concept":"共通カード","cost":"戦意なし","atk":"0","hp":"0","effect":"相手の2行2列が空いている場合にのみ使用できる。デッキの上からカードを3枚引く。このカードはデッキ編成に入れられない。","id":"gamma"},{"name":"乾いた食券","type":"D.持ち物","concept":"食堂","cost":"1","atk":"0","hp":"0","effect":"環境が「食堂」の場合にのみ使用できる。自分のデッキから「おにぎりドロー」と「流動性パスタ」をそれぞれ1枚まで引く。","id":"dry_meal_ticket"},{"name":"おにぎりドロー","type":"D.持ち物","concept":"食堂","cost":"3","atk":"0","hp":"0","effect":"自分のデッキからカードを2枚引き、自分の気力を2回復する。","id":"onigiri_draw"},{"name":"濡れた食券","type":"D.持ち物","concept":"食堂","cost":"3","atk":"0","hp":"0","effect":"自分のデッキからカードを1枚引く。このカードが手札にある状態で自分のターン開始を3回迎えたとき、このカードを「乾いた食券」にする。","id":"wet_meal_ticket"},{"name":"アルファ","type":"D.持ち物","concept":"共通カード","cost":"戦意なし","atk":"0","hp":"0","effect":"このカードが手札にあるなら、自分のターン終了時に「ベータ」を手札に加え、このカードを校外エリアへ送る。このカードは使用できない。","id":"alpha"},{"name":"ベータ","type":"D.持ち物","concept":"共通カード","cost":"戦意なし","atk":"0","hp":"0","effect":"このカードが手札にあるなら、次回以降の自分のターン終了時、相手の2行1列と2行3列がどちらも空いている場合、「ガンマ」を手札に加え、このカードを校外エリアへ送る。このカードはデッキ編成に入れられない。","id":"beta"},{"name":"パンパン","type":"D.持ち物","concept":"学友会・持ち物","cost":"2","atk":"0","hp":"0","effect":"自分の出席者1人を指名する。その後、相手の出席者1人を指名する。それらを破壊する。","id":"panpan"},{"name":"好きな数字は「S」","type":"D.持ち物","concept":"バカでかい型","cost":"5","atk":"0","hp":"0","effect":"相手の教卓マスにいる教師1人を指名し、破壊する。その後、その教師と同名のカード1枚を自分の手札に加える。","id":"favorite_number_s"},{"name":"深淵","type":"D.持ち物","concept":"学友会・持ち物","cost":"6","atk":"0","hp":"0","effect":"このカードを使用したターンを含む2ターンの間、自分のターン終了時に、相手の出席者1人をランダムに指名し、破壊する。","id":"abyss"},{"name":"帰っていいぞ","type":"D.持ち物","concept":"バカでかい型","cost":"3","atk":"0","hp":"0","effect":"自分の学生1人を指名し、そのカードを手札に戻す。","id":"go_home"},{"name":"対の存在","type":"D.持ち物","concept":"学友会・持ち物","cost":"2","atk":"0","hp":"0","effect":"自分の手札1枚を選んで校外エリアへ送る。相手の手札に同名カードがある場合、それも1枚校外エリアへ送る。","id":"paired_existence"},{"name":"気にするな","type":"D.持ち物","concept":"妨害・LO","cost":"2","atk":"0","hp":"0","effect":"5ターン目以降に使える。次の相手ターン終了時まで、自分の気力はダメージを受けない。","id":"dont_worry"},{"name":"I GOT IT!!","type":"D.持ち物","concept":"妨害・LO","cost":"3","atk":"0","hp":"0","effect":"相手の3行目にいる学生を2人まで指名する。それらは次の相手のターン終了時まで攻撃できない。","id":"i_got_it"},{"name":"キャプチャー","type":"D.持ち物","concept":"妨害・LO","cost":"3","atk":"0","hp":"0","effect":"相手の空いている席マス1つを3ターン出席不可にする。","id":"capture"},{"name":"ガチでしばくぞ","type":"D.持ち物","concept":"バカでかい型","cost":"5","atk":"0","hp":"0","effect":"相手の出席者1人を指名し、破壊する。","id":"seriously_hit"},{"name":"静かにしましょうね？","type":"D.持ち物","concept":"妨害・LO","cost":"4","atk":"0","hp":"0","effect":"相手の攻撃力4以上の出席者1人を指名する。その出席者は攻撃できない。","id":"quiet_please"},{"name":"怪しげな文書","type":"D.持ち物","concept":"妨害・LO","cost":"戦意なし","atk":"0","hp":"0","effect":"このカードは使用できない。","id":"suspicious_document"},{"name":"Dos攻撃","type":"D.持ち物","concept":"妨害・LO","cost":"3","atk":"0","hp":"0","effect":"相手のデッキの上から3枚を校外エリアへ送る。","id":"dos_attack"},{"name":"デストロイDos攻撃","type":"D.持ち物","concept":"妨害・LO","cost":"5","atk":"0","hp":"0","effect":"自分の校外エリアにある「Dos攻撃」の枚数+1を数え、その数×3枚、相手のデッキの上から校外エリアへ送る。","id":"destroy_dos_attack"},{"name":"UXデザインの教科書","type":"D.持ち物","concept":"デザイン","cost":"1","atk":"0","hp":"0","effect":"自分の講義室の「デザイン」とつく教師すべての体力を+1する。","id":"ux_design_textbook"},{"name":"お手製C to C","type":"D.持ち物","concept":"妨害・LO","cost":"2","atk":"0","hp":"0","effect":"お互いの講義室に同名の出席者がいる場合、その中から出席者1人を指名する。その出席者は、相手の講義室に同名の出席者がいるかぎり攻撃できない。","id":"handmade_ctoc"},{"name":"靴下ブロック","type":"D.持ち物","concept":"展開・敵増殖","cost":"4","atk":"0","hp":"0","effect":"相手の講義室の3行目を1ターン出席不可にする。すでに3行目にいる出席者は校外エリアへ送る。","id":"sock_block"},{"name":"火に触れてしまう","type":"D.持ち物","concept":"バカでかい型","cost":"3","atk":"0","hp":"0","effect":"自分の気力に4ダメージ。その後、自分のデッキからカードを3枚引く。","id":"fire_touch"},{"name":"３つジェスチャー","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"デッキを上から6枚見る。そのうち3枚を選び、手札に加える。他のカードは校外エリアへ送る。デッキが6枚未満の場合は使えない。","id":"three_gestures"},{"name":"〇〇デッキ〇〇抜き","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"自分のデッキの上からカードを2枚引く。その後、自分の手札を2枚選び、校外エリアへ送る。","id":"deck_without"},{"name":"逆行","type":"D.持ち物","concept":"食堂","cost":"4","atk":"0","hp":"0","effect":"前の相手ターンにダメージを受けて校外エリアへ送られた自分の出席者を、最大2人ランダムに元のマスへ出席させる。出席時効果は使用しない。","id":"reversal"},{"name":"カードを落としてしまったのですが","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"自分のデッキから2枚を選び、校外エリアへ送る。","id":"dropped_cards"},{"name":"セットするログ","type":"D.持ち物","concept":"学友会・持ち物","cost":"2","atk":"0","hp":"0","effect":"自分の学生1人を指名する。その学生は[陽気]を持つ。","id":"set_log"},{"name":"お弁当","type":"D.持ち物","concept":"食堂","cost":"3","atk":"0","hp":"0","effect":"自分の出席者1人を指名し、その体力をすべて回復する。その後、その出席者の攻撃力を-2する。","id":"bento"},{"name":"山梨最低賃金2円","type":"D.持ち物","concept":"妨害・LO","cost":"4","atk":"0","hp":"0","effect":"次の自分のターン開始時まで、お互いはデッキからカードを引けない。","id":"yamanashi_minimum_wage"},{"name":"アグロ喰い","type":"D.持ち物","concept":"学友会・持ち物","cost":"1","atk":"0","hp":"0","effect":"自分の講義室の出席者1人を指名し、その体力を1回復する。その後、自分の気力を1回復する。","id":"aggro_eater"},{"name":"バカMac","type":"D.持ち物","concept":"妨害・LO","cost":"4","atk":"0","hp":"0","effect":"次の自分のターン開始時まで、相手の手札にあるカードすべての戦意を+1する。","id":"baka_mac"},{"name":"いけます","type":"D.持ち物","concept":"学友会・持ち物","cost":"1","atk":"0","hp":"0","effect":"[陽気]を持つ「一般学生」1枚を手札に生成する。","id":"ikemasu"},{"name":"前ドア前","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"環境が「ドア前戦争」の場合にのみ使える。相手の講義室にいる学生に7ダメージをランダムに割り振る。","id":"front_door"},{"name":"ドア前","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"環境が「ドア前戦争」の場合にのみ使える。自分の2行目にいる学生すべてに[超陽気]を与える。","id":"door_front"},{"name":"後ドア前","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"環境が「ドア前戦争」の場合にのみ使える。自分の気力を7回復する。","id":"back_door"},{"name":"フルスロットルだぜ！","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"自分の手札にある持ち物を好きな枚数だけ選び、校外エリアへ送る。選んだ枚数と同じダメージを、相手の出席者にランダムに割り振る。","id":"full_throttle"},{"name":"怒涛のまくり","type":"D.持ち物","concept":"将棋部","cost":"2","atk":"0","hp":"0","effect":"自分の気力が10以下の場合にのみ使える。自分の出席者すべての攻撃力を+2する。","id":"furious_comeback"},{"name":"立てー！！","type":"D.持ち物","concept":"将棋部","cost":"1","atk":"0","hp":"0","effect":"環境が「将棋部の決闘フィールド」の場合にのみ使える。次の相手ターン中、1回だけ、自分の気力が1未満になる場合、代わりに1になる。この効果は重複する。","id":"stand_up"},{"name":"環境構築","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"2つの効果から1つを選んで使用する。1. 自分のデッキから環境カードをランダムに1枚引く。2. 自分の校外エリアから環境カードをランダムに1枚手札に戻す。","id":"environment_setup"},{"name":"うれしい体験","type":"D.持ち物","concept":"共通カード","cost":"1","atk":"0","hp":"0","effect":"自分の出席者1人を指名する。手札にその進化先がある場合、そのカードに進化させる。この効果で進化したカードの出席時・進化時の能力は使用しない。","id":"happy_experience"},{"name":"賢者の遺産","type":"D.持ち物","concept":"共通カード","cost":"1","atk":"0","hp":"0","effect":"自分の手札1枚を選び、デッキに戻す。その後、後攻1ターン目または後攻7ターン目なら、自分のデッキからカード1枚を選び、手札に加える。それ以外なら、デッキからカードを1枚引く。","id":"sage_legacy"},{"name":"嘘ぺこよね？","type":"D.持ち物","concept":"バカでかい型","cost":"7","atk":"0","hp":"0","effect":"お互いの講義室にいる出席者数が同じ場合のみ使用できる。お互いの講義室にいる出席者を対応するマスごと入れ替える。","id":"lie_pekora"},{"name":"バカでかい壁","type":"D.持ち物","concept":"バカでかい型","cost":"4","atk":"0","hp":"0","effect":"自分の講義室の1行目の学生2人を指名する。それらは[注目]を持ち、体力を+2する。","id":"big_wall"},{"name":"鍵","type":"D.持ち物","concept":"バカでかい型","cost":"1","atk":"0","hp":"0","effect":"お互いの講義室から「南京錠」を装備している出席者1人を指名し、その「南京錠」を校外へ送る。","id":"key"},{"name":"片目カンニング","type":"D.持ち物","concept":"バカでかい型","cost":"1","atk":"0","hp":"0","effect":"相手の手札を見る。","id":"one_eyed_peek"},{"name":"バカでかい笑い","type":"D.持ち物","concept":"バカでかい型","cost":"1","atk":"0","hp":"0","effect":"自分の講義室のマスが4つ以上埋まっているなら使用できる。自分の気力を埋まっているマスの数だけ回復する。その後、自分の講義室の学生すべてに1ダメージ。","id":"big_laughter"},{"name":"南京錠","type":"D.持ち物","concept":"バカでかい型","cost":"3","atk":"0","hp":"0","effect":"[装備]\n自分の出席者1人に装備できる。装備者はすべての効果を失い、攻撃と講義と進化を行えず、ダメージを受けず、効果で破壊されない。[注目]・[超注目]は無視して攻撃対象を選べる。このカードを装備したとき、「鍵」1枚を手札に生成する。","id":"padlock"},{"name":"イヤホン","type":"D.持ち物","concept":"共通カード","cost":"0","atk":"0","hp":"0","effect":"[装備]\n装備者は講義の効果を受けない。","id":"earphones"},{"name":"性的な目","type":"D.持ち物","concept":"学友会・持ち物","cost":"2","atk":"0","hp":"0","effect":"自分のデッキから「U太」1枚までを引く。","id":"sexual_eye"},{"name":"余裕アナウンス","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"「U太」を1枚手札に生成し、カードを1枚ドローする。","id":"yoyu_announce"},{"name":"ほんだら","type":"D.持ち物","concept":"共通カード","cost":"1","atk":"0","hp":"0","effect":"カードを1枚ドローする。","id":"hondara"},{"name":"スマートミー","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"相手の遅刻ゾーンにいる学生1人をランダムに指名し、そのカードを校外エリアへ送る。","id":"smart_me"},{"name":"ダブルダイヤモンドダスト-***Angel Cross Experiencce-***","type":"D.持ち物","concept":"デザイン","cost":"5","atk":"-","hp":"-","effect":"自分の校外エリアに「ダブルダイヤモンドクロス」が2枚以上あり、自分の教卓マスに「デザインデーモンスレイヤー」がいる場合に使用できる。お互いの講義室の出席者すべてと環境を破壊する。校外エリアにあるこのカードは、手札を2枚校外エリアへ送ることで手札に戻せる。","id":"diamond_dust"},{"name":"行かれてはいかがですか","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"自分の校外エリアにある学生・教師・ヴァンパイアを合計5枚指名する。それらを自分のデッキに戻してシャッフルし、カードを2枚引く。","id":"go_away"},{"name":"アイベンVSにょていタイトルマッチ","type":"D.持ち物","concept":"将棋部","cost":"2","atk":"0","hp":"0","effect":"自分の講義室の空いている席マスに「アイベン」または「にょてい」1人を[陽気]を持つ状態で出席させる。もう一方を相手の講義室の空いている席マスに出席させる。その後、各プレイヤーは自分の手札を好きな枚数だけ校外エリアへ送ってよい。各プレイヤーは、自分が送った枚数だけ、自分の講義室にいる「アイベン」と「にょてい」の攻撃力と体力を+1する。この効果で出席した「アイベン」と「にょてい」の出席時効果は使用しない。","id":"aiben_vs_nyotei_title_match"},{"name":"履修登録結論パ","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"相手プレイヤーに効果の了承を得る。了承を得た場合、お互いは自身のデッキから好きなカードを5枚、引く順番を決めて選ぶ。以降の5ターンはお互い、ターン開始時の通常ドローの代わりに、選んだカードを選んだ順番で1枚ずつ手札に加える。拒否された場合、戦意を2回復する。","id":"course_registration_party"},{"name":"股間ファブリーズ","type":"D.持ち物","concept":"バカでかい型","cost":"2","atk":"0","hp":"0","effect":"自分の「あえー」とつく出席者がいる場合に使用できる。好きな人数の体力を1にし、その人数まで相手教師を選ぶ。選んだ教師の出席時効果だけを相手に対して使用する。","id":"crotch_febreze"},{"name":"キングギドラベッド","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"3つの効果から1つを選んで使用する。自分の戦意が8以上のときに使用する場合、このカードの戦意は8になり、3つすべての効果を番号順に使用する。\n1. 相手の出席者すべてに2ダメージを与える。\n2. このカード以外の自分の手札1枚を選んで校外エリアへ送る。その後、相手の講義室にいる出席者1人を指名し、破壊する。\n3. 相手の気力に4ダメージ。","id":"king_ghidorah_bed"},{"name":"インターン","type":"D.持ち物","concept":"展開・敵増殖","cost":"2","atk":"0","hp":"0","effect":"お互いのプレイヤーがそれぞれ2回ターンを終了するまで、お互いのプレイヤーは、自分のターン終了時、自分の講義室にいる「スーツを着た学生」ではない学生1人をランダムに指名し、「スーツを着た学生」にする。","id":"intern"},{"name":"アグロ軍","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"「アグロ大学生」「アグロキング」「アグロクイーン」を1枚ずつ手札に生成する。","id":"aggro_army"},{"name":"やべー！！","type":"D.持ち物","concept":"バカでかい型","cost":"2","atk":"0","hp":"0","effect":"相手の講義室にいる出席者を2人までランダムに指名し、それぞれに1ダメージを与える。後攻7ターン目以降、1ダメージではなく2ダメージを与える。","id":"yabe"},{"name":"辛いなら","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[融合]：「U太」に融合する。","id":"tsurai_nara"},{"name":"会社１日","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[融合]：「U太」に融合する。","id":"company_one_day"},{"name":"飛ぶくらい","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[融合]：「U太」に融合する。","id":"enough_to_fly"},{"name":"いいだろって","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[融合]：「U太」に融合する。","id":"ii_daro_tte"},{"name":"胸像スーツ","type":"D.持ち物","concept":"展開・敵増殖","cost":"1","atk":"0","hp":"0","effect":"お互いの講義室にいる学生1人を指名する。その出席者を「スーツを着た学生」にする。","id":"bust_suit"},{"name":"教室変更","type":"D.持ち物","concept":"遅刻","cost":"6","atk":"0","hp":"0","effect":"相手の講義室にいる出席者すべてを遅刻ゾーンに置き、それらに[遅刻1]を付与する。","id":"classroom_change"},{"name":"効率的な実験法","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"自分のデッキから学生、教師、持ち物をそれぞれ1枚ずつランダムに引く。","id":"efficient_experiment_method"},{"name":"純粋の破壊","type":"D.持ち物","concept":"バカでかい型","cost":"3","atk":"0","hp":"0","effect":"自分の講義室に戦意6以上の学生がいるなら、このカードの戦意は0になる。環境マスにある環境カードを校外エリアへ送る。その後、自分のデッキから戦意6以上の学生カード1枚をランダムに引く。","id":"pure_destruction"},{"name":"破壊させる嘘","type":"D.持ち物","concept":"バカでかい型","cost":"2","atk":"0","hp":"0","effect":"自分の講義室にいる出席者1人を指名し、破壊する。その後、自分のデッキからカードを2枚引く。","id":"destructive_lie"},{"name":"怖い質問","type":"D.持ち物","concept":"共通カード","cost":"0","atk":"0","hp":"0","effect":"相手の出席者1人をランダムに指名し、1ダメージを与える。その後、自分のデッキからカードを1枚引く。","id":"scary_question"},{"name":"子曰く","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"学生、教師、ヴァンパイア、持ち物、環境から1つを宣言する。自分のデッキの上から3枚を公開し、宣言したタイプのカードを3枚まで手札に加える。残りをデッキに戻してシャッフルする。","id":"confucius_says"},{"name":"アグロ散歩","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"自分の講義室にいる「アグロ」とつく出席者1人を指名し、その攻撃力を+2する。その後、自分の気力に2ダメージ。","id":"aggro_walk"},{"name":"赤色の思想","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"お互いの講義室にいる出席者を、各行の左側の席マスへ詰める。","id":"red_ideology"},{"name":"ぃぎだかったぁ...","type":"D.持ち物","concept":"学友会・持ち物","cost":"4","atk":"0","hp":"0","effect":"お互いの講義室に装備されている「病」すべてを校外エリアへ送る。送った1枚ごとに、「相手の気力に1ダメージ。」か「自分の気力を1回復する。」をランダムに行う。","id":"igidakatta"},{"name":"逆張りポータル","type":"D.持ち物","concept":"展開・敵増殖","cost":"2","atk":"0","hp":"0","effect":"自分の1行目と3行目の出席者の位置を入れ替える。","id":"contrarian_portal"},{"name":"ストレスヘアー","type":"D.持ち物","concept":"学友会・持ち物","cost":"1","atk":"0","hp":"0","effect":"[装備]\n「U太」または「裏U太」1人に装備できる。装備者の体力を-1する。次の相手のターン終了時、このカードを校外エリアへ送る。このカードが装備者から校外エリアへ送られたとき、その出席者の攻撃力と体力を+4する。装備カードは通常、1人につき1枚まで。","id":"stress_hair"},{"name":"レーザービーム","type":"D.持ち物","concept":"デザイン","cost":"3","atk":"0","hp":"0","effect":"相手の3行目にいる出席者1人を指名し、5ダメージを与える。","id":"laser_beam"},{"name":"ア↑ティ↓テュード","type":"D.持ち物","concept":"デザイン","cost":"2","atk":"0","hp":"0","effect":"相手の講義室にいる学生1人を指名し、空いている相手の教卓マスへ移動させる。自分の講義室に「デザイン」とつくカードがあるなら、このカードの戦意を0にする。相手の教卓マスが埋まっているなら使用できない。","id":"attitude"},{"name":"フォルダギャラクシー","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"お互いの手札にある持ち物カードすべてを持ち主のデッキに戻してシャッフルする。その後、お互いのプレイヤーはデッキから2枚引く。","id":"folder_galaxy"},{"name":"甘いカレー","type":"D.持ち物","concept":"デザイン","cost":"7","atk":"0","hp":"0","effect":"相手の講義室にいるヴァンパイアすべてを破壊する。","id":"sweet_curry"},{"name":"語尾スギ","type":"D.持ち物","concept":"妨害・LO","cost":"3","atk":"0","hp":"0","effect":"お互いの手札から、それぞれカードをランダムに3枚まで選び、[負荷]を付与する。","id":"suffix_sugi"},{"name":"焼き鳥ハラスメント","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"自分の講義室にいる学生1人を指名し、体力を5回復する。回復しきれなかった分だけ自分の戦意を回復する。","id":"yakitori_harassment"},{"name":"怨念","type":"D.持ち物","concept":"食堂","cost":"1","atk":"0","hp":"0","effect":"相手の気力に2ダメージ。","id":"grudge"},{"name":"お盆mac","type":"D.持ち物","concept":"食堂","cost":"3","atk":"0","hp":"0","effect":"自分の校外エリアにヴァンパイアが5枚以上ある場合にのみ使用できる。自分の手札にあるヴァンパイアすべての戦意を-2する。","id":"obon_mac"},{"name":"ケっ！びびらせやがって","type":"D.持ち物","concept":"学友会・持ち物","cost":"4","atk":"0","hp":"0","effect":"相手の講義室にいる出席者のうち、体力が最も高い1人をランダムに指名し、破壊する。","id":"scared_me"},{"name":"ハンディジェットエンジン","type":"D.持ち物","concept":"妨害・LO","cost":"4","atk":"0","hp":"0","effect":"自分の手札をランダムに1枚、校外エリアへ送る。その後、相手の手札をランダムに2枚、校外エリアへ送る。","id":"handy_jet_engine"},{"name":"細い","type":"D.持ち物","concept":"妨害・LO","cost":"4","atk":"0","hp":"0","effect":"このカードの使用に必要な戦意は、相手の手札の枚数から4を引いた値になる。最低4。相手は手札が4枚になるように残すカードを選ぶ。選ばなかったカードをデッキに戻してシャッフルする。","id":"thin_item"},{"name":"ちがうよ","type":"D.持ち物","concept":"バカでかい型","cost":"4","atk":"0","hp":"0","effect":"お互いのプレイヤーは手札をすべてデッキに戻してシャッフルする。その後、戻した手札の合計枚数を2で割って切り上げた枚数だけ、それぞれデッキからカードを引く。","id":"chigauyo"},{"name":"敵に塩","type":"D.持ち物","concept":"展開・敵増殖","cost":"2","atk":"0","hp":"0","effect":"相手の講義室の空いている席マス1つを選び、そこに「TRPGサークルメンバー」1人を出席させる。その出席時効果は発動する。","id":"salt_to_enemy"},{"name":"煩わしいなぁ","type":"D.持ち物","concept":"デザイン","cost":"5","atk":"0","hp":"0","effect":"自分のターン開始時にのみ使用できる。お互いのプレイヤーがそれぞれ1回ターンを終了するまで、お互いは出席時効果、持ち物カードの使用時効果、環境カードを環境マスに置いたときの効果を使用できない。","id":"annoying_na"},{"name":"-幼き日の思い出-⚪︎u⚪︎uApp","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"自分のデッキから持ち物カード1枚をランダムに引く。このカードが手札にある状態で自分のターン開始を3回迎えたとき、このカードを「ジェイルブレイクソフト-⚪︎u⚪︎uApp」にする。","id":"childhood_memory_tutuapp"},{"name":"ジェイルブレイクソフト-⚪︎u⚪︎uApp","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"次に自分が使用する持ち物カードは、使用後に校外エリアへ送られず、手札に残る。","id":"jailbreak_tutuapp"},{"name":"ウマ","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[融合]：「マイボ」と融合して「ウマイボ」、「骨」と融合して「ウマの骨」、「どこ」と融合して「どこのウマ」になる。\n[融合]：「ウマ」「マイボ」「骨」「どこ」を融合し、「どこのウマの骨のマイボだよの学生」になる。","id":"fusion_uma"},{"name":"マイボ","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[融合]：「ウマ」と融合して「ウマイボ」、「骨」と融合して「マイボの骨」、「どこ」と融合して「どこのマイボ」になる。\n[融合]：「ウマ」「マイボ」「骨」「どこ」を融合し、「どこのウマの骨のマイボだよの学生」になる。","id":"fusion_maibo"},{"name":"骨","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[融合]：「ウマ」と融合して「ウマの骨」、「マイボ」と融合して「マイボの骨」、「どこ」と融合して「どこの骨」になる。\n[融合]：「ウマ」「マイボ」「骨」「どこ」を融合し、「どこのウマの骨のマイボだよの学生」になる。","id":"fusion_bone"},{"name":"どこ","type":"D.持ち物","concept":"学友会・持ち物","cost":"0","atk":"0","hp":"0","effect":"[融合]：「ウマ」と融合して「どこのウマ」、「マイボ」と融合して「どこのマイボ」、「骨」と融合して「どこの骨」になる。\n[融合]：「ウマ」「マイボ」「骨」「どこ」を融合し、「どこのウマの骨のマイボだよの学生」になる。","id":"fusion_where"},{"name":"一旦","type":"D.持ち物","concept":"共通カード","cost":"8","atk":"0","hp":"0","effect":"お互いの講義室にいる出席者すべてを破壊する。","id":"ittan"},{"name":"カシカシ","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"自分のターン終了まで、お互いの継続効果をすべて無効にする。","id":"kashikashi"},{"name":"ちょっと待ちぃ","type":"D.持ち物","concept":"共通カード","cost":"10","atk":"0","hp":"0","effect":"自分の気力に19ダメージ。その後、この対戦中、相手のターンをすべて飛ばす。","id":"chotto_machii"},{"name":"発煙筒の光の中で","type":"D.持ち物","concept":"バカでかい型","cost":"2","atk":"0","hp":"0","effect":"自分のデッキから1枚引く。この効果で引いたカードの戦意を1減らす。ただし、1未満にはならない。","id":"smoke_flare"},{"name":"禁断の書物","type":"D.持ち物","concept":"将棋部","cost":"5","atk":"0","hp":"0","effect":"自分の気力が10以下のときのみ使用できる。自分の気力に3ダメージ。その後、相手の気力に5ダメージ。","id":"forbidden_book"},{"name":"思ってまう","type":"D.持ち物","concept":"学友会・持ち物","cost":"3","atk":"0","hp":"0","effect":"自分のデッキから「U太」1枚を引く。その後、自分の手札にある「U太」すべての戦意を1減らす。ただし、1未満にはならない。","id":"think_so"},{"name":"哲学の不正","type":"D.持ち物","concept":"妨害・LO","cost":"5","atk":"0","hp":"0","effect":"相手の手札を見て、その中のカード1枚を選び、[負荷]を与える。","id":"philosophy_cheating"},{"name":"なめてるの？","type":"D.持ち物","concept":"デザイン","cost":"5","atk":"0","hp":"0","effect":"相手の講義室にいるヴァンパイア2人までを指名し、破壊する。","id":"namen_tenno"},{"name":"お兄ちゃんの資本力","type":"D.持ち物","concept":"展開・敵増殖","cost":"6","atk":"0","hp":"0","effect":"自分の手札から戦意2以下の出席者カードを好きな枚数選ぶ。それぞれの出席先を自分の講義室から選び、戦意を消費せずに出席させる。","id":"brother_capital"},{"name":"女のハイボール","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"このカード以外の自分の手札1枚を選び、校外エリアへ送る。そうしたなら、自分のデッキからカードを1枚引き、自分の気力を2回復する。","id":"female_highball"},{"name":"男のハイボール","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"このカード以外の自分の手札1枚を選び、校外エリアへ送る。そうしたなら、相手の出席者1人を指名し、4ダメージを与える。","id":"male_highball"},{"name":"ピニゲ","type":"D.持ち物","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"[点数]\n4つの効果から2つを選んで使用する。選んだ効果を番号順に行う。\n1. 自分の戦意を1回復する。\n2. 自分のデッキから[点数]を持つ学生2枚を引く。\n3. 自分のデッキから「ピニゲ」1枚を引く。\n4. 相手の出席者1人をランダムに指名し、3ダメージを与える。\n単位取得済みなら、2つではなく3つを選ぶ。","id":"pinige"},{"name":"無法の食堂","type":"D.持ち物","concept":"食堂","cost":"3","atk":"0","hp":"0","effect":"自分のデッキから「食堂」1枚をランダムに選び、その戦意を-1する。","id":"illegal_cafeteria"},{"name":"しゅきー","type":"D.持ち物","concept":"共通カード","cost":"1","atk":"0","hp":"0","effect":"自分の手札1枚を選び、校外エリアへ送る。そうしたなら、自分のデッキから進化カード1枚をランダムに選び、手札に加える。","id":"shukii"},{"name":"友よ、もう","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"このカードを使用したとき、自分の手札から戦意が低い順にカードを2枚まで、このカードに融合する。同じ戦意のカードはランダムに選ぶ。その後、自分の空いている席マスを1つずつ選び、「爆発する学生」を2人出席させる。\n自分の戦意が8以上なら、このカードの戦意は8になり、融合する枚数と出席させる人数はそれぞれ4になる。","id":"tomoyo_mou"},{"name":"Hapa英会話","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"相手の手札にある体力を持つ出席者カード1枚をランダムに選び、2ダメージを与える。\n選ばれたカードとその体力の変化は、出席するまでお互いに公開しない。体力が0になっても手札に残る。","id":"hapa_english"},{"name":"アンフィスバエナソファ","type":"D.持ち物","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"2つの効果から1つを選んで使用する。自分の戦意が8以上のときに使用する場合、このカードの戦意は8になり、2つすべての効果を番号順に使用する。\n1. 相手の出席者2人を指名し、破壊する。その後、自分本体に4ダメージを与える。\n2. 自分のデッキからカードを2枚選び、校外エリアへ送る。その後、自分の気力を4回復する。","id":"amphisbaena_sofa"},{"name":"バカでかい怠惰","type":"D.持ち物","concept":"バカでかい型","cost":"2","atk":"0","hp":"0","effect":"以降、相手の出席者が移動したとき、その出席者に2ダメージを与える。この効果は2回発動するまで続く。\nこの効果が続いている間にこのカードを使用したとき、残りの発動回数を2回にする。","id":"bakadekai_laziness"},{"name":"あれカメラ","type":"D.持ち物","concept":"共通カード","cost":"7","atk":"0","hp":"0","effect":"お互いの出席者を、それぞれの講義室で出席可能なマスへランダムに移動させる。","id":"are_moshikashite"},{"name":"病","type":"D.持ち物","concept":"学友会・持ち物","cost":"1","atk":"0","hp":"0","effect":"[装備]\nお互いの講義室にいる出席者1人に装備する。装備者の攻撃力を-1する。装備者の持ち主のターン終了時、2つの効果から1つをランダムに選んで使用する。1. 装備者の攻撃力を-1する。2. 装備者と同じ講義室にいる出席者1人をランダムに指名し、「病」を装備させる。","id":"illness"},{"name":"トジリカ","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"[点数]\n[提出]\n環境が「食堂」であるかぎり、このカードの戦意は0になる。\nこのカードを手札から戦意を1以上消費して使用したとき、環境が「食堂」でないなら、自分の手札のヴァンパイア1枚を相手に見せてもよい。\n自分の手札に「ピニゲ」1枚を生成する。ヴァンパイアを見せたなら、相手の講義室にいる出席者1人を指名し、破壊する。","id":"tojirika"},{"name":"ヨハバリ","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"[提出]\n自分のデッキに「単細胞生物」5枚を生成してシャッフルする。\nこのカードを手札から戦意を1以上消費して使用したとき、代わりにお互いの講義室にいる「単細胞生物」「ミジンコ」「生物」の合計人数と同じ枚数の「単細胞生物」を自分の手札に生成する。","id":"yohabari"},{"name":"ハバヨセ!","type":"D.持ち物","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"[提出]\nこのカードは校外エリアにあるかぎり、「U太」として扱う。\n自分のデッキから「U太」とつくカード1枚を選び、手札に加える。\nその後、自分のターンなら、さらに戦意3を消費して、自分の手札の「裏U太」1枚を選んでもよい。そうしたなら、自分の空いている席マスか教卓マスを1つ選び、進化元を必要とせず、そこにそのカードを出席させる。その後、このカードをその出席者に装備してもよい。","id":"habayose"},{"name":"一般教室","type":"E.環境","concept":"共通カード","cost":"1","atk":"0","hp":"0","effect":"効果なし。","id":"classroom"},{"name":"食堂","type":"E.環境","concept":"食堂","cost":"2","atk":"0","hp":"0","effect":"お互いのプレイヤーは、自分のターン終了時、自分の気力を1回復する。","id":"cafeteria"},{"name":"学友会","type":"E.環境","concept":"学友会・持ち物","cost":"6","atk":"0","hp":"0","effect":"講義室にいるすべての出席者の体力を+2する。このカードが出てからターンが2回終了すると、「裏学友会」に変化する。","id":"student_council"},{"name":"裏学友会","type":"E.環境","concept":"学友会・持ち物","cost":"戦意なし","atk":"0","hp":"0","effect":"講義室にいるすべての出席者の攻撃力を+2する。このカードが出てからターンが2回終了すると、「学友会」に変化する。","id":"dark_student_council"},{"name":"遅刻じゃない時間","type":"E.環境","concept":"遅刻","cost":"6","atk":"0","hp":"0","effect":"[遅刻]の効果をなくす。","id":"no_late_time"},{"name":"雁木囲い","type":"E.環境","concept":"将棋部","cost":"3","atk":"0","hp":"0","effect":"お互いの2行1列、2行2列、3行1列、3行2列にいる出席者すべての体力を+2する。","id":"gangi_fortress"},{"name":"ナイトプール","type":"E.環境","concept":"展開・敵増殖","cost":"2","atk":"0","hp":"0","effect":"お互いのターン終了時、ターンを終了したプレイヤーの場の空いている席マスに「単細胞生物」1人をランダムに出席させる。","id":"night_pool"},{"name":"目黒区図書館","type":"E.環境","concept":"妨害・LO","cost":"5","atk":"0","hp":"0","effect":"お互いにプレイヤー本体を攻撃できない。このカードをプレイしたプレイヤーは、このカードが環境マスにある間、自分のターン終了時に手札1枚を選び、校外エリアへ送る。","id":"meguro_library"},{"name":"座れる席と座れない席の存在","type":"E.環境","concept":"妨害・LO","cost":"5","atk":"0","hp":"0","effect":"お互いの講義室の2列目には出席できない。すでに2列目に出席者がいる場合、それらを破壊する。このカードは同名カードでも上書きできる。","id":"seat_rules"},{"name":"全ロック","type":"E.環境","concept":"妨害・LO","cost":"7","atk":"0","hp":"0","effect":"お互いの講義室の空席マスには出席できない。このカードが出る前に出席者がいた席マスは、その出席者が講義室を離れてもこの効果は適用されない。","id":"full_lock"},{"name":"オンデマンド授業","type":"E.環境","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"場の学生は講義の効果を受けない。","id":"on_demand_business"},{"name":"デザイン領域","type":"E.環境","concept":"デザイン","cost":"6","atk":"0","hp":"0","effect":"このカードは、自分の教卓マスに「デザイン」とつく教師がいなければ置けない。ヴァンパイアは「デザイン」とつく教師を攻撃できない。","id":"design_domain"},{"name":"コートダジュール","type":"E.環境","concept":"バカでかい型","cost":"8","atk":"0","hp":"0","effect":"お互いの講義室の「あえー」とつく出席者の攻撃力を+10、体力を+10する。","id":"cote_dazur"},{"name":"猛禽寺","type":"E.環境","concept":"デザイン","cost":"5","atk":"0","hp":"0","effect":"各プレイヤーは自分のターンに1回、戦意を3使って、自分の講義室の「デザイン」とつく教師1人を指名し、校外へ送ってもよい。そうした場合、自分の校外にある進化前の「デザイン」とつく教師1人を選び、同じマスに出席させる。この出席は手札から出席させたものとして扱う。","id":"raptor_temple"},{"name":"12号館の教室","type":"E.環境","concept":"妨害・LO","cost":"3","atk":"0","hp":"0","effect":"お互いの教師すべての攻撃力を+1し、お互いの学生すべての攻撃力を-1する。","id":"building_12_classroom"},{"name":"将棋部の決闘フィールド","type":"E.環境","concept":"将棋部","cost":"3","atk":"0","hp":"0","effect":"このカードが環境マスにあるかぎり、各プレイヤーのターン終了時、そのプレイヤーの最大気力を2減らす。この効果で最大気力は10未満にならない。","id":"shogi_duel_field"},{"name":"寮友会","type":"E.環境","concept":"バカでかい型","cost":"3","atk":"0","hp":"0","effect":"お互いのプレイヤーは自分のターン終了時、自分のデッキから[注目]を持つカードをランダムに1枚まで引く。","id":"dorm_council"},{"name":"カオスワールド","type":"E.環境","concept":"共通カード","cost":"10","atk":"0","hp":"0","effect":"このカードを環境マスに出したとき、お互いの手札にあるカードすべての戦意を0〜10のランダムな値にし、お互いの講義室の出席者すべての攻撃力を0〜10、体力を1〜10のランダムな値にする。このカードが環境マスにあるかぎり、各ターン開始時にも同じ処理を行う。このカードが校外エリアへ送られても、変更された値はそのまま。","id":"chaos_world"},{"name":"ドア前戦争","type":"E.環境","concept":"学友会・持ち物","cost":"2","atk":"0","hp":"0","effect":"各プレイヤーのターン終了時、そのターンに自分が講義室へ出席させた出席者の中から1人をランダムに指名し、その出席者に1ダメージを与える。","id":"door_war"},{"name":"早押しクイズ大会","type":"E.環境","concept":"共通カード","cost":"1","atk":"0","hp":"0","effect":"お互いのプレイヤーは、自分の講義室で新たにビンゴが成立したとき、成立したビンゴごとに以下の効果を発動する。\n横一列：そのビンゴを成立させた出席者の体力を+1する。\n縦一列：そのビンゴを成立させた出席者の攻撃力を+1する。\n斜め一列：カードを1枚引く。\n8ビンゴを達成したとき（１回まで）、それを達成させた出席者の攻撃力と体力を+3し、カードを3枚引く。","id":"quick_quiz_tournament"},{"name":"アグロキングダム","type":"E.環境","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"このカードが環境マスにあるかぎり、自分の講義室に「アグロキング」「アグロクイーン」「アグロ大学生」がそろっているプレイヤーは、それぞれ次の効果を得る。\n「アグロキング」：3行1列にいるかぎり、自分の出席者すべての攻撃力を+2、体力を+1する。\n「アグロ大学生」：[超注目]を持ち、このカードが出席している相手の席マスには出席できない。\n「アグロクイーン」：2行3列にいる状態で自分のターンを終了したとき、相手の学生1人をランダムに指名し、2ダメージを与える。指名できなければ、相手の気力に2ダメージ。","id":"aggro_kingdom"},{"name":"アグロドーム","type":"E.環境","concept":"未分類","cost":"2","atk":"-","hp":"-","effect":"このカードが環境マスにあるかぎり、お互いの「アグロ」とつく出席者は[超陽気]を持つ。","id":"aggro_dome"},{"name":"アカデミックムーブ","type":"E.環境","concept":"共通カード","cost":"4","atk":"0","hp":"0","effect":"このカードが環境マスにあるかぎり、各ターン、次に講義室に出席した出席者1人だけは[超陽気]を持つ。その出席者は、自分のターン終了時、校外エリアへ送られる。","id":"academic_move"},{"name":"万豚記","type":"E.環境","concept":"共通カード","cost":"3","atk":"0","hp":"0","effect":"このカードを環境マスに置いたとき、自分の手札に「万豚記～挨拶シリーズ～」1枚を生成する。\nこのカードが環境マスにあるかぎり、各プレイヤーのターン終了時、そのプレイヤーは自分の手札1枚を選び、校外エリアへ送ってもよい。","id":"wonton_ki"},{"name":"万豚記～挨拶シリーズ～","type":"E.環境","concept":"共通カード","cost":"8","atk":"0","hp":"0","effect":"[提出]\n自分の万豚記カウントを1増やす。その後、自分の手札に「万豚記～屋台シリーズ～」1枚を生成する。その後、自分のデッキからカードを1枚引く。","id":"wonton_greeting"},{"name":"万豚記～屋台シリーズ～","type":"E.環境","concept":"共通カード","cost":"8","atk":"0","hp":"0","effect":"[提出]\n自分の万豚記カウントを1増やす。その後、自分の手札に「紅の万豚記～熱狂シリーズ～」1枚を生成する。その後、自分の気力を2回復する。","id":"wonton_stall"},{"name":"紅の万豚記～熱狂シリーズ～","type":"E.環境","concept":"共通カード","cost":"8","atk":"0","hp":"0","effect":"[提出]\n自分の万豚記カウントを1増やす。その後、自分の手札に「叛逆の万豚記～敵地を玉砕～」1枚を生成する。その後、相手の出席者1人をランダムに指名し、3ダメージを与える。","id":"wonton_fever"},{"name":"叛逆の万豚記～敵地を玉砕～","type":"E.環境","concept":"共通カード","cost":"8","atk":"0","hp":"0","effect":"[提出]\n自分の万豚記カウントを1増やす。その後、自分の手札に「燃えよ！万豚記～決戦シリーズ～」1枚を生成する。その後、相手の出席者すべてに1ダメージを与える。","id":"wonton_rebellion"},{"name":"燃えよ！万豚記～決戦シリーズ～","type":"E.環境","concept":"共通カード","cost":"8","atk":"0","hp":"0","effect":"[提出]\n自分の万豚記カウントを1増やす。その後、自分の手札に「恋の万豚記～卒業シリーズ～」1枚を生成する。その後、自分の出席者1人を指名し、攻撃力と体力を+2する。","id":"wonton_final_battle"},{"name":"恋の万豚記～卒業シリーズ～","type":"E.環境","concept":"共通カード","cost":"8","atk":"0","hp":"0","effect":"[提出]\n相手の気力に、自分の万豚記カウントの2倍のダメージを与える（最大10）。その後、自分の万豚記カウントを0にする。","id":"wonton_graduation"},{"name":"過去のキャンパス","type":"E.環境","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"このカードが環境マスにあるかぎり、各プレイヤーは自分のターン終了時、手札が3枚以下なら、手札が5枚になるまで自分のデッキからカードを引く。","id":"past_campus"},{"name":"フィジカルスカイ","type":"E.環境","concept":"共通カード","cost":"2","atk":"0","hp":"0","effect":"このカードが環境マスにあるかぎり、お互いのプレイヤーは自分のターンに1回、自分の出席者1人を指名できる。その出席者が出席可能な空きマスを1つ選び、そこに移動させる。","id":"physical_sky"}];
+    const CURATED_50 = [{"name":"ミジンコ","diff":"Easy","q":"【タイプ】A.学生 / 【コスト】戦意なし / 【攻撃力】2 / 【体力】2\n【効果】[進化]：「単細胞生物」。進化したとき、相手の出席者1人をランダムに指名し、1ダメージを与える。自分の講義室に「〇〇」が2人いる場合、先に出席した「〇〇」を「生物」に特殊進化させ、もう1人を破壊する。"},{"name":"完全変異体","diff":"Hard","q":"「生物」から進化し、[超陽気]を持ち、進化したときに相手の出席者すべてを破壊する学生カードの名前は？（ヒント：英語IDは perfect_mutant）"},{"name":"アグロキング","diff":"Easy","q":"【タイプ】A.学生 / 【コスト】1 / 【攻撃力】1 / 【体力】1\n【効果】このカードが3行1列にいる状態で自分のターンを2回終了したとき、1度だけこのカードの攻撃力を+2、体力を+1する。"},{"name":"冷蔵庫泥棒","diff":"Medium","q":"【効果】このカードが出席したとき、相手のデッキに「水2L」がある場合、それを1枚校外エリアへ送る。ない場合でも出席できる。"},{"name":"席取り軍団","diff":"Easy","q":"【タイプ】A.学生 / 【コスト】6 / 【攻撃力】3 / 【体力】3\n【効果】このカードは2行2列にのみ出席できる。このカードを手札から出席させたとき、自分の2行1列と2行3列の空いている席マスに、「〇〇」を1人ずつ出席させる。"},{"name":"エキストラの皆さん","diff":"Medium","q":"【効果】このカードが出席したとき、自分の空いている席マスすべてに、1/1で[陽気]を持つ「エキストラ学生」を1人ずつ出席させる。"},{"name":"バウンスディ","diff":"Medium","q":"【効果】このカードが攻撃したとき、このカードを校外エリアへ送る。出席者を攻撃していたなら、その出席者を持ち主の手札に戻す。相手本体を攻撃していたなら、相手の気力に、このカードの攻撃力分のダメージ。"},{"name":"狼(いっぴきおおかみ)","diff":"Easy","q":"【タイプ】A.学生 / 【コスト】5 / 【攻撃力】2 / 【体力】2\n【効果】[注目] このカードの周囲1マスに出席者がいないかぎり、このカードの攻撃力を+3、体力を+3する。"},{"name":"裏U太","diff":"Hard","q":"「U太」から進化し、装備カードを2枚までつけられ、進化時に「U太」1枚を手札に生成する学生カードの名前は？（ヒント：英語IDは dark_yuta）"},{"name":"冷笑学生","diff":"Medium","q":"【効果】自分のターン終了時、このカードが自分の講義室にいる場合、相手は手札をすべてデッキに戻してシャッフルする。その後、戻した枚数と同じ枚数のカードを引く。"},{"name":"捕食者","diff":"Easy","q":"【タイプ】A.学生 / 【コスト】5 / 【攻撃力】5 / 【体力】5\n【効果】[陽気]を持つ。このカードを出席させるには、自分の講義室の出席者1人を破壊する。その場所に、このカードを出席させる。このカードが出席したとき、右隣の席マスが空いているなら、そのマスに「ベストフレンド」を1人出席させる。"},{"name":"再\"履\"生","diff":"Hard","q":"一度だけ、体力が0以下になっても校外エリアへ送られず体力を全回復するコスト5の学生カードの名前は？（ヒント：英語IDは rebirth_student、表記にダブルクォートを含む）"},{"name":"インファイト将棋部","diff":"Easy","q":"【タイプ】A.学生 / 【コスト】10 / 【攻撃力】8 / 【体力】5\n【効果】[超陽気] このカードが出席したとき、自分の最大気力を1にする。次の相手ターン終了時まで、自分の気力はダメージを受けない。"},{"name":"バカでかい班員たち","diff":"Medium","q":"【効果】連続する2行×2列の席マス4つを占有し、1人の出席者として扱う。出席した時、お互いの席マスにいるこのカード以外の出席者すべてに1ダメージを与える。お互いの教卓マスにいる出席者には2ダメージを与える。"},{"name":"幸せの青い鳥","diff":"Medium","q":"【効果】このカードは相手本体に攻撃することはできない。このカードが相手の出席者を攻撃し、校外に送った場合、その出席者のいた位置に「〇〇」を出席させる。自分のターン終了時、このカードが攻撃可能ならば、ランダムな相手の出席者を1人指名して攻撃する。"},{"name":"エンドレストーカー","diff":"Hard","q":"戦意が10のときにのみ出席でき、お互いの最大戦意を3にして全出席者カードをデッキへ戻し、デッキ内の出席者カードの戦意を-3する学生カードの名前は？（ヒント：英語IDは endless_talker）"},{"name":"論文マスター","diff":"Easy","q":"【タイプ】B.教師 / 【コスト】5 / 【攻撃力】4 / 【体力】4\n【効果】このカードが教卓マスに出席したとき、自分の1行2列に、[陽気]を持つTAを1人出席させる。"},{"name":"ロジックハンター","diff":"Medium","q":"【効果】このカードが教卓マスに出席したとき、相手の手札を見て、その中から1枚を選び、校外エリアへ送る。"},{"name":"ネガティブトーカー","diff":"Medium","q":"【効果】このカードが教卓マスに出席したとき、相手の学生すべての攻撃力を+2し、それらに2ダメージを与える。"},{"name":"細い教授","diff":"Easy","q":"【タイプ】B.教師 / 【コスト】8 / 【攻撃力】3 / 【体力】3\n【効果】このカードが教卓マスに出席したとき、相手の1列目と3列目、および自分の2列目にいる出席者すべてを破壊する。"},{"name":"驚異の93歳講師","diff":"Hard","q":"教卓マスに出席したときに相手の気力に3ダメージを与え、教卓マスにいるかぎり相手ターン開始時にも1ダメージを与える[陽気]持ち教師カードの名前は？（ヒント：英語IDは ninety_three_teacher）"},{"name":"学長","diff":"Easy","q":"【タイプ】B.教師 / 【コスト】10 / 【攻撃力】3 / 【体力】3\n【効果】このカードが教卓マスに出席したとき、相手の出席者すべてに3ダメージを与える。このカードが教卓マスにいるかぎり、お互いの講義室の他の出席者は[眠気]を持つ。"},{"name":"ビッグ小俣","diff":"Hard","q":"自分の席マスすべてを占有して1人の出席者として扱い、出席時に相手の講義室の出席者すべてを1ターン攻撃不可にする、9/9・戦意なしの教師カードの名前は？（ヒント：英語IDは big_omata）"},{"name":"遅刻に厳しい教師","diff":"Medium","q":"【効果】このカードを手札から出席させたとき、お互いの講義室にいる[遅刻]を持つ学生すべてを破壊する。その後、お互いの遅刻ゾーンにいる学生すべてを校外エリアへ送る。"},{"name":"ガン詰め講師","diff":"Easy","q":"【タイプ】B.教師 / 【コスト】4 / 【攻撃力】2 / 【体力】3\n【効果】このカードを手札から教卓マスに出席させたとき、2つの効果から1つを選んで使用する。1. 自分のデッキに「怖い質問」10枚を生成する。2. 自分の手札にある「怖い質問」すべてをデッキに戻してシャッフルし、戻した枚数と同じ回数、「怖い質問」の効果を発動する。"},{"name":"ゾンビ","diff":"Easy","q":"【タイプ】C.ヴァンパイア / 【コスト】3 / 【攻撃力】2 / 【体力】1\n【効果】[陽気] このカードが出席者を攻撃したとき、その出席者を「〇〇」にする。ヴァンパイアにはこの効果は使用しない。"},{"name":"食堂のおばちゃん","diff":"Hard","q":"環境が「食堂」であるかぎり、戦意-1・攻撃力+1・体力+2となるコスト4のヴァンパイアカードの名前は？（ヒント：英語IDは cafeteria_lady）"},{"name":"カレーの驕り人","diff":"Medium","q":"【効果】このカードが出席したとき、自分のデッキから「グリーンカレー」1枚を引く。環境が「食堂」であるかぎり、このカードの攻撃力を+1、体力を+1し、[陽気]を与える。"},{"name":"CITヴァンパイア","diff":"Easy","q":"【タイプ】C.ヴァンパイア / 【コスト】10 / 【攻撃力】10 / 【体力】10\n【効果】[陽気] 環境が「食堂」なら、このカードの[陽気]は[超陽気]として扱う。"},{"name":"偽魏義ッ血","diff":"Hard","q":"「技議っち」から進化し、進化したときに自分の手札すべてを「怨念」に変化させるヴァンパイアカードの名前は？（ヒント：英語IDは gigi_blood）"},{"name":"窓辺イーター","diff":"Medium","q":"【効果】このカードを手札から出席させたとき、相手の席マスの列を1つ選び、その列にいる出席者すべてを破壊する。環境が「食堂」なら、1つではなく2つの列を選ぶ。環境が「食堂」であるかぎり、このカードの戦意を-2する。"},{"name":"ナイトプール水","diff":"Easy","q":"【タイプ】D.持ち物 / 【コスト】4\n【効果】自分の空いている席マスに「単細胞生物」をランダムに2人出席させる。"},{"name":"グリーンカレー","diff":"Medium","q":"【効果】環境が「食堂」であり、自分の講義室にヴァンパイアの出席者がいる場合、このカードの戦意を-3する。相手の出席者すべてを破壊する。"},{"name":"ダブルダイヤモンドクロス","diff":"Easy","q":"【タイプ】D.持ち物 / 【コスト】2\n【効果】相手の出席者1人または相手本体を指名する。相手本体なら気力に4ダメージ。出席者なら4ダメージを与え、さらに隣接する別の出席者1人に2ダメージを与える。"},{"name":"挨拶だけで3000字","diff":"Hard","q":"自分の校外エリアにある「U太」と「裏U太」の合計人数分のダメージを相手の気力に与える、コスト7の持ち物カードの名前は？（ヒント：英語IDは greeting_3000）"},{"name":"代返","diff":"Easy","q":"【タイプ】D.持ち物 / 【コスト】3\n【効果】遅刻ゾーンにいるカード1枚をランダムに選び、そのカードの遅刻カウントを0にする。"},{"name":"水2L","diff":"Medium","q":"【効果】自分の校外エリアから、カニ勝利に必要なカードを2枚まで手札に回収する。"},{"name":"好きな数字は「S」","diff":"Hard","q":"相手の教卓マスにいる教師1人を破壊し、その教師と同名のカード1枚を自分の手札に加える持ち物カードの名前は？（ヒント：英語IDは favorite_number_s）"},{"name":"山梨最低賃金2円","diff":"Hard","q":"次の自分のターン開始時まで、お互いがデッキからカードを引けなくなるコスト4の持ち物カードの名前は？（ヒント：英語IDは yamanashi_minimum_wage）"},{"name":"南京錠","diff":"Medium","q":"【効果】[装備] 自分の出席者1人に装備できる。装備者はすべての効果を失い、攻撃と講義と進化を行えず、ダメージを受けず、効果で破壊されない。[注目]・[超注目]は無視して攻撃対象を選べる。装備したとき、「鍵」1枚を手札に生成する。"},{"name":"履修登録結論パ","diff":"Easy","q":"【タイプ】D.持ち物 / 【コスト】2\n【効果】相手プレイヤーに効果の了承を得る。了承を得た場合、お互いは自身のデッキから好きなカードを5枚、引く順番を決めて選び、以降5ターン通常ドローの代わりにその順で手札に加える。拒否された場合、戦意を2回復する。"},{"name":"ちょっと待ちぃ","diff":"Hard","q":"自分の気力に19ダメージを受ける代わりに、この対戦中ずっと相手のターンをすべて飛ばすコスト10の持ち物カードの名前は？（ヒント：英語IDは chotto_machii）"},{"name":"Hapa英会話","diff":"Hard","q":"「質問する講師」の講義で出席者を破壊したときにも生成され、相手の手札にある出席者カード1枚に非公開で2ダメージを与える持ち物カードの名前は？（ヒント：英語IDは hapa_english）"},{"name":"一般教室","diff":"Easy","q":"【タイプ】E.環境 / 【コンセプト】共通カード / 【コスト】1\n【効果】効果なし。"},{"name":"学友会","diff":"Medium","q":"【効果】講義室にいるすべての出席者の体力を+2する。このカードが出てからターンが2回終了すると、「裏〇〇」に変化する。"},{"name":"遅刻じゃない時間","diff":"Hard","q":"[遅刻]の効果をなくす、コスト6の環境カードの名前は？（ヒント：英語IDは no_late_time）"},{"name":"目黒区図書館","diff":"Medium","q":"【効果】お互いにプレイヤー本体を攻撃できない。このカードをプレイしたプレイヤーは、このカードが環境マスにある間、自分のターン終了時に手札1枚を選び、校外エリアへ送る。"},{"name":"コートダジュール","diff":"Hard","q":"お互いの講義室の「あえー」とつく出席者の攻撃力を+10、体力を+10する、コスト8の環境カードの名前は？（ヒント：英語IDは cote_dazur）"},{"name":"カオスワールド","diff":"Medium","q":"【効果】このカードを環境マスに出したときと各ターン開始時、お互いの手札の戦意を0〜10、お互いの講義室の出席者すべての攻撃力を0〜10、体力を1〜10のランダムな値にする。"},{"name":"早押しクイズ大会","diff":"Easy","q":"【タイプ】E.環境 / 【コスト】1\n【効果】お互いのプレイヤーは、自分の講義室で新たにビンゴが成立したとき、横一列で体力+1・縦一列で攻撃力+1・斜め一列で1ドロー、さらに8ビンゴ達成時（1回まで）に+3/+3と3ドローを行う。"}];
+    const CARD_BY_NAME = new Map(ALL_CARDS.map((c) => [c.name, c]));
+
+    // 同一効果のカード検出（全カード出題時に英語IDヒントを自動付与して曖昧さゼロにする）
+    const EFFECT_COUNTS = {};
+    ALL_CARDS.forEach((c) => {
+      EFFECT_COUNTS[c.effect] = (EFFECT_COUNTS[c.effect] || 0) + 1;
+    });
+
+    const STORAGE_KEY = "card_quiz_progress_v1";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { solvedCurated: [], solvedAll: [], weakNames: [], totalAnswered: 0, totalCorrect: 0 };
+        const p = JSON.parse(raw);
+        return {
+          solvedCurated: Array.isArray(p.solvedCurated) ? p.solvedCurated : [],
+          solvedAll: Array.isArray(p.solvedAll) ? p.solvedAll : [],
+          weakNames: Array.isArray(p.weakNames) ? p.weakNames : [],
+          totalAnswered: typeof p.totalAnswered === "number" ? p.totalAnswered : 0,
+          totalCorrect: typeof p.totalCorrect === "number" ? p.totalCorrect : 0
+        };
+      } catch (e) {
+        return { solvedCurated: [], solvedAll: [], weakNames: [], totalAnswered: 0, totalCorrect: 0 };
+      }
+    }
+
+    let progress = loadProgress();
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      const acc = progress.totalAnswered > 0 ? Math.round((progress.totalCorrect / progress.totalAnswered) * 100) : null;
+      document.getElementById("overallStatus").textContent =
+        `厳選50問: ${progress.solvedCurated.length}/50 ／ 全カード習得: ${progress.solvedAll.length}/${ALL_CARDS.length} ／ 正答率: ${acc !== null ? acc + "%" : "--%"}`;
+      const weakSub = document.getElementById("weakBtnSub");
+      if (weakSub) weakSub.textContent = `間違えたカード：${progress.weakNames.length}枚`;
+      if (window.ManalabCore) {
+        const srsCnt = window.ManalabCore.getDueItems("card").length;
+        const bmCnt = window.ManalabCore.getBookmarks("card").length;
+        const best60 = (window.ManalabCore.loadState().records || {}).cardSpeedBest60 || 0;
+        const srsSub = document.getElementById("srsBtnSub");
+        if (srsSub) srsSub.textContent = srsCnt > 0 ? `最適復習：${srsCnt}枚` : "未習得から優先出題";
+        const bmSub = document.getElementById("bmBtnSub");
+        if (bmSub) bmSub.textContent = `付箋登録：${bmCnt}枚`;
+        const spSub = document.getElementById("speedBestSub");
+        if (spSub) spSub.textContent = `自己ベスト：${best60}問`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 反ネタバレ自動マスキング（自己参照カード名を「〇〇」に置換）
+    function maskSelfName(effectText, cardName) {
+      if (!effectText || !cardName) return effectText || "効果なし。";
+      let masked = effectText.split(cardName).join("〇〇");
+      // 特殊ケース：「学友会」→「裏学友会」も既に上で「裏〇〇」に置換済み
+      return masked;
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[\s\u3000「」『』"'・･（）()!！?？ー−―〜~]/g, "");
+    }
+
+    /* =====================================================================
+       2. ステップ切替 ＆ ご褒美ムービー
+       ===================================================================== */
+    function switchStep(step) {
+      const isLec = step === "lecture";
+      const inActiveQuiz = isLec && sessionQuestions.length > 0 && !document.getElementById("quizStage").classList.contains("hidden");
+      if (inActiveQuiz && sessionRecords.length > 0) {
+        if (!confirm("クイズ演習の途中です。STEP 1（図鑑）へ切り替えますか？")) return;
+        stopSpeedTimer();
+      }
+      document.getElementById("panelLecture").classList.toggle("hidden", !isLec);
+      document.getElementById("panelQuiz").classList.toggle("hidden", isLec);
+      document.getElementById("tabLecture").classList.toggle("active", isLec);
+      document.getElementById("tabLecture").setAttribute("aria-selected", isLec ? "true" : "false");
+      document.getElementById("tabQuiz").classList.toggle("active", !isLec);
+      document.getElementById("tabQuiz").setAttribute("aria-selected", !isLec ? "true" : "false");
+      if (isLec) {
+        renderDex();
+        if (window.ManalabSuite && ManalabSuite.setQuizActive) ManalabSuite.setQuizActive(false);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function playCardRewardMovie() {
+      if (window.ManalabReward) {
+        window.ManalabReward.play({
+          kicker: "🃏 CARD MASTER • DECK KNOWLEDGE CHARGED 🃏",
+          title: "DECK MASTERED!!",
+          subtitle: "全カードの知識をインプット完了！さあ、カード名当てクイズ大会を制覇しよう！",
+          badges: ["✓ 全341枚 実装済カード網羅", "✓ 赤シート暗記特訓", "✓ 厳選50問＋4択＆タイピング演習"],
+          palette: ["#FB7185", "#F43F5E", "#FBBF24", "#38BDF8", "#C4B5FD", "#FFFFFF"],
+          goLabel: "🏆 いざ STEP 2：カード名当てクイズへ突入！ →",
+          onGo: () => {
+            switchStep("quiz");
+            startQuizSession();
+          }
+        });
+      } else {
+        switchStep("quiz");
+      }
+    }
+
+    /* =====================================================================
+       3. STEP 1：全341枚カード図鑑 ＆ 赤シート暗記
+       ===================================================================== */
+    const TYPES = ["ALL", "A.学生", "B.教師", "C.ヴァンパイア", "D.持ち物", "E.環境"];
+    let dexType = "ALL";
+    let dexConcept = "ALL";
+    let dexQuery = "";
+    let dexLimit = 40;
+    let redSheetOn = false;
+    const CURATED_NAMES = new Set(CURATED_50.map((x) => x.name));
+
+    function initDexFilters() {
+      const pills = document.getElementById("typeFilterPills");
+      pills.innerHTML = TYPES.map((t) => {
+        const cnt = t === "ALL" ? ALL_CARDS.length : ALL_CARDS.filter((c) => c.type === t).length;
+        const label = t === "ALL" ? `すべて (${cnt})` : `${t} (${cnt})`;
+        return `<button type="button" class="type-pill ${t === dexType ? "active" : ""}" onclick="setDexType('${t}')">${escapeHtml(label)}</button>`;
+      }).join("");
+
+      const concepts = Array.from(new Set(ALL_CARDS.map((c) => c.concept))).sort();
+      const sel = document.getElementById("conceptFilterSelect");
+      sel.innerHTML = `<option value="ALL">すべてのコンセプト</option>` +
+        concepts.map((cp) => `<option value="${escapeHtml(cp)}">${escapeHtml(cp)}</option>`).join("");
+      sel.addEventListener("change", () => {
+        dexConcept = sel.value;
+        dexLimit = 40;
+        renderDex();
+      });
+
+      document.getElementById("dexSearchInput").addEventListener("input", (e) => {
+        dexQuery = e.target.value.trim().normalize("NFKC").toLowerCase();
+        dexLimit = 40;
+        renderDex();
+      });
+    }
+
+    function setDexType(t) {
+      dexType = t;
+      dexLimit = 40;
+      document.querySelectorAll("#typeFilterPills .type-pill").forEach((btn, idx) => {
+        btn.classList.toggle("active", TYPES[idx] === t);
+      });
+      renderDex();
+    }
+
+    function getFilteredDexCards() {
+      return ALL_CARDS.filter((c) => {
+        if (dexType !== "ALL" && c.type !== dexType) return false;
+        if (dexConcept !== "ALL" && c.concept !== dexConcept) return false;
+        if (dexQuery) {
+          const hay = (c.name + " " + c.effect + " " + c.id + " " + c.concept).normalize("NFKC").toLowerCase();
+          if (!hay.includes(dexQuery)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderDex() {
+      const list = getFilteredDexCards();
+      document.getElementById("dexCountMeta").textContent = `${list.length} 枚表示中`;
+      const solvedSet = new Set(progress.solvedAll);
+      const slice = list.slice(0, dexLimit);
+
+      const grid = document.getElementById("dexGrid");
+      grid.innerHTML = slice.map((c) => {
+        const effHtml = escapeHtml(c.effect || "効果なし。").split(escapeHtml(c.name)).join(`<span class="key-term">${escapeHtml(c.name)}</span>`);
+        const isUnit = c.type === "A.学生" || c.type === "B.教師" || c.type === "C.ヴァンパイア";
+        return `
+          <article class="dex-card" data-type="${escapeHtml(c.type)}">
+            <div class="dex-head">
+              <span class="dex-name" title="赤シートON時はタップで表示">${escapeHtml(c.name)}</span>
+              <div class="dex-badges">
+                <span class="stat-badge type">${escapeHtml(c.type)}</span>
+                ${CURATED_NAMES.has(c.name) ? '<span class="stat-badge curated">🏆厳選50</span>' : ''}
+                ${solvedSet.has(c.name) ? '<span class="stat-badge solved">✓習得</span>' : ''}
+              </div>
+            </div>
+            <div class="dex-badges">
+              <span class="stat-badge">コスト: ${escapeHtml(c.cost)}</span>
+              ${isUnit ? `<span class="stat-badge">攻 ${escapeHtml(c.atk)} / 体 ${escapeHtml(c.hp)}</span>` : ''}
+              <span class="stat-badge">${escapeHtml(c.concept)}</span>
+            </div>
+            <p class="dex-effect">${effHtml}</p>
+            <div class="dex-foot">
+              <span>ID: ${escapeHtml(c.id || "-")}</span>
+              <span>${redSheetOn ? "赤枠タップで答え確認" : ""}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const moreBtn = document.getElementById("btnShowMore");
+      if (list.length > dexLimit) {
+        moreBtn.classList.remove("hidden");
+        moreBtn.textContent = `さらに表示する（残り ${list.length - dexLimit} 枚） ▾`;
+      } else {
+        moreBtn.classList.add("hidden");
+      }
+    }
+
+    function showMoreCards() {
+      dexLimit += 60;
+      renderDex();
+    }
+
+    function toggleRedSheet() {
+      redSheetOn = !redSheetOn;
+      document.body.classList.toggle("redsheet-on", redSheetOn);
+      const btn = document.getElementById("btnRedSheet");
+      btn.classList.toggle("active", redSheetOn);
+      btn.textContent = redSheetOn
+        ? "🔴 赤シート：ON（赤いカード名をタップして確認！）"
+        : "🔴 赤シート（カード名を隠す）：OFF";
+      document.querySelectorAll(".dex-name.revealed, .key-term.revealed").forEach((el) => el.classList.remove("revealed"));
+      renderDex();
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!redSheetOn) return;
+      const target = e.target.closest(".dex-name, .key-term");
+      if (target) target.classList.toggle("revealed");
+    });
+
+    function startQuizFromCurrentFilter() {
+      switchStep("quiz");
+      if (dexType !== "ALL") {
+        selectQuizMode("byType");
+        document.getElementById("quizTypeSelect").value = dexType;
+      } else {
+        selectQuizMode("random10");
+      }
+      startQuizSession();
+    }
+
+    /* =====================================================================
+       4. STEP 2：カード名当てクイズ演習（4択 / タイピング）
+       ===================================================================== */
+    let quizMode = "curated";
+    let answerMode = "choice"; // "choice" | "typing"
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let sessionCorrect = 0;
+    let sessionWrongs = [];
+    let sessionRecords = [];
+    let sessionStartedAt = 0;
+    let currentAnswered = false;
+    let hintStep = 0;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let cqActiveRecallBar = null;
+    let cqHintUsed = false;
+    let speedTimerId = null;
+    let speedRemaining = 60;
+
+    function stopSpeedTimer() {
+      if (speedTimerId) {
+        clearInterval(speedTimerId);
+        speedTimerId = null;
+      }
+      const hud = document.getElementById("cqSpeedHud");
+      if (hud) hud.classList.add("hidden");
+    }
+
+    function selectQuizMode(mode) {
+      quizMode = mode;
+      ["curated", "random10", "byType", "weak", "srs", "bookmarks", "speed60"].forEach((m) => {
+        const el = document.getElementById("modeBtn_" + m);
+        if (el) el.classList.toggle("active", m === mode);
+      });
+      document.getElementById("curatedDiffWrap").classList.toggle("hidden", mode !== "curated");
+      document.getElementById("quizTypeWrap").classList.toggle("hidden", mode !== "byType");
+      document.getElementById("quizCountWrap").classList.toggle("hidden", mode !== "byType");
+    }
+
+    function setAnswerMode(mode) {
+      answerMode = mode;
+      document.getElementById("ansModeChoice").classList.toggle("active", mode === "choice");
+      document.getElementById("ansModeTyping").classList.toggle("active", mode === "typing");
+      if (!document.getElementById("quizStage").classList.contains("hidden") && !currentAnswered) {
+        renderCurrentQuestion();
+      }
+    }
+
+    function buildQuestionFromCard(card) {
+      const isUnit = card.type === "A.学生" || card.type === "B.教師" || card.type === "C.ヴァンパイア";
+      const maskedEff = maskSelfName(card.effect, card.name);
+      const isDupEffect = EFFECT_COUNTS[card.effect] > 1;
+      const statsLine = isUnit
+        ? `【タイプ】${card.type} / 【コンセプト】${card.concept} / 【コスト】${card.cost} / 【攻撃力】${card.atk} / 【体力】${card.hp}`
+        : `【タイプ】${card.type} / 【コンセプト】${card.concept} / 【コスト】${card.cost}`;
+
+      let qText = `${statsLine}\n【効果】${maskedEff}`;
+      let diff = "Easy";
+      if (isDupEffect) {
+        // 同一効果のカードは英語IDヒントを添えて一意にする
+        if (card.effect === "効果なし。" || card.effect === "[注目]") {
+          diff = "Easy";
+        } else {
+          qText += `\n（※同一効果カード識別ヒント：英語IDは ${card.id || "なし"}）`;
+          diff = "Hard";
+        }
+      } else if (Math.random() < 0.45 && card.effect && card.effect.length >= 22) {
+        qText = `【効果】${maskedEff}`;
+        diff = "Medium";
+      }
+
+      return {
+        card,
+        prompt: qText + "\n\nこのカードの名前は？",
+        diff,
+        isCurated: CURATED_NAMES.has(card.name)
+      };
+    }
+
+    function buildChoices(targetCard) {
+      const sameType = ALL_CARDS.filter((c) => c.name !== targetCard.name && c.type === targetCard.type);
+      const sameConcept = sameType.filter((c) => c.concept === targetCard.concept);
+      const pool = shuffle(sameConcept).concat(shuffle(sameType.filter((c) => c.concept !== targetCard.concept)));
+      const distractors = [];
+      const seen = new Set([targetCard.name]);
+      for (const c of pool) {
+        if (seen.has(c.name)) continue;
+        seen.add(c.name);
+        distractors.push(c);
+        if (distractors.length === 3) break;
+      }
+      return shuffle([targetCard, ...distractors]);
+    }
+
+    function startQuizSession() {
+      let list = [];
+      if (quizMode === "curated") {
+        const diffFilter = document.getElementById("curatedDiffSelect").value;
+        const filtered = CURATED_50.filter((item) => diffFilter === "ALL" || item.diff === diffFilter);
+        list = shuffle(filtered).map((item) => ({
+          card: CARD_BY_NAME.get(item.name),
+          prompt: item.q.endsWith("？") ? item.q : item.q + "\n\nこのカードの名前は？",
+          diff: item.diff,
+          isCurated: true
+        }));
+      } else if (quizMode === "random10") {
+        list = shuffle(ALL_CARDS).slice(0, 10).map(buildQuestionFromCard);
+      } else if (quizMode === "byType") {
+        const t = document.getElementById("quizTypeSelect").value;
+        const cntVal = document.getElementById("quizCountSelect").value;
+        const pool = shuffle(ALL_CARDS.filter((c) => c.type === t));
+        const sliced = cntVal === "ALL" ? pool : pool.slice(0, Number(cntVal));
+        list = sliced.map(buildQuestionFromCard);
+      } else if (quizMode === "weak") {
+        if (progress.weakNames.length === 0) {
+          alert("現在、弱点リストにカードがありません！まずは厳選50問やランダム演習に挑戦してみましょう。");
+          return;
+        }
+        list = shuffle(progress.weakNames)
+          .map((n) => CARD_BY_NAME.get(n))
+          .filter(Boolean)
+          .map(buildQuestionFromCard);
+      } else if (quizMode === "srs") {
+        const dueNames = window.ManalabCore ? window.ManalabCore.getDueItems("card").map((x) => x.itemId) : [];
+        list = dueNames.map((n) => CARD_BY_NAME.get(n)).filter(Boolean).map(buildQuestionFromCard);
+        if (list.length === 0) {
+          const solvedSet = new Set(progress.solvedCurated);
+          const unseenCur = CURATED_50.filter((item) => !solvedSet.has(item.name));
+          const src = unseenCur.length > 0 ? shuffle(unseenCur).slice(0, 10) : shuffle(CURATED_50).slice(0, 10);
+          list = src.map((item) => ({
+            card: CARD_BY_NAME.get(item.name),
+            prompt: item.q.endsWith("？") ? item.q : item.q + "\n\nこのカードの名前は？",
+            diff: item.diff,
+            isCurated: true
+          }));
+        }
+      } else if (quizMode === "bookmarks") {
+        const bmNames = window.ManalabCore ? window.ManalabCore.getBookmarks("card").map((x) => x.itemId) : [];
+        list = bmNames.map((n) => CARD_BY_NAME.get(n)).filter(Boolean).map(buildQuestionFromCard);
+        if (list.length === 0) {
+          if (window.ManalabSuite) ManalabSuite.toast("付箋(★)が登録されたカードがまだありません", "warn");
+          return;
+        }
+      } else if (quizMode === "speed60") {
+        list = shuffle(ALL_CARDS).slice(0, 60).map(buildQuestionFromCard);
+      }
+
+      if (list.length === 0) return;
+      stopSpeedTimer();
+
+      sessionQuestions = list.map((q) => ({ ...q, choices: buildChoices(q.card) }));
+      currentIndex = 0;
+      sessionCorrect = 0;
+      sessionWrongs = [];
+      sessionRecords = [];
+      sessionStartedAt = Date.now();
+      document.getElementById("resultCard").classList.add("hidden");
+      document.getElementById("quizStage").classList.remove("hidden");
+      if (window.ManalabSuite && ManalabSuite.setQuizActive) {
+        ManalabSuite.setQuizActive(true, { label: "カード名当てクイズ", hasAutoSave: false });
+      }
+
+      if (quizMode === "speed60") {
+        speedRemaining = 60;
+        const hud = document.getElementById("cqSpeedHud");
+        hud.classList.remove("hidden");
+        hud.textContent = `⚡ ${speedRemaining}s`;
+        speedTimerId = setInterval(() => {
+          speedRemaining -= 1;
+          hud.textContent = `⚡ ${Math.max(0, speedRemaining)}s`;
+          if (speedRemaining <= 0) {
+            stopSpeedTimer();
+            showSessionResult();
+          }
+        }, 1000);
+      }
+
+      renderCurrentQuestion();
+      document.getElementById("quizStage").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderCurrentQuestion() {
+      const q = sessionQuestions[currentIndex];
+      currentAnswered = false;
+      hintStep = 0;
+
+      document.getElementById("qIndexLabel").textContent = `Q ${currentIndex + 1} / ${sessionQuestions.length}`;
+      const diffEl = document.getElementById("qDiffBadge");
+      diffEl.textContent = q.diff;
+      diffEl.className = "diff-badge " + q.diff;
+      document.getElementById("qCatBadge").textContent = q.card.type;
+      document.getElementById("qSessionScore").textContent = `正解: ${sessionCorrect}`;
+      document.getElementById("qProgressFill").style.width = `${Math.round((currentIndex / sessionQuestions.length) * 100)}%`;
+      document.getElementById("qPromptBox").textContent = q.prompt;
+
+      document.getElementById("qFeedbackBox").classList.add("hidden");
+      document.getElementById("qNextRow").classList.add("hidden");
+      document.getElementById("typingHintBox").classList.add("hidden");
+      document.getElementById("cqPostAnswerSlot").innerHTML = "";
+      cqHintUsed = false;
+
+      const arSlot = document.getElementById("cqActiveRecallSlot");
+      arSlot.innerHTML = "";
+      if (window.ManalabSuite) {
+        cqActiveRecallBar = ManalabSuite.createActiveRecallBar({
+          subject: "card",
+          itemId: q.card.name,
+          title: q.card.name,
+          unit: q.card.type,
+          onFiftyFifty: answerMode === "choice" ? () => {
+            cqHintUsed = true;
+            const wrongs = q.choices.map((c, i) => ({ c, i })).filter((x) => x.c.name !== q.card.name);
+            const cut = shuffle(wrongs).slice(0, 2);
+            const btns = document.querySelectorAll("#qChoicesGrid .choice-btn");
+            cut.forEach(({ i }) => {
+              if (btns[i]) {
+                btns[i].classList.add("is-eliminated");
+                btns[i].disabled = true;
+              }
+            });
+          } : null
+        });
+        arSlot.appendChild(cqActiveRecallBar);
+      }
+
+      const choicesGrid = document.getElementById("qChoicesGrid");
+      const typingArea = document.getElementById("qTypingArea");
+
+      if (answerMode === "choice") {
+        choicesGrid.classList.remove("hidden");
+        typingArea.classList.add("hidden");
+        choicesGrid.innerHTML = q.choices.map((c, idx) =>
+          `<button type="button" class="choice-btn" onclick="answerChoice(${idx})">(${idx + 1}) ${escapeHtml(c.name)}</button>`
+        ).join("");
+      } else {
+        choicesGrid.classList.add("hidden");
+        typingArea.classList.remove("hidden");
+        const inp = document.getElementById("typingInput");
+        inp.value = "";
+        inp.disabled = false;
+        document.getElementById("btnSubmitTyping").disabled = false;
+        document.getElementById("btnTypingHint").disabled = false;
+        document.getElementById("btnTypingGiveUp").disabled = false;
+        setTimeout(() => inp.focus(), 40);
+      }
+    }
+
+    function buildCardExplanation(c, picked) {
+      const isUnit = c.type === "A.学生" || c.type === "B.教師" || c.type === "C.ヴァンパイア";
+      const statStr = isUnit
+        ? `タイプ「${c.type}」・コスト ${c.cost}・攻撃力 ${c.atk} / 体力 ${c.hp}`
+        : `タイプ「${c.type}」・コスト ${c.cost}`;
+      const conceptStr = c.concept ? `（コンセプト：${c.concept}）` : "";
+      const effStr = c.effect ? `固有効果「${c.effect}」` : "固有効果なし（バニラステータス型）";
+      const idStr = c.id ? `英語IDは「${c.id}」で、名前の連想ヒントになります。` : "";
+      let why = `「${c.name}」は${statStr}${conceptStr}を持つカードで、${effStr}が最大の識別ポイントです。${idStr}`;
+      if (picked && typeof picked === "object" && picked.name !== c.name) {
+        const pIsUnit = picked.type === "A.学生" || picked.type === "B.教師" || picked.type === "C.ヴァンパイア";
+        const pStat = pIsUnit ? `コスト${picked.cost}・攻${picked.atk}/体${picked.hp}` : `コスト${picked.cost}`;
+        why += `\n\n【選んだ「${picked.name}」との違い】「${picked.name}」は${picked.type}（${pStat}）で、効果は「${picked.effect || "効果なし"}」のため問題文の条件と一致しません。`;
+      }
+      return why;
+    }
+
+    function recordResult(q, isCorrect, pickedCardOrText) {
+      currentAnswered = true;
+      progress.totalAnswered += 1;
+      const weakSet = new Set(progress.weakNames);
+
+      if (isCorrect) {
+        sessionCorrect += 1;
+        progress.totalCorrect += 1;
+        weakSet.delete(q.card.name);
+        const allSet = new Set(progress.solvedAll);
+        allSet.add(q.card.name);
+        progress.solvedAll = Array.from(allSet);
+        if (CURATED_NAMES.has(q.card.name)) {
+          const curSet = new Set(progress.solvedCurated);
+          curSet.add(q.card.name);
+          progress.solvedCurated = Array.from(curSet);
+        }
+      } else {
+        weakSet.add(q.card.name);
+        sessionWrongs.push({ card: q.card, picked: pickedCardOrText });
+      }
+      progress.weakNames = Array.from(weakSet);
+      saveProgress();
+
+      const confidence = cqActiveRecallBar ? cqActiveRecallBar.getConfidence() : "mid";
+      if (cqActiveRecallBar) cqActiveRecallBar.lockControls();
+      let srsResult = null;
+      if (window.ManalabCore) {
+        srsResult = window.ManalabCore.recordReview("card", q.card.name, {
+          isCorrect,
+          confidence,
+          title: q.card.name,
+          unit: q.card.type,
+          hintUsed: cqHintUsed || hintStep > 0
+        });
+      }
+
+      const srsStatusTag = srsResult && srsResult.statusTag ? srsResult.statusTag : (isCorrect ? "ok" : "wrong");
+      const pickedLabel =
+        typeof pickedCardOrText === "object" && pickedCardOrText
+          ? pickedCardOrText.name
+          : (pickedCardOrText || q.card.name);
+      const cardWhy = buildCardExplanation(q.card, !isCorrect ? pickedCardOrText : null);
+      sessionRecords.push({
+        question: q,
+        isCorrect,
+        userAnswer: isCorrect ? q.card.name : pickedLabel,
+        correctAnswer: q.card.name,
+        wrongReason:
+          !isCorrect && typeof pickedCardOrText === "object" && pickedCardOrText
+            ? `選んだ「${pickedCardOrText.name}」は ${pickedCardOrText.type}（コスト:${pickedCardOrText.cost}）で、効果は「${pickedCardOrText.effect || "効果なし"}」のため一致しません。`
+            : "",
+        explanation: cardWhy,
+        statusTag: srsStatusTag
+      });
+
+      document.getElementById("qSessionScore").textContent = `正解: ${sessionCorrect}`;
+      document.getElementById("qProgressFill").style.width = `${Math.round(((currentIndex + 1) / sessionQuestions.length) * 100)}%`;
+
+      const c = q.card;
+      const isUnit = c.type === "A.学生" || c.type === "B.教師" || c.type === "C.ヴァンパイア";
+      const ansCardHtml = `
+        <div class="compare-card right-ans">
+          <div style="font-weight:800; color:#047857; margin-bottom:4px;">○ 正解：${escapeHtml(c.name)}</div>
+          <div style="font-family:var(--font-mono); font-size:0.75rem; color:#475569; margin-bottom:4px;">
+            ${escapeHtml(c.type)} / ${escapeHtml(c.concept)} / コスト:${escapeHtml(c.cost)}${isUnit ? ` / 攻${escapeHtml(c.atk)}・体${escapeHtml(c.hp)}` : ""} / ID:${escapeHtml(c.id || "-")}
+          </div>
+          <div style="white-space:pre-line;">${escapeHtml(c.effect || "効果なし。")}</div>
+        </div>
+      `;
+
+      let compareHtml = ansCardHtml;
+      if (!isCorrect && pickedCardOrText && typeof pickedCardOrText === "object") {
+        const p = pickedCardOrText;
+        const pIsUnit = p.type === "A.学生" || p.type === "B.教師" || p.type === "C.ヴァンパイア";
+        compareHtml = `
+          <div class="compare-grid">
+            <div class="compare-card wrong-picked">
+              <div style="font-weight:800; color:#B91C1C; margin-bottom:4px;">✕ あなたが選んだカード：${escapeHtml(p.name)}</div>
+              <div style="font-family:var(--font-mono); font-size:0.75rem; color:#475569; margin-bottom:4px;">
+                ${escapeHtml(p.type)} / ${escapeHtml(p.concept)} / コスト:${escapeHtml(p.cost)}${pIsUnit ? ` / 攻${escapeHtml(p.atk)}・体${escapeHtml(p.hp)}` : ""} / ID:${escapeHtml(p.id || "-")}
+              </div>
+              <div style="white-space:pre-line;">${escapeHtml(p.effect || "効果なし。")}</div>
+            </div>
+            ${ansCardHtml}
+          </div>
+        `;
+      }
+
+      const fb = document.getElementById("qFeedbackBox");
+      fb.className = `feedback-box ${isCorrect ? "correct" : "wrong"}`;
+      fb.innerHTML = `
+        <div style="font-weight:800; font-size:0.98rem; margin-bottom:8px;">
+          ${isCorrect ? `✅ 正解！「${escapeHtml(c.name)}」` : `❌ 不正解… 正解は「${escapeHtml(c.name)}」でした！${typeof pickedCardOrText === "string" && pickedCardOrText ? `（あなたの入力：${escapeHtml(pickedCardOrText)}）` : ""}`}
+        </div>
+        ${compareHtml}
+        <div class="compare-card" style="margin-top:8px; border-left:3.5px solid #2563EB;">
+          <div style="font-weight:800; color:#1D4ED8; margin-bottom:3px;">💡 なぜこの答えになるのか（識別ポイント解説）</div>
+          <div style="white-space:pre-line; font-size:0.84rem; line-height:1.65;">${escapeHtml(cardWhy)}</div>
+        </div>
+      `;
+
+      const postSlot = document.getElementById("cqPostAnswerSlot");
+      postSlot.innerHTML = "";
+      if (window.ManalabSuite) {
+        postSlot.appendChild(ManalabSuite.createPostAnswerPanel({
+          subject: "card",
+          itemId: q.card.name,
+          title: q.card.name,
+          unit: q.card.type,
+          isCorrect,
+          srsResult
+        }));
+      }
+
+      const nextRow = document.getElementById("qNextRow");
+      nextRow.classList.remove("hidden");
+      document.getElementById("btnNextQ").textContent =
+        currentIndex + 1 < sessionQuestions.length ? "次の問題へ →（Enter）" : "結果を見る 🏁";
+    }
+
+    function answerChoice(idx) {
+      if (currentAnswered) return;
+      const q = sessionQuestions[currentIndex];
+      const picked = q.choices[idx];
+      const isCorrect = picked.name === q.card.name;
+
+      document.querySelectorAll("#qChoicesGrid .choice-btn").forEach((btn, i) => {
+        btn.disabled = true;
+        if (q.choices[i].name === q.card.name) btn.classList.add("is-correct");
+        else if (i === idx && !isCorrect) btn.classList.add("is-wrong");
+        else btn.classList.add("is-dimmed");
+      });
+
+      recordResult(q, isCorrect, picked);
+    }
+
+    function submitTypingAnswer() {
+      if (currentAnswered) return;
+      const q = sessionQuestions[currentIndex];
+      const val = document.getElementById("typingInput").value.trim();
+      if (!val) return;
+      const isCorrect = normalizeAnswer(val) === normalizeAnswer(q.card.name);
+      document.getElementById("typingInput").disabled = true;
+      document.getElementById("btnSubmitTyping").disabled = true;
+      document.getElementById("btnTypingHint").disabled = true;
+      document.getElementById("btnTypingGiveUp").disabled = true;
+      const matchedOther = !isCorrect ? CARD_BY_NAME.get(val) : null;
+      recordResult(q, isCorrect, matchedOther || val);
+    }
+
+    function showTypingHint() {
+      if (currentAnswered) return;
+      const c = sessionQuestions[currentIndex].card;
+      hintStep += 1;
+      const box = document.getElementById("typingHintBox");
+      box.classList.remove("hidden");
+      if (hintStep === 1) {
+        box.textContent = `💡 ヒント1：文字数は ${c.name.length} 文字、最初の1文字は「${c.name.slice(0, 1)}」です！（タイプ：${c.type} / コンセプト：${c.concept}）`;
+      } else {
+        box.textContent = `💡 ヒント2：最初の2文字は「${c.name.slice(0, 2)}…」、英語IDは「${c.id || "なし"}」です！`;
+      }
+    }
+
+    function giveUpTyping() {
+      if (currentAnswered) return;
+      const q = sessionQuestions[currentIndex];
+      document.getElementById("typingInput").disabled = true;
+      document.getElementById("btnSubmitTyping").disabled = true;
+      document.getElementById("btnTypingHint").disabled = true;
+      document.getElementById("btnTypingGiveUp").disabled = true;
+      recordResult(q, false, "（ギブアップ）");
+    }
+
+    document.getElementById("typingInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        if (!currentAnswered) submitTypingAnswer();
+        else nextQuestion();
+      }
+    });
+
+    function nextQuestion() {
+      if (currentIndex + 1 < sessionQuestions.length) {
+        currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        showSessionResult();
+      }
+    }
+
+    function showSessionResult() {
+      stopSpeedTimer();
+      if (window.ManalabSuite && ManalabSuite.setQuizActive) ManalabSuite.setQuizActive(false);
+      document.getElementById("quizStage").classList.add("hidden");
+      const res = document.getElementById("resultCard");
+      res.classList.remove("hidden");
+      const total = Math.max(sessionRecords.length, quizMode === "speed60" ? sessionRecords.length : sessionQuestions.length);
+      const answeredCount = Math.max(1, sessionRecords.length);
+      const pct = Math.round((sessionCorrect / answeredCount) * 100);
+      const durationSec = sessionStartedAt ? Math.max(1, Math.round((Date.now() - sessionStartedAt) / 1000)) : null;
+
+      let speedNote = "";
+      if (quizMode === "speed60" && window.ManalabCore) {
+        const curBest = (window.ManalabCore.loadState().records || {}).cardSpeedBest60 || 0;
+        if (sessionCorrect > curBest) {
+          window.ManalabCore.updateRecords({ cardSpeedBest60: sessionCorrect });
+          speedNote = " 🏆 60秒自己ベスト更新！！";
+        }
+        updateHeaderStats();
+      }
+
+      const modeNames = {
+        curated: "🏆 厳選50問セット",
+        random10: "🎲 全341枚 ランダム10問",
+        byType: "🗂 タイプ別特訓",
+        weak: "🩹 弱点克服モード",
+        srs: "⏰ 忘却曲線SRS復習",
+        bookmarks: "★ 付箋カード特訓",
+        speed60: "⚡ 早押し60秒アタック"
+      };
+
+      if (window.ManalabSuite && typeof window.ManalabSuite.renderExamResult === "function") {
+        const actions = [];
+        if (progress.weakNames.length > 0) {
+          actions.push({
+            label: `🔥 間違えたカードだけ復習（${progress.weakNames.length}枚）`,
+            variant: "danger",
+            onClick: () => { selectQuizMode("weak"); startQuizSession(); }
+          });
+        }
+        actions.push({
+          label: "🔁 同じ条件でもう一度",
+          variant: "primary",
+          onClick: startQuizSession
+        });
+        actions.push({
+          label: "📖 図鑑に戻って確認",
+          onClick: () => switchStep("lecture")
+        });
+
+        window.ManalabSuite.renderExamResult(res, {
+          subject: "card",
+          modeLabel: modeNames[quizMode] || "カード名当てクイズ",
+          total: sessionRecords.length,
+          correct: sessionCorrect,
+          durationSec,
+          message:
+            (quizMode === "speed60"
+              ? `⚡ 60秒タイムアタック完了！${speedNote} 全問のカード識別ポイントを下から振り返れます。`
+              : pct === 100
+                ? "🎉 全問正解！このセットのカード名は完璧です！"
+                : `間違えた ${sessionWrongs.length} 枚は弱点リストへ自動登録しました。下の『今回の解答結果』でなぜそのカードになるか確認しましょう！`),
+          actions,
+          items: sessionRecords.map((rec, idx) => ({
+            number: idx + 1,
+            isCorrect: rec.isCorrect,
+            tag: `${rec.question.card.type} / ${rec.question.diff || "Card"}`,
+            statusTag: rec.statusTag,
+            prompt: rec.question.prompt,
+            userAnswer: rec.userAnswer,
+            correctAnswer: rec.correctAnswer,
+            wrongReason: rec.wrongReason,
+            explanation: rec.explanation,
+            keyPoint: `${rec.question.card.name}（コスト:${rec.question.card.cost}${rec.question.card.id ? ` / ID:${rec.question.card.id}` : ""}）`
+          }))
+        });
+        res.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
+
+    function resetAllProgress() {
+      if (!confirm("カード名当てクイズの習得状況と弱点リストをリセットしますか？")) return;
+      progress = { solvedCurated: [], solvedAll: [], weakNames: [], totalAnswered: 0, totalCorrect: 0 };
+      saveProgress();
+      renderDex();
+      alert("進捗をリセットしました。");
+    }
+
+    /* =====================================================================
+       5. 初期化 ＆ URLクエリ対応
+       ===================================================================== */
+    initDexFilters();
+    updateHeaderStats();
+    renderDex();
+
+    (function initFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const step = params.get("step");
+      const mode = params.get("mode");
+      const type = params.get("type");
+      if (type && TYPES.includes(type)) {
+        setDexType(type);
+        if (step === "quiz" || mode === "byType") {
+          switchStep("quiz");
+          selectQuizMode("byType");
+          document.getElementById("quizTypeSelect").value = type;
+          startQuizSession();
+          return;
+        }
+      }
+      if (step === "quiz" || ["curated", "random10", "weak", "srs", "bookmarks", "speed60"].includes(mode)) {
+        switchStep("quiz");
+        if (mode && ["curated", "random10", "byType", "weak", "srs", "bookmarks", "speed60"].includes(mode)) {
+          selectQuizMode(mode);
+        }
+        startQuizSession();
+      }
+    })();
+
+    // キーボードショートカット（4択モード: 1〜4 / Z,X,C確信度 / B付箋 / Enter次へ）
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (document.getElementById("quizStage").classList.contains("hidden")) return;
+      const key = e.key.toLowerCase();
+      if (!currentAnswered) {
+        if (answerMode === "choice" && ["1", "2", "3", "4"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const btns = document.querySelectorAll("#qChoicesGrid .choice-btn");
+          if (btns[idx] && !btns[idx].disabled) {
+            e.preventDefault();
+            answerChoice(idx);
+          }
+        } else if (key === "z" && cqActiveRecallBar) {
+          cqActiveRecallBar.setConfidence("high");
+        } else if (key === "x" && cqActiveRecallBar) {
+          cqActiveRecallBar.setConfidence("mid");
+        } else if (key === "c" && cqActiveRecallBar) {
+          cqActiveRecallBar.setConfidence("low");
+        } else if (key === "b" && cqActiveRecallBar) {
+          cqActiveRecallBar.triggerStar();
+        }
+      } else if (currentAnswered) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          nextQuestion();
+        } else if (key === "b" && cqActiveRecallBar) {
+          cqActiveRecallBar.triggerStar();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

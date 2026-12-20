@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Node / Vite build artifacts (db-quest/ holds the ready-to-serve bundle)
+db-rpg-quest/node_modules/
+db-rpg-quest/dist/
+db-rpg-quest/*.tsbuildinfo
+
+# Logs & temporary files
+*.log
+*.tmp
+_site/

@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MANALAB | 学習・研究ポータル</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0A1E3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MANALAB" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
+  <style>
+    /* =====================================================================
+       1. デザインシステム（モダン・アカデミック＆コンパクト一覧設計）
+       ===================================================================== */
+    :root {
+      --bg-page: #F4F7FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF2F7;
+      --navy-dark: #0A1E3D;
+      --navy-main: #0F2C59;
+      --navy-light: #1E4079;
+      --blue-accent: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --green-accent: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 2px 6px rgba(15, 44, 89, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 44, 89, 0.08);
+      --shadow-lg: 0 12px 30px rgba(15, 44, 89, 0.13);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =====================================================================
+       2. 共通トップナビゲーションバー
+       ===================================================================== */
+    .hub-topbar {
+      background-color: var(--navy-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+
+    .hub-topbar-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hub-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .hub-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      color: #CBD5E1;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .hub-nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .hub-nav-link.active {
+      background-color: rgba(37, 99, 235, 0.38);
+      border: 1px solid rgba(147, 197, 253, 0.55);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       3. コンパクトヒーローヘッダー
+       ===================================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 58%, #1A3E78 100%);
+      color: #FFFFFF;
+      padding: 22px 20px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(251, 191, 36, 0.14) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.72rem;
+      color: #E2E8F0;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .hero-stat-chip:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .hero-stat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #BAE6FD;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: #CBD5E1;
+    }
+
+    /* =====================================================================
+       4. メインコンテナ & タイトル検索バー
+       ===================================================================== */
+    .main-wrap {
+      max-width: 1240px;
+      width: 100%;
+      margin: -18px auto 48px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .search-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 520px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 34px 8px 36px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue-accent);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--border-color);
+      color: var(--text-secondary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .search-meta strong {
+      color: var(--navy-main);
+      font-family: var(--font-mono);
+    }
+
+    .toggle-all-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--navy-main);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .toggle-all-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue-accent);
+    }
+
+    /* =====================================================================
+       5. 3カラム・コンパクト収録コンテンツグリッド
+       ===================================================================== */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .site-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .site-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
+    }
+
+    .site-card.hidden-by-search {
+      display: none;
+    }
+
+    /* コンパクトなカラーバナー */
+    .card-banner {
+      padding: 15px 18px 14px;
+      color: #FFFFFF;
+    }
+
+    .card-banner.bosc {
+      background: linear-gradient(135deg, #0F2C59 0%, #1D4ED8 100%);
+      border-bottom: 3px solid #60A5FA;
+    }
+
+    .card-banner.db {
+      background: linear-gradient(135deg, #070B1E 0%, #1E1B4B 60%, #312E81 100%);
+      border-bottom: 3px solid #FBBF24;
+    }
+
+    .card-banner.dm {
+      background: linear-gradient(135deg, #0B3B3E 0%, #0F5C60 58%, #0D9488 100%);
+      border-bottom: 3px solid #5EEAD4;
+    }
+
+    .card-banner.ac {
+      background: linear-gradient(135deg, #2E1065 0%, #4C1D95 58%, #6D28D9 100%);
+      border-bottom: 3px solid #A78BFA;
+    }
+
+    .card-banner.ph {
+      background: linear-gradient(135deg, #431407 0%, #9A3412 58%, #EA580C 100%);
+      border-bottom: 3px solid #FDBA74;
+    }
+
+    .card-banner.card {
+      background: linear-gradient(135deg, #4C0519 0%, #BE123C 58%, #E11D48 100%);
+      border-bottom: 3px solid #FDA4AF;
+    }
+
+    .banner-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-banner.bosc .banner-icon { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); }
+    .card-banner.db .banner-icon { background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.55); font-size: 1.15rem; }
+    .card-banner.dm .banner-icon { background: rgba(94, 234, 212, 0.16); border: 1px solid rgba(94, 234, 212, 0.48); }
+    .card-banner.ac .banner-icon { background: rgba(196, 181, 253, 0.16); border: 1px solid rgba(196, 181, 253, 0.5); }
+    .card-banner.ph .banner-icon { background: rgba(253, 186, 116, 0.16); border: 1px solid rgba(253, 186, 116, 0.52); }
+    .card-banner.card .banner-icon { background: rgba(253, 164, 175, 0.18); border: 1px solid rgba(253, 164, 175, 0.55); font-size: 1.15rem; }
+
+    .banner-titles {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .banner-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .banner-sub {
+      margin: 2px 0 0;
+      font-size: 0.74rem;
+      color: rgba(241, 245, 249, 0.86);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .banner-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #F8FAFC;
+    }
+
+    .pill.gold {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #FDE68A;
+    }
+
+    /* カード本体（超スリム） */
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 11px;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* スリム進捗バー */
+    .progress-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .progress-stat {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--blue-accent);
+    }
+
+    .progress-stat.gold { color: #B45309; }
+    .progress-stat.teal { color: #0F766E; }
+    .progress-stat.violet { color: #6D28D9; }
+    .progress-stat.orange { color: #C2410C; }
+    .progress-stat.rose { color: #BE123C; }
+
+    .progress-bar-track {
+      height: 6px;
+      width: 100%;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-bar-fill.blue { background: linear-gradient(90deg, var(--navy-main), var(--blue-accent)); }
+    .progress-bar-fill.gold { background: linear-gradient(90deg, #D97706, #FBBF24); }
+    .progress-bar-fill.teal { background: linear-gradient(90deg, #0F5C60, #14B8A6); }
+    .progress-bar-fill.violet { background: linear-gradient(90deg, #4C1D95, #7C3AED); }
+    .progress-bar-fill.orange { background: linear-gradient(90deg, #9A3412, #EA580C); }
+    .progress-bar-fill.rose { background: linear-gradient(90deg, #9F1239, #E11D48); }
+
+    /* メインCTAボタン */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      margin-top: auto;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .cta-btn.bosc { background: linear-gradient(135deg, var(--navy-main), var(--blue-accent)); color: #FFFFFF; }
+    .cta-btn.db { background: linear-gradient(135deg, #1E1B4B, #3730A3); color: #FDE68A; border: 1.5px solid rgba(251, 191, 36, 0.7); }
+    .cta-btn.dm { background: linear-gradient(135deg, #0F5C60, #0D9488); color: #FFFFFF; }
+    .cta-btn.ac { background: linear-gradient(135deg, #4C1D95, #7C3AED); color: #FFFFFF; }
+    .cta-btn.ph { background: linear-gradient(135deg, #9A3412, #EA580C); color: #FFFFFF; }
+    .cta-btn.card { background: linear-gradient(135deg, #9F1239, #E11D48); color: #FFFFFF; }
+
+    /* 折りたたみショートカット（必要なときだけ開ける） */
+    details.card-shortcuts {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 8px;
+      font-size: 0.76rem;
+    }
+
+    details.card-shortcuts summary {
+      list-style: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    details.card-shortcuts summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.card-shortcuts summary:hover {
+      color: var(--navy-main);
+    }
+
+    details.card-shortcuts summary::after {
+      content: "▾";
+      font-size: 0.8rem;
+      transition: transform 0.15s;
+    }
+
+    details.card-shortcuts[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      color: var(--navy-main);
+      transition: all 0.14s ease;
+    }
+
+    a.quick-chip:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue-accent);
+    }
+
+    .dungeon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .dungeon-chip .d-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dungeon-chip.cleared {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #065F46;
+    }
+
+    /* 該当なしメッセージ */
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      margin-bottom: 24px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-reset-btn {
+      border: 1px solid var(--blue-border);
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    /* フッター */
+    .site-footer {
+      background: var(--navy-dark);
+      color: #94A3B8;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      border-top: 3px solid var(--navy-light);
+    }
+
+    .site-footer strong {
+      color: #E2E8F0;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 1040px) {
+      .portal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-wrap {
+        padding: 0 12px;
+        margin-top: -12px;
+      }
+      .hero {
+        padding: 16px 14px 24px;
+      }
+      .hero-stats {
+        gap: 5px;
+      }
+      .hero-stat-chip {
+        padding: 3px 7px;
+        font-size: 0.69rem;
+      }
+      .cc-card {
+        padding: 13px;
+      }
+      .cc-utility-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+        padding: 10px;
+      }
+      .util-pill-btn {
+        justify-content: center;
+        min-height: 40px;
+        margin-left: 0 !important;
+      }
+      .util-pill-btn.highlight {
+        grid-column: 1 / -1;
+      }
+      #ccPanelHeatmap {
+        overflow-x: auto;
+      }
+      .search-toolbar {
+        padding: 10px;
+      }
+      .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* =====================================================================
+       6. ダークモード & 学習コマンドセンター (MANALAB v2.0+)
+       ===================================================================== */
+    [data-manalab-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-color: #1F2937;
+      --border-strong: #334155;
+      --blue-soft: rgba(37, 99, 235, 0.18);
+      --blue-border: rgba(96, 165, 250, 0.4);
+      --green-soft: rgba(5, 150, 105, 0.18);
+      --green-border: rgba(52, 211, 153, 0.4);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.52);
+    }
+
+    [data-manalab-theme="dark"] .search-input:focus {
+      background-color: #1E293B;
+    }
+
+    [data-manalab-theme="dark"] .quick-chip,
+    [data-manalab-theme="dark"] .dungeon-chip {
+      background: #1E293B;
+      color: #E2E8F0;
+      border-color: #334155;
+    }
+
+    [data-manalab-theme="dark"] .toggle-all-btn {
+      background: #1E293B;
+      color: #E2E8F0;
+      border-color: #334155;
+    }
+
+    [data-manalab-theme="dark"] .progress-bar-track {
+      background: #1E293B;
+    }
+
+    [data-manalab-theme="dark"] .search-meta strong {
+      color: #93C5FD;
+    }
+
+    .hub-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .hub-action-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(147, 197, 253, 0.6);
+      color: #FFFFFF;
+    }
+
+    .hub-action-btn.wn-btn {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(124, 58, 237, 0.45));
+      border-color: rgba(196, 181, 253, 0.55);
+      color: #FFFFFF;
+    }
+
+    .command-center {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr 1.25fr;
+      gap: 14px;
+    }
+
+    .cc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cc-title {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    [data-manalab-theme="dark"] .cc-title {
+      color: #93C5FD;
+    }
+
+    .cc-mini-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cc-mini-btn:hover {
+      border-color: var(--blue-accent);
+      color: var(--blue-accent);
+    }
+
+    .streak-layout {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .goal-ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .goal-ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      line-height: 1.1;
+    }
+
+    .streak-metrics {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.77rem;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+      font-weight: 800;
+      font-size: 0.76rem;
+      width: fit-content;
+    }
+
+    [data-manalab-theme="dark"] .streak-pill {
+      background: rgba(245, 158, 11, 0.18);
+      color: #FDE68A;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .srs-queue-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .srs-hero-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .srs-due-big {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--navy-main);
+      line-height: 1;
+    }
+
+    [data-manalab-theme="dark"] .srs-due-big {
+      color: #F8FAFC;
+    }
+
+    .srs-due-big.urgent {
+      color: #DC2626;
+    }
+
+    [data-manalab-theme="dark"] .srs-due-big.urgent {
+      color: #FB7185;
+    }
+
+    .srs-subject-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .srs-jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--navy-main);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    [data-manalab-theme="dark"] .srs-jump-chip {
+      color: #E2E8F0;
+    }
+
+    .srs-jump-chip:hover {
+      transform: translateY(-1px);
+      background: var(--blue-accent);
+      color: #FFFFFF;
+      border-color: var(--blue-accent);
+    }
+
+    .cc-tabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .cc-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .cc-tab.active {
+      background: var(--bg-surface);
+      color: var(--navy-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    [data-manalab-theme="dark"] .cc-tab.active {
+      color: #93C5FD;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      grid-auto-flow: column;
+      gap: 3px;
+      padding: 4px 0;
+    }
+
+    .hm-cell {
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
+      background: #E2E8F0;
+    }
+
+    [data-manalab-theme="dark"] .hm-cell {
+      background: #1E293B;
+    }
+
+    .hm-cell[data-lv="1"] { background: #BFDBFE; }
+    .hm-cell[data-lv="2"] { background: #60A5FA; }
+    .hm-cell[data-lv="3"] { background: #2563EB; }
+    .hm-cell[data-lv="4"] { background: #0F2C59; }
+    [data-manalab-theme="dark"] .hm-cell[data-lv="1"] { background: #1E3A8A; }
+    [data-manalab-theme="dark"] .hm-cell[data-lv="2"] { background: #1D4ED8; }
+    [data-manalab-theme="dark"] .hm-cell[data-lv="3"] { background: #3B82F6; }
+    [data-manalab-theme="dark"] .hm-cell[data-lv="4"] { background: #38BDF8; }
+
+    .cc-utility-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .util-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.715rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .util-pill-btn:hover {
+      border-color: var(--blue-accent);
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+    }
+
+    .util-pill-btn.highlight {
+      background: linear-gradient(135deg, #0F2C59, #2563EB);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .util-pill-btn.highlight:hover {
+      filter: brightness(1.08);
+      color: #FFFFFF;
+    }
+
+    .card-srs-pill {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.28);
+      border: 1px solid rgba(253, 164, 175, 0.7);
+      color: #FFE4E6;
+      display: none;
+    }
+
+    .card-srs-pill.visible {
+      display: inline-block;
+    }
+
+    /* Portal Modal Utilities */
+    .p-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .p-stat-card {
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .meta-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 8px;
+    }
+
+    .meta-matrix th, .meta-matrix td {
+      border: 1px solid var(--border-color);
+      padding: 7px 9px;
+      text-align: center;
+    }
+
+    .meta-matrix th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+    }
+
+    .note-card-item {
+      border: 1px solid var(--border-color);
+      border-left: 3.5px solid var(--blue-accent);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      background: var(--bg-page);
+    }
+
+    .exam-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      font-size: 0.75rem;
+    }
+
+    /* Command Center & Mobile Final Responsive Overrides (must stay after Section 6) */
+    @media (max-width: 1040px) {
+      .cc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cc-card {
+        padding: 13px;
+      }
+      .cc-utility-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        padding: 10px;
+      }
+      .util-pill-btn {
+        justify-content: center;
+        min-height: 40px;
+        font-size: 0.72rem;
+        padding: 6px 6px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+        margin-left: 0 !important;
+      }
+      .util-pill-btn.highlight {
+        grid-column: 1 / -1;
+      }
+      #ccPanelHeatmap {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 共通トップナビゲーションバー -->
+  <nav class="hub-topbar" aria-label="MANALABナビゲーション">
+    <div class="hub-topbar-inner">
+      <a href="./index.html" class="hub-brand">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>MANALAB</span>
+      </a>
+      <div class="hub-nav-links">
+        <span class="hub-nav-link active" aria-current="page">ホーム</span>
+        <a href="./review-studio.html" class="hub-nav-link">🧠 復習スタジオ</a>
+        <a href="./bosc-portal/index.html" class="hub-nav-link">BoSC 参考文献</a>
+        <a href="./db-quest/index.html?from=portal" class="hub-nav-link">DB工学クエスト</a>
+        <a href="./dm-quiz/index.html" class="hub-nav-link">データマイニング問題集</a>
+        <a href="./acoustics-exam/index.html" class="hub-nav-link">音響工学応用</a>
+        <a href="./physics-10-11/index.html" class="hub-nav-link">物理の世界と先端技術</a>
+        <a href="./card-quiz/index.html" class="hub-nav-link">カード名当てクイズ</a>
+        <button type="button" class="hub-action-btn" onclick="ManalabSuite.openCommandPalette()" title="クイック検索 (⌘K / Ctrl+K)">
+          ⌘K
+        </button>
+        <button type="button" class="hub-action-btn wn-btn" onclick="ManalabSuite.openWhatsNew()" title="アップデート情報を見る">
+          <span>✨ 更新情報</span>
+          <span class="mls-new-dot mls-whatsnew-dot" style="display:none;"></span>
+        </button>
+        <button type="button" class="hub-action-btn" data-mls-theme-btn onclick="ManalabSuite.toggleTheme()" title="ダークモードに切替" aria-label="テーマ切替">
+          🌙
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- コンパクトヒーロー -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">MANALAB • <span id="heroContentCount">6</span> CONTENTS</div>
+        <h1 class="hero-title">MANALAB</h1>
+        <p class="hero-desc">ゼミ発表リファレンス ＆ 期末試験対策コンテンツにワンクリックでアクセスできます。</p>
+      </div>
+      <!-- タイトル右横のさりげないミニ進捗表示 -->
+      <div class="hero-stats" aria-label="各コンテンツの進捗概要">
+        <a href="./bosc-portal/index.html" class="hero-stat-chip" title="BoSC 参考文献 想定Q&A進捗">
+          <span class="hero-stat-dot" style="background:#60A5FA;"></span>
+          <span>BoSC</span>
+          <span id="miniBosc" class="hero-stat-num">0/14</span>
+        </a>
+        <a href="./db-quest/index.html?from=portal" class="hero-stat-chip" title="データベース工学問題集 習得問題数">
+          <span class="hero-stat-dot" style="background:#FBBF24;"></span>
+          <span>DB</span>
+          <span id="miniDb" class="hero-stat-num">0/45</span>
+        </a>
+        <a href="./dm-quiz/index.html" class="hero-stat-chip" title="データマイニング問題集 習得問題数">
+          <span class="hero-stat-dot" style="background:#5EEAD4;"></span>
+          <span>DM</span>
+          <span id="miniDm" class="hero-stat-num">0/55</span>
+        </a>
+        <a href="./acoustics-exam/index.html" class="hero-stat-chip" title="音響工学応用 習得問題数">
+          <span class="hero-stat-dot" style="background:#C4B5FD;"></span>
+          <span>音響</span>
+          <span id="miniAc" class="hero-stat-num">0/42</span>
+        </a>
+        <a href="./physics-10-11/index.html" class="hero-stat-chip" title="物理の世界と先端技術 達成度">
+          <span class="hero-stat-dot" style="background:#FDBA74;"></span>
+          <span>物理</span>
+          <span id="miniPh" class="hero-stat-num">0/46</span>
+        </a>
+        <a href="./card-quiz/index.html" class="hero-stat-chip" title="カード名当てクイズ 厳選50問習得数">
+          <span class="hero-stat-dot" style="background:#FB7185;"></span>
+          <span>カード</span>
+          <span id="miniCard" class="hero-stat-num">0/50</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main-wrap">
+
+    <!-- 学習コマンドセンター (MANALAB v2.0+) -->
+    <section class="command-center" aria-label="学習コマンドセンター">
+      <div class="cc-grid">
+        <!-- A. 学習ストリーク＆今日の目標リング -->
+        <div class="cc-card">
+          <div class="cc-head">
+            <h2 class="cc-title">🔥 学習ストリーク ＆ 今日の目標</h2>
+            <button type="button" class="cc-mini-btn" onclick="openGoalSettingsModal()">目標設定</button>
+          </div>
+          <div class="streak-layout">
+            <div class="goal-ring-wrap" aria-label="今日の問題演習目標の達成率">
+              <svg width="78" height="78" viewBox="0 0 78 78">
+                <circle cx="39" cy="39" r="32" fill="none" stroke="var(--border-color)" stroke-width="7"></circle>
+                <circle id="ccGoalRingArc" cx="39" cy="39" r="32" fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="201.06" stroke-dashoffset="201.06" transform="rotate(-90 39 39)"
+                  style="transition: stroke-dashoffset 0.45s ease;"></circle>
+              </svg>
+              <div class="goal-ring-text">
+                <span id="ccGoalPct" style="font-size:0.98rem;font-weight:900;color:var(--text-primary);">0%</span>
+                <span style="font-size:0.6rem;color:var(--text-muted);">TODAY</span>
+              </div>
+            </div>
+            <div class="streak-metrics">
+              <div class="streak-pill">🔥 連続 <span id="ccStreakDays">0</span> 日 <span style="font-weight:600;opacity:0.8;">(最長 <span id="ccBestStreak">0</span>日)</span></div>
+              <div>今日の演習：<strong id="ccTodayQ" style="font-family:var(--font-mono);">0 / 15 問</strong></div>
+              <div>今日の集中：<strong id="ccTodayMin" style="font-family:var(--font-mono);">0 / 25 分</strong></div>
+              <div style="font-size:0.71rem;color:var(--text-muted);">累計 <span id="ccTotalDays">0</span> 日学習 ・ <span id="ccTotalAns">0</span> 問解答</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. 忘却曲線SRS 今日の最適復習キュー -->
+        <div class="cc-card">
+          <div class="cc-head">
+            <h2 class="cc-title">⏰ 忘却曲線・今日の復習キュー</h2>
+            <a href="./review-studio.html" class="cc-mini-btn" style="text-decoration:none;">復習スタジオ →</a>
+          </div>
+          <div class="srs-queue-box">
+            <div class="srs-hero-row">
+              <div>
+                <span id="ccSrsDueBig" class="srs-due-big">0</span>
+                <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);"> 問が最適タイミング</span>
+              </div>
+              <span id="ccSrsMetaHint" style="font-size:0.71rem;color:var(--text-muted);font-weight:700;"></span>
+            </div>
+            <div id="ccSrsJumpChips" class="srs-subject-chips"></div>
+            <div id="ccSrsSubNote" style="font-size:0.73rem;color:var(--text-muted);margin-top:auto;"></div>
+          </div>
+        </div>
+
+        <!-- C. 12週間ヒートマップ / 6科目レーダー / 試験カウントダウン -->
+        <div class="cc-card">
+          <div class="cc-head">
+            <h2 class="cc-title">📈 学習アナリティクス</h2>
+            <div class="cc-tabs" role="tablist" aria-label="ミニ分析切替">
+              <button type="button" class="cc-tab active" data-cc-tab="heatmap" onclick="switchCcTab('heatmap')">履歴</button>
+              <button type="button" class="cc-tab" data-cc-tab="radar" onclick="switchCcTab('radar')">レーダー</button>
+              <button type="button" class="cc-tab" data-cc-tab="exam" onclick="switchCcTab('exam')">試験日</button>
+            </div>
+          </div>
+          <div id="ccPanelHeatmap">
+            <div id="ccHeatmapGrid" class="heatmap-grid" aria-label="過去12週間の学習ヒートマップ"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.68rem;color:var(--text-muted);margin-top:4px;">
+              <span>過去12週間（84日間）</span>
+              <span style="display:inline-flex;align-items:center;gap:3px;">少 <span class="hm-cell" data-lv="0"></span><span class="hm-cell" data-lv="1"></span><span class="hm-cell" data-lv="2"></span><span class="hm-cell" data-lv="3"></span><span class="hm-cell" data-lv="4"></span> 多</span>
+            </div>
+          </div>
+          <div id="ccPanelRadar" style="display:none;text-align:center;">
+            <div id="ccRadarSvgWrap"></div>
+          </div>
+          <div id="ccPanelExam" style="display:none;">
+            <div id="ccExamMiniList" style="display:flex;flex-direction:column;gap:5px;max-height:110px;overflow-y:auto;"></div>
+            <button type="button" class="cc-mini-btn" style="margin-top:6px;width:100%;" onclick="openExamPlannerModal()">📅 試験日を設定・ペース計算</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 学習ユーティリティバー -->
+      <div class="cc-utility-strip">
+        <a href="./review-studio.html" class="util-pill-btn highlight">🧠 復習スタジオ</a>
+        <button type="button" class="util-pill-btn" onclick="openAnalyticsModal()">📊 弱点・確信度分析</button>
+        <button type="button" class="util-pill-btn" onclick="openNotebookModal()">📝 復習ノート＆付箋 <span id="ccNoteCountBadge" style="font-family:var(--font-mono);color:var(--blue-accent);">(0)</span></button>
+        <button type="button" class="util-pill-btn" onclick="openExamPlannerModal()">📅 試験日・ペース設計</button>
+        <button type="button" class="util-pill-btn" onclick="ManalabSuite.openAnkiExport()">📱 Anki (.apkg)</button>
+        <button type="button" class="util-pill-btn" onclick="ManalabSuite.openGitHubSync()">🐙 GitHub同期</button>
+        <button type="button" class="util-pill-btn" onclick="ManalabSuite.openMobileGuide()">📲 スマホガイド</button>
+        <button type="button" class="util-pill-btn" onclick="openBackupModal()">💾 バックアップ</button>
+        <button type="button" class="util-pill-btn" onclick="ManalabSuite.openWhatsNew()" style="margin-left:auto;">
+          <span>✨ 更新情報</span>
+          <span id="ccVersionLabel" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--blue-accent);">v2.0</span>
+          <span class="mls-new-dot mls-whatsnew-dot" style="display:none;"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- タイトル検索バー -->
+    <div class="search-toolbar" role="search" aria-label="コンテンツタイトル検索">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="titleSearchInput"
+          class="search-input"
+          type="search"
+          placeholder="タイトルで検索（例：BoSC、データベース工学、データマイニング、音響工学応用、物理、カード…）"
+          aria-label="コンテンツのタイトルで検索"
+          autocomplete="off"
+        />
+        <button id="titleSearchClear" class="search-clear" type="button" title="検索をクリア" aria-label="検索をクリア">✕</button>
+      </div>
+      <div class="toolbar-right">
+        <div id="searchCountMeta" class="search-meta">全 <strong>6</strong> 件を表示中</div>
+        <button id="btnToggleAllDetails" type="button" class="toggle-all-btn" onclick="toggleAllShortcuts()">
+          ショートカット一括展開 ▾
+        </button>
+      </div>
+    </div>
+
+    <!-- 該当なしメッセージ -->
+    <div id="emptySearchState" class="empty-state" role="status" aria-live="polite">
+      <p style="margin:0 0 6px; font-weight:800; color:var(--navy-main);">該当するタイトルのコンテンツが見つかりませんでした</p>
+      <p id="emptySearchDesc" style="margin:0 0 14px; font-size:0.84rem; color:var(--text-muted);"></p>
+      <button id="emptyResetBtn" class="empty-reset-btn" type="button">すべてのコンテンツを表示</button>
+    </div>
+
+    <!-- 3カラム・コンパクトコンテンツ一覧 -->
+    <section id="portalGrid" class="portal-grid" aria-label="収録サイト一覧">
+
+      <!-- ① BoSC 参考文献まとめポータル -->
+      <article class="site-card" data-title="BoSC 参考文献まとめポータル ゼミ発表リファレンス 基礎文献 1997 2015 2026">
+        <div class="card-banner bosc">
+          <div class="banner-row">
+            <div class="banner-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <div class="banner-titles">
+              <h2 class="banner-title">BoSC 参考文献まとめ</h2>
+              <p class="banner-sub">ゼミ発表リファレンス（1997・2015 → 2026）</p>
+            </div>
+          </div>
+          <div class="banner-badges">
+            <span class="pill">B3 ゼミ発表用</span>
+            <span class="pill">図解・Q&amp;A 6選</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">伊勢(1997)・渡邉ら(2015)の理論・遅延制御図解・2026年論文との比較・想定Q&amp;Aを整理。</p>
+          <div class="progress-mini">
+            <div class="progress-mini-top">
+              <span>想定Q&amp;A チェック</span>
+              <span id="cardBoscStat" class="progress-stat">0 / 6 (0%)</span>
+            </div>
+            <div class="progress-bar-track"><div id="cardBoscBar" class="progress-bar-fill blue"></div></div>
+          </div>
+          <a href="./bosc-portal/index.html" class="cta-btn bosc">開く →</a>
+          <details class="card-shortcuts">
+            <summary>セクション直リンク</summary>
+            <div class="quick-chips">
+              <a class="quick-chip" href="./bosc-portal/index.html#sec-genealogy">全体系譜</a>
+              <a class="quick-chip" href="./bosc-portal/index.html#sec-1997">1997 理論</a>
+              <a class="quick-chip" href="./bosc-portal/index.html#sec-2015">2015 実装</a>
+              <a class="quick-chip" href="./bosc-portal/index.html#sec-2015-delay">遅延図解</a>
+              <a class="quick-chip" href="./bosc-portal/index.html#sec-2026">2026 接続</a>
+              <a class="quick-chip" href="./bosc-portal/index.html#sec-qa">想定Q&amp;A</a>
+              <a class="quick-chip" href="./bosc-portal/index.html#sec-extra" style="border-color:#F59E0B;color:#B45309;">🌟 EX質問対策(8問)</a>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ② データベース工学 試験対策問題集 -->
+      <article class="site-card" data-title="データベース工学 試験対策問題集 データベース工学クエスト DB SQL 正規化 ER図 トランザクション 障害回復 ロールフォワード ロールバック チェックポイント CAP定理 2相コミット SQLite3 SQLインジェクション 第12回">
+        <div class="card-banner db">
+          <div class="banner-row">
+            <div class="banner-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2.2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <div class="banner-titles">
+              <h2 class="banner-title">データベース工学問題集</h2>
+              <p class="banner-sub">第12回対応・5単元インプット講義 ＆ 全45問演習（EX含）</p>
+            </div>
+          </div>
+          <div class="banner-badges">
+            <span class="pill gold">5単元講義＋赤シート</span>
+            <span class="pill">全45問・EX予想10問</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">正規化・ビュー・ER図・BCNF/4NF/5NF・トランザクション・障害回復・分散DB・SQLインジェクションを演習。</p>
+          <div class="progress-mini">
+            <div class="progress-mini-top">
+              <span id="cardDbHero">正答率 --% ・クリア 0/6</span>
+              <span id="cardDbStat" class="progress-stat gold">0 / 45 (0%)</span>
+            </div>
+            <div class="progress-bar-track"><div id="cardDbBar" class="progress-bar-fill gold"></div></div>
+          </div>
+          <a href="./db-quest/index.html?from=portal" class="cta-btn db">講義＆演習を開く →</a>
+          <details class="card-shortcuts">
+            <summary>講義・単元別クイック演習（クリア連動）</summary>
+            <div id="dungeonChipList" class="quick-chips">
+              <a class="quick-chip" href="./db-quest/index.html?from=portal&mode=lecture">📖 STEP1 講義</a>
+              <a class="dungeon-chip" data-dungeon="normalization" href="./db-quest/index.html?from=portal&unit=normalization"><span class="d-dot" style="background:#4F46E5;"></span>正規化</a>
+              <a class="dungeon-chip" data-dungeon="views" href="./db-quest/index.html?from=portal&unit=views"><span class="d-dot" style="background:#7C3AED;"></span>ビュー</a>
+              <a class="dungeon-chip" data-dungeon="er-diagram" href="./db-quest/index.html?from=portal&unit=er-diagram"><span class="d-dot" style="background:#059669;"></span>ER図</a>
+              <a class="dungeon-chip" data-dungeon="higher-nf" href="./db-quest/index.html?from=portal&unit=higher-nf"><span class="d-dot" style="background:#D97706;"></span>BCNF/4NF</a>
+              <a class="dungeon-chip" data-dungeon="transactions" href="./db-quest/index.html?from=portal&unit=transactions"><span class="d-dot" style="background:#DC2626;"></span>トランザクション</a>
+              <a class="dungeon-chip" data-dungeon="extra" href="./db-quest/index.html?from=portal&unit=extra" style="border-color:#F59E0B;"><span class="d-dot" style="background:#D97706;"></span>🌟 EX予想(10問)</a>
+              <a class="dungeon-chip" data-dungeon="final-castle" href="./db-quest/index.html?from=portal"><span class="d-dot" style="background:#312E81;"></span>ランダム模試</a>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ③ データマイニング 試験対策問題集 -->
+      <article class="site-card" data-title="データマイニング 試験対策問題集 小テスト 第1回 第11回 第12回 PCA AIC SVM アソシエーションルール 決定木 ランダムフォレスト クラスタリング 回帰分析 距離 ユークリッド マンハッタン チェビシェフ コサイン類似度 自己組織化マップ SOM 教師あり学習 教師なし学習 片側検定">
+        <div class="card-banner dm">
+          <div class="banner-row">
+            <div class="banner-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <div class="banner-titles">
+              <h2 class="banner-title">データマイニング問題集</h2>
+              <p class="banner-sub">第1〜12回・小テスト①〜④ 徹底演習</p>
+            </div>
+          </div>
+          <div class="banner-badges">
+            <span class="pill">9単元講義＋赤シート</span>
+            <span class="pill">全55問・EX予想12問</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">全9単元＋未出題範囲エクストラ予想12問（尺度・IQR・VIF・混同行列・交差検証・ブースティング等）を収録。</p>
+          <div class="progress-mini">
+            <div class="progress-mini-top">
+              <span id="cardDmSub">正答率 --% ・弱点 0問</span>
+              <span id="cardDmStat" class="progress-stat teal">0 / 55 (0%)</span>
+            </div>
+            <div class="progress-bar-track"><div id="cardDmBar" class="progress-bar-fill teal"></div></div>
+          </div>
+          <a href="./dm-quiz/index.html" class="cta-btn dm">講義＆演習を開く →</a>
+          <details class="card-shortcuts">
+            <summary>講義・単元別クイック演習</summary>
+            <div class="quick-chips">
+              <a class="quick-chip" href="./dm-quiz/index.html">📖 STEP1 講義</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=basics">基礎・PPM</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=clustering">クラスタ</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=pca_ca">PCA・対応</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=regression_est">回帰・推定</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=aic_logit">AIC・ロジ</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=association">相関ルール</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=trees_rf">決定木・RF</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=test_svm">検定・SVM</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=distance_som">🆕 距離・SOM</a>
+              <a class="quick-chip" href="./dm-quiz/index.html?unit=extra" style="border-color:#F59E0B;color:#B45309;">🌟 EX予想(12問)</a>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ④ 音響工学応用 期末試験対策 -->
+      <article class="site-card" data-title="音響工学応用 期末試験対策 問題集 解説集 残響 Sabine Eyring HRTF 個人化 ブロックダイアグラム 3D音響 1万人扇形ホール">
+        <div class="card-banner ac">
+          <div class="banner-row">
+            <div class="banner-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDD6FE" stroke-width="2.2">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </div>
+            <div class="banner-titles">
+              <h2 class="banner-title">音響工学応用 期末対策</h2>
+              <p class="banner-sub">記述大問1 S評価模範解答 ＆ 問題集・公式集</p>
+            </div>
+          </div>
+          <div class="banner-badges">
+            <span class="pill">記述大問1＋全42問</span>
+            <span class="pill">EX予想10問・持込印刷</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">1万人扇形ホールのリアルタイム3D再現（ブロック図・数式・模範解答）と分野別問題集＋未出題EX予想10問。</p>
+          <div class="progress-mini">
+            <div class="progress-mini-top">
+              <span id="cardAcSub">記述ポイント 0/7 ・弱点 0問</span>
+              <span id="cardAcStat" class="progress-stat violet">0 / 42 (0%)</span>
+            </div>
+            <div class="progress-bar-track"><div id="cardAcBar" class="progress-bar-fill violet"></div></div>
+          </div>
+          <a href="./acoustics-exam/index.html" class="cta-btn ac">対策を開く →</a>
+          <details class="card-shortcuts">
+            <summary>モード・単元直リンク</summary>
+            <div class="quick-chips">
+              <a class="quick-chip" href="./acoustics-exam/index.html?tab=essay">🏆 大問1模範解答</a>
+              <a class="quick-chip" href="./acoustics-exam/index.html?tab=ref">📚 公式・用語集</a>
+              <a class="quick-chip" href="./acoustics-exam/index.html?unit=reverb_basics">残響理論</a>
+              <a class="quick-chip" href="./acoustics-exam/index.html?unit=reverb_design">残響設計</a>
+              <a class="quick-chip" href="./acoustics-exam/index.html?unit=prediction_noise">音場予測</a>
+              <a class="quick-chip" href="./acoustics-exam/index.html?unit=hrtf_perception">HRTF知覚</a>
+              <a class="quick-chip" href="./acoustics-exam/index.html?unit=hrtf_final">個人化・大問</a>
+              <a class="quick-chip" href="./acoustics-exam/index.html?unit=extra" style="border-color:#F59E0B;color:#B45309;">🌟 EX予想(10問)</a>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ⑤ 物理の世界と先端技術 第10回〜第12回 -->
+      <article class="site-card" data-title="物理の世界と先端技術 第10回 第11回 第12回 試験予想問題 量子力学 波動性 トンネル効果 二重スリット 核融合 LED 半導体 バンドギャップ 放射線 同位体 放射年代測定 半減期 元素合成 s過程 r過程 ホイル状態 重ね合わせ 波動関数 確率振幅 ニュートリノ振動 スーパーカミオカンデ 量子コンピュータ 量子ビット 量子アルゴリズム オラクル グローバー ショア 耐量子暗号 量子暗号">
+        <div class="card-banner ph">
+          <div class="banner-row">
+            <div class="banner-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFEDD5" stroke-width="2">
+                <circle cx="12" cy="12" r="2.2"></circle>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"></ellipse>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"></ellipse>
+              </svg>
+            </div>
+            <div class="banner-titles">
+              <h2 class="banner-title">物理の世界と先端技術</h2>
+              <p class="banner-sub">第10回〜第12回 インプット講義 ＆ 試験予想問題</p>
+            </div>
+          </div>
+          <div class="banner-badges">
+            <span class="pill">図解講義＋赤シート</span>
+            <span class="pill">穴埋め24・記述6・4択16(EX含)</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">波動性・トンネル効果・放射線・元素合成・第12回に加え、未出題トピック厳選のエクストラ予想10問を収録。</p>
+          <div class="progress-mini">
+            <div class="progress-mini-top">
+              <span id="cardPhSub">大問1 未採点 ・記述 0/6</span>
+              <span id="cardPhStat" class="progress-stat orange">0 / 46 (0%)</span>
+            </div>
+            <div class="progress-bar-track"><div id="cardPhBar" class="progress-bar-fill orange"></div></div>
+          </div>
+          <a href="./physics-10-11/index.html" class="cta-btn ph">講義＆予想問題を開く →</a>
+          <details class="card-shortcuts">
+            <summary>ステップ・セクション直リンク</summary>
+            <div class="quick-chips">
+              <a class="quick-chip" href="./physics-10-11/index.html">📖 STEP1 講義</a>
+              <a class="quick-chip" href="./physics-10-11/index.html#lec-12">🆕 第12回 講義</a>
+              <a class="quick-chip" href="./physics-10-11/index.html#sec-cloze-main">大問1 穴埋め</a>
+              <a class="quick-chip" href="./physics-10-11/index.html#sec-cloze-extra">追加穴埋め</a>
+              <a class="quick-chip" href="./physics-10-11/index.html#sec-essay">大問2 記述</a>
+              <a class="quick-chip" href="./physics-10-11/index.html#sec-mc">大問3 計算4択</a>
+              <a class="quick-chip" href="./physics-10-11/index.html#sec-extra" style="border-color:#F59E0B;color:#B45309;">🌟 EX予想(10問)</a>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ⑥ カード名当てクイズ大会 対策道場 -->
+      <article class="site-card" data-title="カード名当てクイズ 大会 対策道場 カード図鑑 赤シート 学生 教師 ヴァンパイア 持ち物 環境 ミジンコ U太 アグロキング 食堂 万豚記 早押し">
+        <div class="card-banner card">
+          <div class="banner-row">
+            <div class="banner-icon" aria-hidden="true">🃏</div>
+            <div class="banner-titles">
+              <h2 class="banner-title">カード名当てクイズ</h2>
+              <p class="banner-sub">大会対策 厳選50問 ＆ 全341枚カード図鑑</p>
+            </div>
+          </div>
+          <div class="banner-badges">
+            <span class="pill">全341枚図鑑＋赤シート</span>
+            <span class="pill">厳選50問・4択＆入力</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">実装済341枚を赤シート図鑑でインプットし、大会対策の厳選50問・全カード演習（4択＆タイピング）へ。</p>
+          <div class="progress-mini">
+            <div class="progress-mini-top">
+              <span id="cardCqSub">全カード 0/341 ・弱点 0枚</span>
+              <span id="cardCqStat" class="progress-stat rose">0 / 50 (0%)</span>
+            </div>
+            <div class="progress-bar-track"><div id="cardCqBar" class="progress-bar-fill rose"></div></div>
+          </div>
+          <a href="./card-quiz/index.html" class="cta-btn card">図鑑＆クイズを開く →</a>
+          <details class="card-shortcuts">
+            <summary>図鑑・モード別直リンク</summary>
+            <div class="quick-chips">
+              <a class="quick-chip" href="./card-quiz/index.html">📖 STEP1 全341枚図鑑</a>
+              <a class="quick-chip" href="./card-quiz/index.html?mode=curated">🏆 厳選50問</a>
+              <a class="quick-chip" href="./card-quiz/index.html?mode=random10">🎲 ランダム10問</a>
+              <a class="quick-chip" href="./card-quiz/index.html?step=quiz&type=A.学生">A.学生</a>
+              <a class="quick-chip" href="./card-quiz/index.html?step=quiz&type=B.教師">B.教師</a>
+              <a class="quick-chip" href="./card-quiz/index.html?step=quiz&type=C.ヴァンパイア">C.ヴァンパイア</a>
+              <a class="quick-chip" href="./card-quiz/index.html?step=quiz&type=D.持ち物">D.持ち物</a>
+              <a class="quick-chip" href="./card-quiz/index.html?step=quiz&type=E.環境">E.環境</a>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0;">
+      <strong>MANALAB</strong> — BoSC 参考文献 ／ データベース工学クエスト ／ データマイニング問題集 ／ 音響工学応用 ／ 物理の世界と先端技術 ／ カード名当てクイズ
+      <span style="margin-left:8px;opacity:0.75;">| <a href="javascript:void(0)" onclick="ManalabSuite.openWhatsNew()" style="text-decoration:underline;color:#93C5FD;">アップデート情報</a></span>
+    </p>
+  </footer>
+
+  <!-- ポータル汎用モーダル（アナリティクス / ノート / 試験日 / 目標 / バックアップ） -->
+  <div id="portalModalBackdrop" class="mls-modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closePortalModal()">
+    <div class="mls-modal">
+      <div class="mls-modal-head">
+        <div>
+          <h2 id="portalModalTitle" class="mls-modal-title"></h2>
+          <p id="portalModalSub" class="mls-modal-sub"></p>
+        </div>
+        <button type="button" class="mls-close-btn" onclick="closePortalModal()" aria-label="閉じる">✕</button>
+      </div>
+      <div id="portalModalBody" class="mls-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./manalab-core.js"></script>
+  <script src="./manalab-changelog.js"></script>
+  <script src="./manalab-suite.js"></script>
+  <script>
+    /* =====================================================================
+       1. タイトル検索機能 ＆ ショートカット一括開閉
+       ===================================================================== */
+    const titleSearchInput = document.getElementById("titleSearchInput");
+    const titleSearchClear = document.getElementById("titleSearchClear");
+    const searchCountMeta = document.getElementById("searchCountMeta");
+    const emptySearchState = document.getElementById("emptySearchState");
+    const emptySearchDesc = document.getElementById("emptySearchDesc");
+    const emptyResetBtn = document.getElementById("emptyResetBtn");
+
+    function normalizeForSearch(str) {
+      return (str || "").normalize("NFKC").toLowerCase();
+    }
+
+    function filterContentsByTitle() {
+      const rawQuery = titleSearchInput.value.trim();
+      const terms = normalizeForSearch(rawQuery).split(/\s+/).filter(Boolean);
+      titleSearchClear.classList.toggle("visible", rawQuery.length > 0);
+
+      const cards = Array.from(document.querySelectorAll("#portalGrid .site-card"));
+      const total = cards.length;
+      const heroCountEl = document.getElementById("heroContentCount");
+      if (heroCountEl) heroCountEl.textContent = String(total);
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const titleEl = card.querySelector(".banner-title");
+        const subEl = card.querySelector(".banner-sub");
+        const searchableTitle = normalizeForSearch(
+          [
+            card.dataset.title || "",
+            titleEl ? titleEl.textContent : "",
+            subEl ? subEl.textContent : ""
+          ].join(" ")
+        );
+
+        const isMatch = terms.length === 0 || terms.every((t) => searchableTitle.includes(t));
+        card.classList.toggle("hidden-by-search", !isMatch);
+        if (isMatch) visibleCount++;
+      });
+
+      if (terms.length === 0) {
+        searchCountMeta.innerHTML = `全 <strong>${total}</strong> 件を表示中`;
+      } else {
+        searchCountMeta.innerHTML = `検索結果：<strong>${visibleCount}</strong> / ${total} 件`;
+      }
+
+      const isEmpty = visibleCount === 0 && terms.length > 0;
+      emptySearchState.classList.toggle("visible", isEmpty);
+      if (isEmpty) {
+        emptySearchDesc.textContent = `「${rawQuery}」に一致するタイトルはありませんでした。別のキーワードをお試しください。`;
+      }
+    }
+
+    function resetTitleSearch() {
+      titleSearchInput.value = "";
+      filterContentsByTitle();
+      titleSearchInput.focus();
+    }
+
+    let allExpanded = false;
+    function toggleAllShortcuts() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll("details.card-shortcuts").forEach((d) => {
+        d.open = allExpanded;
+      });
+      document.getElementById("btnToggleAllDetails").textContent = allExpanded
+        ? "ショートカット一括収納 ▴"
+        : "ショートカット一括展開 ▾";
+    }
+
+    titleSearchInput.addEventListener("input", filterContentsByTitle);
+    titleSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && titleSearchInput.value !== "") {
+        resetTitleSearch();
+      }
+    });
+    titleSearchClear.addEventListener("click", resetTitleSearch);
+    emptyResetBtn.addEventListener("click", resetTitleSearch);
+
+    /* =====================================================================
+       2. localStorage から全5コンテンツの学習進捗を読み取ってリアルタイム表示
+       ===================================================================== */
+    const BOSC_STORAGE_KEY = "bosc_portal_qa_checked_v2";
+    const DB_STORAGE_KEY = "db_rpg_quest_save_v1";
+    const DM_STORAGE_KEY = "dm_quiz_progress_v1";
+    const AC_STORAGE_KEY = "acoustics_exam_progress_v1";
+    const PH_STORAGE_KEY = "physics_10_11_progress_v1";
+    const CQ_STORAGE_KEY = "card_quiz_progress_v1";
+    const MAIN_DUNGEON_IDS = ["normalization", "views", "er-diagram", "higher-nf", "transactions", "final-castle"];
+
+    function refreshStats() {
+      // 1. BoSC
+      let boscDone = 0;
+      try {
+        const raw = localStorage.getItem(BOSC_STORAGE_KEY);
+        if (raw) boscDone = Object.values(JSON.parse(raw)).filter(Boolean).length;
+      } catch (e) {}
+      const boscPct = Math.min(100, Math.round((boscDone / 14) * 100));
+      document.getElementById("miniBosc").textContent = `${boscDone}/14`;
+      document.getElementById("cardBoscStat").textContent = `${boscDone} / 14 (${boscPct}%)`;
+      document.getElementById("cardBoscBar").style.width = `${boscPct}%`;
+
+      // 2. DB工学問題集
+      let dbSave = null;
+      try {
+        const raw = localStorage.getItem(DB_STORAGE_KEY);
+        if (raw) dbSave = JSON.parse(raw);
+      } catch (e) {}
+      const dbSolved = Array.isArray(dbSave?.solvedQuestionIds) ? dbSave.solvedQuestionIds.length : 0;
+      const dbLevel = typeof dbSave?.level === "number" ? dbSave.level : 1;
+      const dbRecords = dbSave?.dungeonRecords || {};
+      const dbCleared = MAIN_DUNGEON_IDS.filter((id) => dbRecords[id]?.cleared).length;
+      const dbPct = Math.min(100, Math.round((dbSolved / 45) * 100));
+      document.getElementById("miniDb").textContent = `${dbSolved}/45`;
+      document.getElementById("cardDbHero").textContent = `Lv.${dbLevel} ・クリア ${dbCleared}/6`;
+      document.getElementById("cardDbStat").textContent = `${dbSolved} / 45 (${dbPct}%)`;
+      document.getElementById("cardDbBar").style.width = `${dbPct}%`;
+
+      document.querySelectorAll("#dungeonChipList .dungeon-chip").forEach((chip) => {
+        const isCleared = !!dbRecords[chip.dataset.dungeon]?.cleared;
+        chip.classList.toggle("cleared", isCleared);
+        const existingCheck = chip.querySelector(".clear-mark");
+        if (isCleared && !existingCheck) {
+          const mark = document.createElement("span");
+          mark.className = "clear-mark";
+          mark.textContent = "✓";
+          mark.style.fontWeight = "800";
+          chip.appendChild(mark);
+        } else if (!isCleared && existingCheck) {
+          existingCheck.remove();
+        }
+      });
+
+      // 3. データマイニング
+      let dmSave = null;
+      try {
+        const raw = localStorage.getItem(DM_STORAGE_KEY);
+        if (raw) dmSave = JSON.parse(raw);
+      } catch (e) {}
+      const dmSolved = Array.isArray(dmSave?.solvedIds) ? dmSave.solvedIds.length : 0;
+      const dmWeak = Array.isArray(dmSave?.weakIds) ? dmSave.weakIds.length : 0;
+      const dmAns = typeof dmSave?.totalAnswered === "number" ? dmSave.totalAnswered : 0;
+      const dmCor = typeof dmSave?.totalCorrect === "number" ? dmSave.totalCorrect : 0;
+      const dmAcc = dmAns > 0 ? Math.round((dmCor / dmAns) * 100) : null;
+      const dmPct = Math.min(100, Math.round((dmSolved / 55) * 100));
+      document.getElementById("miniDm").textContent = `${dmSolved}/55`;
+      document.getElementById("cardDmSub").textContent = `正答率 ${dmAcc !== null ? `${dmAcc}%` : "--%"} ・弱点 ${dmWeak}問`;
+      document.getElementById("cardDmStat").textContent = `${dmSolved} / 55 (${dmPct}%)`;
+      document.getElementById("cardDmBar").style.width = `${dmPct}%`;
+
+      // 4. 音響工学応用
+      let acSave = null;
+      try {
+        const raw = localStorage.getItem(AC_STORAGE_KEY);
+        if (raw) acSave = JSON.parse(raw);
+      } catch (e) {}
+      const acSolved = Array.isArray(acSave?.solvedIds) ? acSave.solvedIds.length : 0;
+      const acWeak = Array.isArray(acSave?.weakIds) ? acSave.weakIds.length : 0;
+      const acEssay = acSave?.essayChecks ? Object.values(acSave.essayChecks).filter(Boolean).length : 0;
+      const acPct = Math.min(100, Math.round((acSolved / 42) * 100));
+      document.getElementById("miniAc").textContent = `${acSolved}/42`;
+      document.getElementById("cardAcSub").textContent = `記述ポイント ${acEssay}/7 ・弱点 ${acWeak}問`;
+      document.getElementById("cardAcStat").textContent = `${acSolved} / 42 (${acPct}%)`;
+      document.getElementById("cardAcBar").style.width = `${acPct}%`;
+
+      // 5. 物理の世界と先端技術（基本11 + 追加13 + 記述6 + 計算4択6 + EX予想10 = 46）
+      let phSave = null;
+      try {
+        const raw = localStorage.getItem(PH_STORAGE_KEY);
+        if (raw) phSave = JSON.parse(raw);
+      } catch (e) {}
+      const phMain = typeof phSave?.mainBest === "number" ? phSave.mainBest : null;
+      const phExtra = typeof phSave?.extraBest === "number" ? phSave.extraBest : null;
+      const phMc = Array.isArray(phSave?.mcSolved) ? phSave.mcSolved.length : 0;
+      const phExSolved = Array.isArray(phSave?.extraSolved) ? phSave.extraSolved.length : 0;
+      const phEssay = Array.isArray(phSave?.essaysCompleted) ? phSave.essaysCompleted.length : 0;
+      const phDone = (phMain || 0) + (phExtra || 0) + phMc + phExSolved + phEssay;
+      const phTotal = 46;
+      const phPct = Math.min(100, Math.round((phDone / phTotal) * 100));
+      document.getElementById("miniPh").textContent = `${phDone}/${phTotal}`;
+      document.getElementById("cardPhSub").textContent =
+        `大問1 ${phMain !== null ? `${phMain}/11` : "未採点"} ・記述 ${phEssay}/6`;
+      document.getElementById("cardPhStat").textContent = `${phDone} / ${phTotal} (${phPct}%)`;
+      document.getElementById("cardPhBar").style.width = `${phPct}%`;
+
+      // 6. カード名当てクイズ
+      let cqSave = null;
+      try {
+        const raw = localStorage.getItem(CQ_STORAGE_KEY);
+        if (raw) cqSave = JSON.parse(raw);
+      } catch (e) {}
+      const cqCurated = Array.isArray(cqSave?.solvedCurated) ? cqSave.solvedCurated.length : 0;
+      const cqAll = Array.isArray(cqSave?.solvedAll) ? cqSave.solvedAll.length : 0;
+      const cqWeak = Array.isArray(cqSave?.weakNames) ? cqSave.weakNames.length : 0;
+      const cqPct = Math.min(100, Math.round((cqCurated / 50) * 100));
+      document.getElementById("miniCard").textContent = `${cqCurated}/50`;
+      document.getElementById("cardCqSub").textContent = `全カード ${cqAll}/341 ・弱点 ${cqWeak}枚`;
+      document.getElementById("cardCqStat").textContent = `${cqCurated} / 50 (${cqPct}%)`;
+      document.getElementById("cardCqBar").style.width = `${cqPct}%`;
+
+      refreshCommandCenter();
+    }
+
+    /* =====================================================================
+       3. 学習コマンドセンター ＆ アナリティクス／ノート／試験日／バックアップ
+       ===================================================================== */
+    function escapePortalHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchCcTab(tab) {
+      ["heatmap", "radar", "exam"].forEach((t) => {
+        const panel = document.getElementById("ccPanel" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (panel) panel.style.display = t === tab ? "block" : "none";
+      });
+      document.querySelectorAll("[data-cc-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-cc-tab") === tab);
+      });
+    }
+
+    function buildRadarSvg(overview, size) {
+      const S = size || 170;
+      const cx = S / 2;
+      const cy = S / 2;
+      const rMax = S * 0.34;
+      const n = overview.length;
+      const pt = (idx, ratio) => {
+        const ang = -Math.PI / 2 + (idx * Math.PI * 2) / n;
+        return [cx + Math.cos(ang) * rMax * ratio, cy + Math.sin(ang) * rMax * ratio];
+      };
+      const rings = [0.25, 0.5, 0.75, 1.0].map((rv) => {
+        const coords = overview.map((_, i) => pt(i, rv).map((v) => v.toFixed(1)).join(",")).join(" ");
+        return `<polygon points="${coords}" fill="none" stroke="var(--border-strong)" stroke-width="0.9" stroke-dasharray="${rv < 1 ? "2,2" : ""}"/>`;
+      }).join("");
+      const axes = overview.map((sub, i) => {
+        const [x2, y2] = pt(i, 1);
+        const [lx, ly] = pt(i, 1.24);
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--border-color)" stroke-width="1"/>
+          <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--text-secondary)">${escapePortalHtml(sub.short)}</text>
+        `;
+      }).join("");
+      const dataCoords = overview.map((sub, i) => {
+        const val = Math.max(0.06, (sub.pct || 0) / 100);
+        return pt(i, val).map((v) => v.toFixed(1)).join(",");
+      }).join(" ");
+      const dots = overview.map((sub, i) => {
+        const [dx, dy] = pt(i, Math.max(0.06, (sub.pct || 0) / 100));
+        return `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.2" fill="${sub.color}" stroke="#FFFFFF" stroke-width="1.2"><title>${escapePortalHtml(sub.name)}: ${sub.pct}%</title></circle>`;
+      }).join("");
+
+      return `
+        <svg width="${S}" height="${S - 18}" viewBox="0 8 ${S} ${S - 16}" role="img" aria-label="6科目習得バランスレーダー">
+          ${rings}
+          ${axes}
+          <polygon points="${dataCoords}" fill="rgba(37, 99, 235, 0.22)" stroke="#2563EB" stroke-width="2"/>
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function refreshCommandCenter() {
+      if (!window.ManalabCore) return;
+      const core = window.ManalabCore;
+      const streak = core.getStreakInfo();
+      const dueAll = core.getDueItems();
+      const overview = core.getSubjectOverview();
+      const notes = core.getAllNotes();
+      const bookmarks = core.getBookmarks();
+
+      // Version label
+      if (window.ManalabChangelog) {
+        const verEl = document.getElementById("ccVersionLabel");
+        if (verEl) verEl.textContent = "v" + window.ManalabChangelog.getLatestVersion();
+      }
+
+      // 1. Streak & Daily Goal Ring
+      const qPct = Math.min(100, Math.round((streak.todayAnswered / Math.max(1, streak.dailyQuestionGoal)) * 100));
+      const circum = 201.06;
+      const arc = document.getElementById("ccGoalRingArc");
+      if (arc) {
+        arc.style.strokeDashoffset = String((circum * (1 - qPct / 100)).toFixed(2));
+        arc.style.stroke = qPct >= 100 ? "#059669" : "#2563EB";
+      }
+      document.getElementById("ccGoalPct").textContent = `${qPct}%`;
+      document.getElementById("ccStreakDays").textContent = String(streak.current);
+      document.getElementById("ccBestStreak").textContent = String(streak.longest);
+      document.getElementById("ccTodayQ").textContent = `${streak.todayAnswered} / ${streak.dailyQuestionGoal} 問`;
+      document.getElementById("ccTodayMin").textContent = `${streak.todayMinutes} / ${streak.dailyMinuteGoal} 分`;
+      document.getElementById("ccTotalDays").textContent = String(streak.totalDaysStudied);
+      document.getElementById("ccTotalAns").textContent = String(streak.totalAnsweredAllTime);
+
+      // 2. SRS Due Queue
+      const dueBig = document.getElementById("ccSrsDueBig");
+      dueBig.textContent = String(dueAll.length);
+      dueBig.classList.toggle("urgent", dueAll.length > 0);
+
+      const meta = core.getMetacognitionStats();
+      const metaHint = document.getElementById("ccSrsMetaHint");
+      const alerts = [];
+      if (meta.overconfidentErrors.length > 0) alerts.push(`🚨 思い込み誤答 ${meta.overconfidentErrors.length}`);
+      if (meta.luckyGuesses.length > 0) alerts.push(`⚡ まぐれ正解 ${meta.luckyGuesses.length}`);
+      metaHint.textContent = alerts.join(" ・ ");
+
+      const jumpWrap = document.getElementById("ccSrsJumpChips");
+      const subDueList = overview.filter((s) => s.due > 0 || s.weak > 0);
+      if (subDueList.length > 0) {
+        jumpWrap.innerHTML = subDueList.map((s) => {
+          const cnt = s.due > 0 ? s.due : s.weak;
+          const label = s.due > 0 ? `SRS ${cnt}問` : `弱点 ${cnt}問`;
+          return `<a class="srs-jump-chip" href="./${escapePortalHtml(s.srsHref)}"><span style="width:7px;height:7px;border-radius:50%;background:${s.color};"></span>${escapePortalHtml(s.short)} ${label} →</a>`;
+        }).join("");
+        document.getElementById("ccSrsSubNote").textContent = "忘却曲線 R(t) が低下した問題・誤答問題を優先順に自動抽出しています。";
+      } else {
+        jumpWrap.innerHTML = `
+          <a class="srs-jump-chip" href="./dm-quiz/index.html?mode=mock">📊 DM模試10問 →</a>
+          <a class="srs-jump-chip" href="./acoustics-exam/index.html?tab=quiz">🎵 音響問題集 →</a>
+          <a class="srs-jump-chip" href="./db-quest/index.html?from=portal">⚔ DBクエスト →</a>
+        `;
+        document.getElementById("ccSrsSubNote").textContent = "期限切れの復習はありません！新しい問題を解くとSRS記憶管理が自動開始します。";
+      }
+
+      // 3. Heatmap (84 days)
+      const hm = core.getHeatmapDays(84);
+      document.getElementById("ccHeatmapGrid").innerHTML = hm.map((d) =>
+        `<span class="hm-cell" data-lv="${d.level}" title="${d.dateKey}：演習 ${d.answered}問 / 集中 ${d.focusMinutes}分"></span>`
+      ).join("");
+
+      // 4. Mini Radar
+      document.getElementById("ccRadarSvgWrap").innerHTML = buildRadarSvg(overview, 146);
+
+      // 5. Mini Exam Countdown
+      const examListEl = document.getElementById("ccExamMiniList");
+      const todayMs = new Date().setHours(0, 0, 0, 0);
+      const activeExams = overview.filter((s) => s.exam && s.exam.date).sort((a, b) => a.exam.date.localeCompare(b.exam.date));
+      if (activeExams.length === 0) {
+        examListEl.innerHTML = `<div style="font-size:0.75rem;color:var(--text-muted);padding:6px 2px;">試験日を設定すると、残り日数と1日あたりの推奨演習数を自動計算します。</div>`;
+      } else {
+        examListEl.innerHTML = activeExams.map((s) => {
+          const [y, m, d] = s.exam.date.split("-").map(Number);
+          const diffDays = Math.ceil((new Date(y, m - 1, d).getTime() - todayMs) / (24 * 60 * 60 * 1000));
+          const remaining = Math.max(0, s.total - s.done) + s.due;
+          const pace = diffDays > 0 ? Math.max(1, Math.ceil(remaining / diffDays)) : remaining;
+          const badgeTxt = diffDays > 0 ? `あと${diffDays}日` : diffDays === 0 ? "本日！" : "終了";
+          return `
+            <div class="exam-row">
+              <span><strong>${escapePortalHtml(s.short)}</strong> (${escapePortalHtml(s.exam.date)})</span>
+              <span style="font-family:var(--font-mono);font-weight:800;color:${diffDays <= 5 ? "#DC2626" : "var(--blue-accent)"};">${badgeTxt} ・ 目安 ${pace}問/日</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Note + Bookmark badge
+      document.getElementById("ccNoteCountBadge").textContent = `(${notes.length + bookmarks.length})`;
+
+      // 各科目カードのバナーにライブSRS復習バッジを動的表示
+      const cardKeys = ["bosc", "db", "dm", "ac", "ph", "card"];
+      const cards = document.querySelectorAll("#portalGrid .site-card");
+      cards.forEach((card, idx) => {
+        const subId = cardKeys[idx];
+        const info = overview.find((o) => o.id === subId);
+        const badgesWrap = card.querySelector(".banner-badges");
+        if (!badgesWrap || !info) return;
+        let pill = badgesWrap.querySelector(".card-srs-pill");
+        if (!pill) {
+          pill = document.createElement("span");
+          pill.className = "card-srs-pill";
+          badgesWrap.appendChild(pill);
+        }
+        if (info.due > 0) {
+          pill.textContent = `⏰ SRS ${info.due}問`;
+          pill.classList.add("visible");
+        } else {
+          pill.classList.remove("visible");
+        }
+      });
+    }
+
+    function openPortalModal(title, subtitle, bodyHtml) {
+      document.getElementById("portalModalTitle").textContent = title;
+      document.getElementById("portalModalSub").textContent = subtitle || "";
+      document.getElementById("portalModalBody").innerHTML = bodyHtml;
+      document.getElementById("portalModalBackdrop").classList.add("open");
+    }
+
+    function closePortalModal() {
+      document.getElementById("portalModalBackdrop").classList.remove("open");
+    }
+
+    function openAnalyticsModal() {
+      if (!window.ManalabCore) return;
+      const core = window.ManalabCore;
+      const overview = core.getSubjectOverview();
+      const meta = core.getMetacognitionStats();
+      const forecast = core.getUpcomingForecast(7);
+      const maxF = Math.max(1, ...forecast.map((f) => f.count));
+
+      const html = `
+        <div class="p-modal-grid">
+          <div class="p-stat-card" style="text-align:center;">
+            <div style="font-size:0.8rem;font-weight:800;margin-bottom:4px;">6科目 習得バランスレーダー</div>
+            ${buildRadarSvg(overview, 210)}
+          </div>
+          <div class="p-stat-card">
+            <div style="font-size:0.8rem;font-weight:800;margin-bottom:8px;">📅 今後7日間の復習予測（忘却曲線）</div>
+            <div style="display:flex;align-items:flex-end;gap:8px;height:130px;padding:12px 4px 4px;">
+              ${forecast.map((f) => {
+                const hPct = Math.round((f.count / maxF) * 100);
+                return `
+                  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;">
+                    <span style="font-family:var(--font-mono);font-size:0.72rem;font-weight:800;">${f.count}</span>
+                    <div style="width:100%;height:${Math.max(6, hPct * 0.8)}%;background:${f.label === "今日" ? "#2563EB" : "#93C5FD"};border-radius:5px 5px 2px 2px;"></div>
+                    <span style="font-size:0.68rem;color:var(--text-muted);">${escapePortalHtml(f.label)}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="p-stat-card" style="margin-bottom:14px;">
+          <div style="font-size:0.82rem;font-weight:800;margin-bottom:4px;">🧠 メタ認知・確信度キャリブレーション分析（累計 ${meta.total} 問）</div>
+          <p style="margin:0 0 6px;font-size:0.74rem;color:var(--text-muted);">普段はマーク不要でそのまま解答できます。「🤔 曖昧」「🎲 テキトウ・勘」で当たった問題を優先復習するのが最も効率的です。</p>
+          <table class="meta-matrix">
+            <thead>
+              <tr><th>解答マーク</th><th>✅ 正解</th><th>❌ 不正解</th><th>学習アクション</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>✅ 通常解答（未マーク）</strong></td>
+                <td style="color:#059669;font-weight:800;">${meta.highCorrect} 問（定着）</td>
+                <td style="color:#DC2626;font-weight:800;">${meta.highWrong} 問（要復習）</td>
+                <td style="text-align:left;font-size:0.73rem;">誤答は優先復習キューへ自動登録</td>
+              </tr>
+              <tr>
+                <td><strong>🤔 曖昧マーク</strong></td>
+                <td style="color:#2563EB;font-weight:800;">${meta.midCorrect} 問（曖昧正解）</td>
+                <td style="color:#D97706;font-weight:800;">${meta.midWrong} 問</td>
+                <td style="text-align:left;font-size:0.73rem;">正解でも翌日確認キューへ自動登録</td>
+              </tr>
+              <tr>
+                <td><strong>🎲 テキトウ・勘マーク</strong></td>
+                <td style="color:#D97706;font-weight:800;">${meta.lowCorrect} 問（まぐれ正解）</td>
+                <td style="color:#64748B;font-weight:800;">${meta.lowWrong} 問</td>
+                <td style="text-align:left;font-size:0.73rem;">正解でも12時間後に再確認キューへ登録</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-stat-card">
+          <div style="font-size:0.82rem;font-weight:800;margin-bottom:8px;">📚 科目別マスタリー ＆ ピンポイント出撃</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${overview.map((s) => `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:0.79rem;padding:7px 9px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--border-color);">
+                <div style="min-width:170px;">
+                  <strong style="color:${s.color};">●</strong> <strong>${escapePortalHtml(s.name)}</strong>
+                  <div style="font-size:0.71rem;color:var(--text-muted);">習得 ${s.done}/${s.total} (${s.pct}%) ${s.accuracy !== null ? `・正答率 ${s.accuracy}%` : ""} ${s.avgRetention !== null ? `・記憶保持 ${s.avgRetention}%` : ""}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  ${s.due > 0 ? `<a class="srs-jump-chip" href="./${escapePortalHtml(s.srsHref)}">⏰ SRS ${s.due}問</a>` : ""}
+                  <a class="cc-mini-btn" style="text-decoration:none;" href="./${escapePortalHtml(s.href)}">開く →</a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      openPortalModal("📊 弱点・理解度アナリティクス", "6科目全体の習得状況・忘却曲線予測・メタ認知分析", html);
+    }
+
+    function openNotebookModal() {
+      if (!window.ManalabCore) return;
+      const core = window.ManalabCore;
+      const notes = core.getAllNotes();
+      const bookmarks = core.getBookmarks();
+      const errMap = Object.fromEntries(core.ERROR_TYPES.map((e) => [e.id, e.label]));
+
+      const notesHtml = notes.length === 0
+        ? `<p style="font-size:0.82rem;color:var(--text-muted);">まだ振り返りメモがありません。各科目の演習解説画面から「メモ保存」するとここに自動集約されます。</p>`
+        : notes.map((n) => {
+            const sub = core.SUBJECT_META[n.subject];
+            return `
+              <div class="note-card-item" style="border-left-color:${sub ? sub.color : "#2563EB"};">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                  <span style="font-size:0.73rem;font-weight:800;color:${sub ? sub.color : "#2563EB"};">[${escapePortalHtml(sub ? sub.short : n.subject)}] ${escapePortalHtml(n.title)}</span>
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    ${n.errorType ? `<span style="font-size:0.68rem;padding:2px 6px;border-radius:999px;background:#FEF2F2;color:#B91C1C;font-weight:700;">🏷 ${escapePortalHtml(errMap[n.errorType] || n.errorType)}</span>` : ""}
+                    <span style="font-size:0.68rem;color:var(--text-muted);font-family:var(--font-mono);">${escapePortalHtml((n.updatedAt || "").slice(0, 10))}</span>
+                  </div>
+                </div>
+                <div style="font-size:0.82rem;white-space:pre-wrap;">${escapePortalHtml(n.text || "（誤答原因タグのみ記録）")}</div>
+              </div>
+            `;
+          }).join("");
+
+      const bmHtml = bookmarks.length === 0
+        ? `<p style="font-size:0.82rem;color:var(--text-muted);">付箋（★）を付けた問題はまだありません。</p>`
+        : bookmarks.map((b) => {
+            const sub = core.SUBJECT_META[b.subject];
+            return `
+              <div class="exam-row" style="margin-bottom:6px;">
+                <span>★ <strong>[${escapePortalHtml(sub ? sub.short : b.subject)}]</strong> ${escapePortalHtml(b.title)}</span>
+                <a class="cc-mini-btn" style="text-decoration:none;" href="./${escapePortalHtml(sub ? sub.href : "index.html")}">開く →</a>
+              </div>
+            `;
+          }).join("");
+
+      const html = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <span style="font-size:0.8rem;color:var(--text-muted);">メモ ${notes.length} 件 ・ 付箋 ${bookmarks.length} 件</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="util-pill-btn" onclick="exportNotebookMarkdown()">⬇ Markdown書き出し</button>
+            <a href="./review-studio.html#print" class="util-pill-btn highlight" style="text-decoration:none;">🖨 印刷まとめシートへ</a>
+          </div>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:0.88rem;">📝 振り返りメモ一覧</h3>
+        ${notesHtml}
+        <h3 style="margin:16px 0 8px;font-size:0.88rem;">★ 付箋（直前チェック問題）</h3>
+        ${bmHtml}
+      `;
+      openPortalModal("📝 マイ復習ノート ＆ 付箋", "全科目の振り返りメモ・誤答原因タグ・重要付箋を一元管理", html);
+    }
+
+    function exportNotebookMarkdown() {
+      if (!window.ManalabCore) return;
+      const core = window.ManalabCore;
+      const notes = core.getAllNotes();
+      const bookmarks = core.getBookmarks();
+      const errMap = Object.fromEntries(core.ERROR_TYPES.map((e) => [e.id, e.label]));
+      const lines = [
+        `# MANALAB マイ復習ノート (${core.toDateKey(new Date())})`,
+        "",
+        "## 📝 振り返りメモ",
+        ...notes.map((n) => {
+          const sub = core.SUBJECT_META[n.subject];
+          const tag = n.errorType ? ` [${errMap[n.errorType] || n.errorType}]` : "";
+          return `- **[${sub ? sub.short : n.subject}] ${n.title}**${tag}\n  ${n.text || ""}`;
+        }),
+        "",
+        "## ★ 付箋（直前チェック）",
+        ...bookmarks.map((b) => {
+          const sub = core.SUBJECT_META[b.subject];
+          return `- [${sub ? sub.short : b.subject}] ${b.title}`;
+        })
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `manalab-study-notes-${core.toDateKey(new Date())}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+      ManalabSuite.toast("⬇ 復習ノートをMarkdownで書き出しました", "success");
+    }
+
+    function openGoalSettingsModal() {
+      if (!window.ManalabCore) return;
+      const st = window.ManalabCore.getStreakInfo();
+      const html = `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <label style="font-size:0.84rem;font-weight:700;">
+            1日の目標演習問題数（問）
+            <input id="goalQInput" type="number" min="1" max="200" value="${st.dailyQuestionGoal}" class="search-input" style="margin-top:5px;padding-left:12px;" />
+          </label>
+          <label style="font-size:0.84rem;font-weight:700;">
+            1日の目標集中時間（分）
+            <input id="goalMInput" type="number" min="5" max="480" value="${st.dailyMinuteGoal}" class="search-input" style="margin-top:5px;padding-left:12px;" />
+          </label>
+          <button type="button" class="util-pill-btn highlight" style="justify-content:center;padding:10px;" onclick="saveGoalSettings()">目標を保存する</button>
+        </div>
+      `;
+      openPortalModal("🎯 日次学習目標の設定", "毎日の達成リングとストリークの基準をカスタマイズします", html);
+    }
+
+    function saveGoalSettings() {
+      const q = document.getElementById("goalQInput").value;
+      const m = document.getElementById("goalMInput").value;
+      window.ManalabCore.setGoals(q, m);
+      closePortalModal();
+      refreshCommandCenter();
+      ManalabSuite.toast("🎯 日次目標を更新しました！", "success");
+    }
+
+    function openExamPlannerModal() {
+      if (!window.ManalabCore) return;
+      const overview = window.ManalabCore.getSubjectOverview();
+      const html = `
+        <p style="margin:0 0 12px;font-size:0.8rem;color:var(--text-muted);">各科目の試験日・発表日を設定すると、未習得問題＋SRS復習キューから1日あたりの推奨演習ペースを自動算出します。</p>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
+          ${overview.map((s) => `
+            <div class="exam-row">
+              <div style="font-weight:800;"><span style="color:${s.color};">●</span> ${escapePortalHtml(s.name)}</div>
+              <input type="date" data-exam-sub="${s.id}" value="${escapePortalHtml(s.exam ? s.exam.date : "")}" style="padding:5px 8px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-surface);color:var(--text-primary);font-family:var(--font-mono);font-size:0.78rem;" />
+            </div>
+          `).join("")}
+        </div>
+        <button type="button" class="util-pill-btn highlight" style="width:100%;justify-content:center;padding:10px;" onclick="saveExamDates()">📅 試験スケジュールを保存</button>
+      `;
+      openPortalModal("📅 試験カウントダウン ＆ 推奨ペース設計", "本番日から逆算して毎日の演習目安を自動計算", html);
+    }
+
+    function saveExamDates() {
+      document.querySelectorAll("[data-exam-sub]").forEach((inp) => {
+        window.ManalabCore.setExamDate(inp.getAttribute("data-exam-sub"), inp.value);
+      });
+      closePortalModal();
+      switchCcTab("exam");
+      refreshCommandCenter();
+      ManalabSuite.toast("📅 試験日スケジュールを保存しました！", "success");
+    }
+
+    function openBackupModal() {
+      const html = `
+        <p style="margin:0 0 12px;font-size:0.82rem;color:var(--text-secondary);">全6科目の既存進捗データと、MANALAB v2のSRS履歴・ストリーク・振り返りメモ・付箋を1つのJSONファイルにバックアップ／復元できます。</p>
+        <div class="p-modal-grid">
+          <div class="p-stat-card">
+            <h3 style="margin:0 0 6px;font-size:0.88rem;">⬇ エクスポート（保存）</h3>
+            <p style="margin:0 0 10px;font-size:0.76rem;color:var(--text-muted);">現在の全学習データをJSONファイルとしてダウンロードします。</p>
+            <button type="button" class="util-pill-btn highlight" style="width:100%;justify-content:center;" onclick="downloadBackupFile()">JSONファイルをダウンロード</button>
+          </div>
+          <div class="p-stat-card">
+            <h3 style="margin:0 0 6px;font-size:0.88rem;">⬆ インポート（復元）</h3>
+            <p style="margin:0 0 10px;font-size:0.76rem;color:var(--text-muted);">以前保存したMANALABバックアップJSONを読み込んで復元します。</p>
+            <input id="backupFileInput" type="file" accept="application/json,.json" style="font-size:0.76rem;width:100%;margin-bottom:8px;" />
+            <button type="button" class="util-pill-btn" style="width:100%;justify-content:center;" onclick="importBackupFile()">選択したファイルから復元</button>
+          </div>
+        </div>
+        <div class="p-stat-card" style="border-left:4px solid #059669;">
+          <h3 style="margin:0 0 6px;font-size:0.88rem;">🐙 GitHub クラウド自動同期（Mac ⇔ スマホ）</h3>
+          <p style="margin:0 0 10px;font-size:0.76rem;color:var(--text-muted);">JSONファイルを手動で受け渡ししなくても、GitHub Secret Gist 経由でPCとスマホの学習データを差分マージ同期できます。</p>
+          <button type="button" class="util-pill-btn highlight" style="width:100%;justify-content:center;background:linear-gradient(135deg,#065F46,#059669);" onclick="closePortalModal();ManalabSuite.openGitHubSync();">🐙 GitHub 連携・クラウド同期を開く →</button>
+        </div>
+      `;
+      openPortalModal("💾 学習データのバックアップ ＆ 復元", "全6科目の進捗＋SRS・メモ・履歴を丸ごと保護", html);
+    }
+
+    function downloadBackupFile() {
+      const json = window.ManalabCore.exportBackupJson();
+      const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `manalab-backup-${window.ManalabCore.toDateKey(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      ManalabSuite.toast("💾 バックアップJSONをダウンロードしました", "success");
+    }
+
+    function importBackupFile() {
+      const inp = document.getElementById("backupFileInput");
+      const file = inp && inp.files && inp.files[0];
+      if (!file) {
+        ManalabSuite.toast("復元するJSONファイルを選択してください", "warn");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          window.ManalabCore.importBackupJson(String(reader.result || ""));
+          closePortalModal();
+          refreshStats();
+          ManalabSuite.toast("✅ 学習データを復元しました！", "success");
+        } catch (err) {
+          ManalabSuite.toast("復元失敗: " + (err && err.message ? err.message : "不正なファイル"), "warn");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePortalModal();
+    });
+
+    filterContentsByTitle();
+    refreshStats();
+    window.addEventListener("pageshow", refreshStats);
+    window.addEventListener("storage", refreshStats);
+    window.addEventListener("manalab:updated", refreshCommandCenter);
+  </script>
+</body>
+</html>

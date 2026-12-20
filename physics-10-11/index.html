@@ -1,0 +1,4182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#0A1E3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MANALAB" />
+  <link rel="apple-touch-icon" href="../favicon.png" />
+  <title>物理の世界と先端技術 第10回〜第12回 試験予想問題 | MANALAB</title>
+  <style>
+    /* =====================================================================
+       0. MANALAB 共通トップナビゲーション
+       ===================================================================== */
+    .hub-topbar {
+      background-color: #0A1E3D;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .hub-topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .hub-brand:hover {
+      color: #FDBA74;
+      text-decoration: none;
+    }
+
+    .hub-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hub-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #CBD5E1;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .hub-nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .hub-nav-link.active {
+      background-color: rgba(234, 88, 12, 0.45);
+      border: 1px solid rgba(253, 186, 116, 0.7);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       1. デザインシステム（クォンタム・バーントオレンジ＆クリーンライト基調）
+       ===================================================================== */
+    :root {
+      --bg-page: #FAF7F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F5EFEA;
+      --accent-dark: #7C2D12;
+      --accent-main: #9A3412;
+      --accent-bright: #EA580C;
+      --accent-soft: #FFF7ED;
+      --accent-border: #FED7AA;
+      --blue-accent: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --amber-accent: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --red-accent: #DC2626;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --green-accent: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #E7DDD5;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 2px 6px rgba(124, 45, 18, 0.05);
+      --shadow-md: 0 8px 22px rgba(124, 45, 18, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, select, textarea {
+      font-family: var(--font-sans);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       2. ヘッダー & セクションジャンプリンク
+       ===================================================================== */
+    .site-header {
+      background: linear-gradient(135deg, #431407 0%, var(--accent-main) 55%, var(--accent-bright) 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid #FDBA74;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(253, 186, 116, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: #FFEDD5;
+    }
+
+    .header-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFF7ED;
+    }
+
+    /* 2ステップ切替バー（STEP1 インプット講義 ⇔ STEP2 予想問題演習） */
+    .step-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-tab {
+      border: 1.8px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .step-tab:hover {
+      border-color: var(--accent-bright);
+      color: var(--accent-main);
+      background: var(--accent-soft);
+    }
+
+    .step-tab.active {
+      background: linear-gradient(135deg, var(--accent-main), var(--accent-bright));
+      border-color: var(--accent-main);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    .step-tab.active .step-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .step-arrow {
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    /* クイックナビバー */
+    .sub-nav {
+      background: #FFFBF7;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sub-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 9px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jump-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-main);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.15s;
+    }
+
+    .jump-link:hover {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+      color: #FFFFFF;
+    }
+
+    .overall-status {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* インプット講義用コンポーネント */
+    .lecture-banner {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lecture-banner h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .lecture-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .redsheet-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.8px solid #DC2626;
+      background: #FFFFFF;
+      color: #B91C1C;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .redsheet-btn.active {
+      background: #DC2626;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    }
+
+    .lecture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .lecture-topic {
+      background: #FCFBF9;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lecture-topic.full {
+      grid-column: 1 / -1;
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    .topic-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .topic-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-main);
+      white-space: nowrap;
+    }
+
+    .topic-body {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.82;
+    }
+
+    .topic-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .svg-figure {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .svg-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 赤シート重要語句マーク */
+    .key-term {
+      font-weight: 800;
+      color: #B91C1C;
+      background: #FEF2F2;
+      border-bottom: 2px solid #FCA5A5;
+      padding: 1px 5px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    body.redsheet-on .key-term {
+      background: #DC2626;
+      color: transparent;
+      border-bottom-color: #991B1B;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body.redsheet-on .key-term.revealed {
+      background: #ECFDF5;
+      color: #065F46;
+      border-bottom-color: #10B981;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: #FFFFFF;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .mini-table th {
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .mini-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .lecture-cta-box {
+      background: linear-gradient(135deg, #0F2C59 0%, #1E40AF 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-cta-box h3 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .lecture-cta-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #DBEAFE;
+    }
+
+    /* =====================================================================
+       ご褒美シネマティック・エフェクトムービー（Canvas 60fps + Web Audio）
+       ===================================================================== */
+    .reward-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #030612;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .reward-overlay.active {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .reward-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 映画風シネマスコープ上下黒帯 */
+    .cinema-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 0;
+      background: #000000;
+      z-index: 2;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cinema-bar.top { top: 0; }
+    .cinema-bar.bottom { bottom: 0; }
+    .reward-overlay.active .cinema-bar {
+      height: 52px;
+    }
+
+    .reward-stage {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 24px;
+      max-width: 760px;
+      pointer-events: none;
+    }
+
+    .reward-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: #38BDF8;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reward-title {
+      margin: 12px 0 10px;
+      font-size: clamp(1.9rem, 5.2vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #FDE68A 0%, #FB923C 35%, #38BDF8 70%, #C4B5FD 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 26px rgba(251, 146, 60, 0.72));
+      opacity: 0;
+      transform: scale(1.22);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reward-sub {
+      margin: 0 auto 18px;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      font-weight: 700;
+      color: #F8FAFC;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.55s ease 0.15s;
+    }
+
+    .reward-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.55s ease 0.3s;
+    }
+
+    .reward-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(253, 186, 116, 0.75);
+      color: #FEF3C7;
+      box-shadow: 0 0 16px rgba(251, 146, 60, 0.35);
+    }
+
+    .reward-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.5s ease 0.45s;
+      pointer-events: none;
+    }
+
+    .reward-overlay.active.revealed .reward-actions {
+      pointer-events: auto;
+    }
+
+    .reward-overlay.revealed .reward-kicker,
+    .reward-overlay.revealed .reward-title,
+    .reward-overlay.revealed .reward-sub,
+    .reward-overlay.revealed .reward-badges,
+    .reward-overlay.revealed .reward-actions {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .reward-go-btn {
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 2px solid #FDE68A;
+      background: linear-gradient(135deg, #EA580C 0%, #F59E0B 50%, #38BDF8 100%);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(251, 146, 60, 0.65);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .reward-go-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.85);
+    }
+
+    .reward-ghost-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+      color: #E2E8F0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reward-ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .reward-controls-top {
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reward-mini-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(15, 23, 42, 0.72);
+      color: #E2E8F0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reward-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .reward-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: 52px;
+      height: 3px;
+      width: 0%;
+      z-index: 4;
+      background: linear-gradient(90deg, #38BDF8, #F59E0B, #EC4899);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+    }
+
+    @media (max-width: 820px) {
+      .lecture-grid {
+        grid-template-columns: 1fr;
+      }
+      .reward-overlay.active .cinema-bar {
+        height: 34px;
+      }
+      .reward-progress-bar {
+        bottom: 34px;
+      }
+    }
+
+    /* =====================================================================
+       3. メインコンテナ & 汎用カード
+       ===================================================================== */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 26px auto 64px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-bright);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+      scroll-margin-top: 64px;
+    }
+
+    .section-card.secondary {
+      border-top-color: #2563EB;
+    }
+
+    .section-card.quantum {
+      border-top-color: #7C3AED;
+    }
+
+    .section-card.bonus {
+      border-top-color: #0D9488;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-main);
+      margin-bottom: 5px;
+    }
+
+    .section-card.secondary .section-kicker {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: #1D4ED8;
+    }
+
+    .section-card.quantum .section-kicker {
+      background: #F5F3FF;
+      border-color: #DDD6FE;
+      color: #6D28D9;
+    }
+
+    .section-card.bonus .section-kicker {
+      background: #F0FDFA;
+      border-color: #99F6E4;
+      color: #0F766E;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--accent-dark);
+      border: 1px solid var(--border-color);
+    }
+
+    .score-pill.perfect {
+      background: var(--green-soft);
+      color: #065F46;
+      border-color: var(--green-border);
+    }
+
+    .score-pill.graded {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-color: var(--accent-border);
+    }
+
+    /* ボタン */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-main), var(--accent-bright));
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #1E40AF, #2563EB);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-blue:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* =====================================================================
+       4. 大問1：インライン穴埋め選択UI & 採点・誤答解説
+       ===================================================================== */
+    .sub-problem {
+      background: #FCFBF9;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .sub-problem-title {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-problem-title .badge {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-main);
+    }
+
+    .cloze-paragraph {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 2.35;
+      color: var(--text-primary);
+    }
+
+    .blank-wrap {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      vertical-align: baseline;
+      margin: 0 3px;
+    }
+
+    .blank-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-main);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      width: 22px;
+      height: 22px;
+      line-height: 1;
+    }
+
+    .blank-select {
+      appearance: auto;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1.8px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    .blank-select:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    }
+
+    .blank-select.is-correct {
+      border-color: var(--green-accent);
+      background: var(--green-soft);
+      color: #064E3B;
+    }
+
+    .blank-select.is-wrong {
+      border-color: var(--red-accent);
+      background: var(--red-soft);
+      color: #7F1D1D;
+    }
+
+    .blank-answer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    .blank-answer-tag.ok {
+      background: var(--green-soft);
+      color: #047857;
+      border: 1px solid var(--green-border);
+    }
+
+    .blank-answer-tag.ng {
+      background: var(--red-soft);
+      color: #B91C1C;
+      border: 1px solid var(--red-border);
+    }
+
+    /* 採点結果ボックス */
+    .grade-summary {
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      border: 2px solid var(--accent-border);
+      background: #FFFBF7;
+    }
+
+    .grade-summary.perfect {
+      border-color: var(--green-accent);
+      background: #F6FEF9;
+    }
+
+    .grade-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .grade-score-big {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .grade-summary.perfect .grade-score-big {
+      color: #047857;
+    }
+
+    .wrong-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .wrong-detail-item {
+      background: #FFFFFF;
+      border: 1px solid var(--red-border);
+      border-left: 4px solid var(--red-accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .wrong-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 5px;
+      font-weight: 800;
+    }
+
+    .tag-yours {
+      background: var(--red-soft);
+      color: #991B1B;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
+
+    .tag-correct {
+      background: var(--green-soft);
+      color: #065F46;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
+
+    .wrong-why {
+      color: #9A3412;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin: 6px 0;
+      font-size: 0.85rem;
+    }
+
+    .tip-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber-accent);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 0.88rem;
+      color: #78350F;
+      line-height: 1.72;
+    }
+
+    .tip-box strong {
+      color: #92400E;
+    }
+
+    /* =====================================================================
+       5. 大問2：記述問題（タブ選択・リアルタイム指定語句チェック・並列比較）
+       ===================================================================== */
+    .essay-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .essay-tab-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .essay-tab-btn:hover {
+      border-color: #60A5FA;
+      background: var(--blue-soft);
+    }
+
+    .essay-tab-btn.active {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.14);
+    }
+
+    .essay-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #1D4ED8;
+      font-family: var(--font-mono);
+    }
+
+    .essay-tab-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .essay-prompt-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid #2563EB;
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+
+    .essay-prompt-text {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .keyword-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kw-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: #64748B;
+      border: 1.5px solid #CBD5E1;
+      transition: all 0.18s ease;
+    }
+
+    .kw-badge.used {
+      background: var(--green-soft);
+      color: #047857;
+      border-color: var(--green-accent);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.16);
+    }
+
+    .kw-status-text {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .kw-status-text.all-ok {
+      color: var(--green-accent);
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.8px solid var(--border-strong);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .essay-textarea:focus {
+      outline: none;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .textarea-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 自分の解答 vs 模範解答 並列比較 */
+    .essay-compare {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .compare-col {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .compare-col.mine {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .compare-col.model {
+      background: #F0FDF4;
+      border: 1.5px solid var(--green-border);
+    }
+
+    .compare-col-head {
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .compare-col.mine .compare-col-head { color: #334155; }
+    .compare-col.model .compare-col-head { color: #065F46; }
+
+    .kw-highlight {
+      background: #FEF08A;
+      color: #854D0E;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    /* =====================================================================
+       6. 大問3（ボーナス）：計算・4択予想問題（誤答ピンポイント解説付き）
+       ===================================================================== */
+    .mc-card {
+      background: #FCFDFE;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .mc-prompt {
+      margin: 6px 0 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+
+    .mc-hint {
+      background: #F1F5F9;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 9px 13px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #334155;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    .mc-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .mc-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1.8px solid var(--border-color);
+      background: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mc-btn:hover:not(:disabled) {
+      border-color: #0D9488;
+      background: #F0FDFA;
+    }
+
+    .mc-btn:disabled { cursor: default; }
+    .mc-btn.is-correct { border-color: var(--green-accent); background: var(--green-soft); color: #064E3B; font-weight: 800; }
+    .mc-btn.is-wrong { border-color: var(--red-accent); background: var(--red-soft); color: #7F1D1D; }
+    .mc-btn.is-dimmed { opacity: 0.52; }
+
+    .mc-feedback {
+      margin-top: 12px;
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-size: 0.88rem;
+      line-height: 1.72;
+    }
+
+    .mc-feedback.correct { background: var(--green-soft); border: 1px solid var(--green-border); color: #064E3B; }
+    .mc-feedback.wrong { background: var(--red-soft); border: 1px solid var(--red-border); color: #7F1D1D; }
+
+    .site-footer {
+      background: #0A1E3D;
+      color: #94A3B8;
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      border-top: 3px solid #1E4079;
+    }
+
+    .site-footer strong { color: #E2E8F0; }
+
+    @media (max-width: 768px) {
+      .essay-selector, .essay-compare, .mc-choices {
+        grid-template-columns: 1fr;
+      }
+      .section-card {
+        padding: 18px 16px;
+      }
+    }
+
+    /* ===== MANALAB v2.3 物理インタラクティブ教材 ＆ Active Recall ===== */
+    .ph-lab-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid #EA580C;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ph-lab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .ph-lab-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .ph-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      margin: 6px 0;
+    }
+    .ph-slider-row input[type="range"] { flex: 1; accent-color: #EA580C; }
+    .ph-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .ph-preset-btn {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: #9A3412;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ph-preset-btn:hover { background: #FFF7ED; border-color: #EA580C; }
+    .ph-metric-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .ph-metric-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.73rem;
+    }
+    .ph-metric-pill strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      color: #9A3412;
+    }
+    .q-collapse-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      min-height: 24px;
+    }
+    .q-dot {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .q-dot.zero { background: #EFF6FF; color: #1D4ED8; border: 1px solid #93C5FD; }
+    .q-dot.one { background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+    @media (max-width: 820px) {
+      .ph-lab-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MANALAB 共通トップナビゲーション -->
+  <nav class="hub-topbar" aria-label="MANALABナビゲーション">
+    <div class="hub-topbar-inner">
+      <a href="../index.html" class="hub-brand">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>MANALAB</span>
+      </a>
+      <div class="hub-nav-links">
+        <a href="../index.html" class="hub-nav-link">ホーム</a>
+        <a href="../review-studio.html" class="hub-nav-link">🧠 復習スタジオ</a>
+        <a href="../bosc-portal/index.html" class="hub-nav-link">BoSC 参考文献</a>
+        <a href="../db-quest/index.html?from=portal" class="hub-nav-link">DB工学クエスト</a>
+        <a href="../dm-quiz/index.html" class="hub-nav-link">データマイニング問題集</a>
+        <a href="../acoustics-exam/index.html" class="hub-nav-link">音響工学応用</a>
+        <span class="hub-nav-link active" aria-current="page">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDBA74" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.2"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"></ellipse>
+          </svg>
+          物理の世界と先端技術
+        </span>
+        <a href="../card-quiz/index.html" class="hub-nav-link">🃏 カード名当てクイズ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFEDD5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-30 12 12)"></ellipse>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">物理の世界と先端技術 第10回〜第12回 試験予想問題</h1>
+          <p class="brand-sub">波動性とトンネル効果（第10回）／ 放射線と元素合成（第11回）／ 重ね合わせと量子コンピュータ（第12回）</p>
+        </div>
+      </div>
+      <div class="header-pills">
+        <span class="meta-pill">STEP1 図解インプット講義（10〜12回）</span>
+        <span class="meta-pill">STEP2 予想問題（穴埋め24・記述6・計算6）</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2ステップ切替バー -->
+  <div class="step-bar">
+    <div class="step-bar-inner">
+      <div class="step-tabs" role="tablist" aria-label="学習ステップ切替">
+        <button id="stepTabLecture" class="step-tab active" type="button" role="tab" aria-selected="true" onclick="switchStep('lecture')">
+          <span class="step-num">STEP 1</span>
+          <span>📖 インプット講義（第10回〜第12回）</span>
+        </button>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <button id="stepTabPractice" class="step-tab" type="button" role="tab" aria-selected="false" onclick="switchStep('practice')">
+          <span class="step-num">STEP 2</span>
+          <span>✍️ 試験予想問題演習（大問1〜3）</span>
+        </button>
+      </div>
+      <div id="overallStatus" class="overall-status">大問1 未採点 ／ 記述チェック 0/6</div>
+    </div>
+  </div>
+
+  <!-- クイックジャンプバー（ステップに応じて切替） -->
+  <div class="sub-nav">
+    <div class="sub-nav-inner">
+      <div id="jumpLecture" class="jump-links">
+        <a href="#lec-10" class="jump-link">第10回：波動性・トンネル効果・LED</a>
+        <a href="#lec-11" class="jump-link">第11回：放射線・放射年代測定・元素合成</a>
+        <a href="#lec-12" class="jump-link">第12回：重ね合わせ・量子コンピュータ</a>
+      </div>
+      <div id="jumpPractice" class="jump-links hidden">
+        <a href="#sec-cloze-main" class="jump-link">大問1：穴埋め基本（①〜⑪）</a>
+        <a href="#sec-cloze-extra" class="jump-link">追加予想穴埋め（⑫〜㉔）</a>
+        <a href="#sec-essay" class="jump-link">大問2：記述問題（A〜F）</a>
+        <a href="#sec-mc" class="jump-link">大問3：計算＆4択予想（6問）</a>
+        <a href="#sec-extra" class="jump-link" style="background:rgba(217,119,6,0.12);border-color:#F59E0B;color:#B45309;">🌟 大問4：エクストラ予想（10問）</a>
+      </div>
+      <button id="btnQuickSwitch" type="button" class="btn btn-outline" style="padding:5px 12px; font-size:0.8rem;" onclick="switchStep('practice')">
+        予想問題へ進む →
+      </button>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ===================================================================
+         STEP 1: インプット講義（第10回・第11回 図解＆赤シート対応）
+         =================================================================== -->
+    <div id="panelLecture">
+
+      <div class="lecture-banner">
+        <div>
+          <h2>まずここで知識をインプットしてから予想問題へ進もう！</h2>
+          <p>講義スライド第10回・第11回・第12回の試験頻出ポイントを、図解とストーリーで整理しました。赤い語句は「赤シートモード」で隠して暗記チェックもできます。</p>
+        </div>
+        <button id="btnRedSheet" type="button" class="redsheet-btn" onclick="toggleRedSheet()">
+          🔴 赤シート（重要語句を隠す）：OFF
+        </button>
+      </div>
+
+      <!-- ===== 第10回講義 ===== -->
+      <section id="lec-10" class="section-card">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">LECTURE 10 • QUANTUM MECHANICS</span>
+            <h2 class="section-title">第10回 講義まとめ：粒子の波動性とトンネル効果・半導体とLED</h2>
+          </div>
+          <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;" onclick="goToPractice('#sec-cloze-main')">
+            第10回の問題へ →
+          </button>
+        </div>
+
+        <div class="lecture-grid">
+          <!-- トピック1：スケールと二重スリット実験 -->
+          <article class="lecture-topic">
+            <div class="topic-head">
+              <h3 class="topic-title">① ミクロの世界と二重スリット実験</h3>
+              <span class="topic-tag">波動性</span>
+            </div>
+            <p class="topic-body">
+              日常では速さ v が光速 c よりはるかに小さいため相対性理論の効果を感じないのと同様に、量子力学は<span class="key-term">原子（約 10⁻¹⁰ m = 0.1 nm）</span>や<span class="key-term">原子核（約 10⁻¹⁵ m = 1 fm）</span>といった極めてミクロな粒子の世界で顕著に現れます。
+            </p>
+            <ul class="topic-list">
+              <li>2つのスリットを通過した光がスクリーン上で強め合い・弱め合いを起こし、明暗が交互に並ぶ<span class="key-term">干渉縞</span>を観測する<span class="key-term">二重スリット実験</span>で光の波動性が示された。</li>
+              <li>驚くべきことに、<strong>電子</strong>などのミクロな粒子で二重スリット実験を行っても同じく干渉縞が現れる → ミクロ粒子は<span class="key-term">波動性</span>を持つ！</li>
+            </ul>
+          </article>
+
+          <!-- トピック2：トンネル効果と太陽の核融合 -->
+          <article class="lecture-topic">
+            <div class="topic-head">
+              <h3 class="topic-title">② トンネル効果と太陽の核融合</h3>
+              <span class="topic-tag">量子現象</span>
+            </div>
+            <p class="topic-body">
+              ニュートン力学ではエネルギーの足りないボールは坂（ポテンシャル障壁）を越えられません。しかし波の性質を持つミクロ粒子は、自身のエネルギーより高い障壁を確率的に通り抜ける<span class="key-term">トンネル効果</span>を起こします。
+            </p>
+            <div class="svg-figure">
+              <svg viewBox="0 0 420 135" role="img" aria-label="トンネル効果と太陽核融合の概念図">
+                <rect x="0" y="0" width="420" height="135" rx="6" fill="#FFFFFF" />
+                <!-- ポテンシャル障壁 -->
+                <path d="M 18 108 L 150 108 Q 195 20 245 20 L 245 124 L 315 124 L 315 108 L 402 108" fill="none" stroke="#9A3412" stroke-width="2.4" />
+                <text x="195" y="15" text-anchor="middle" fill="#9A3412" font-size="10" font-weight="bold">クーロン斥力の壁 (70万 eV)</text>
+                <text x="280" y="118" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="bold">核力の井戸</text>
+                <!-- 入射波 → 減衰 → 透過波 -->
+                <path d="M 22 76 Q 40 52 58 76 T 94 76 T 130 76 T 164 76" fill="none" stroke="#2563EB" stroke-width="2.4" />
+                <path d="M 164 76 C 185 76 215 84 245 86" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-dasharray="4 3" />
+                <path d="M 245 86 Q 262 74 280 86 T 315 86" fill="none" stroke="#059669" stroke-width="2.4" />
+                <text x="86" y="48" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="bold">陽子の波 (約1,290 eV)</text>
+                <text x="206" y="72" text-anchor="middle" fill="#EA580C" font-size="9.5" font-weight="bold">トンネル効果で透過！</text>
+                <text x="358" y="68" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="bold">陽子＋重陽子</text>
+                <text x="358" y="83" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="bold">→ ヘリウム3</text>
+              </svg>
+            </div>
+            <ul class="topic-list">
+              <li>太陽内部では陽子と<span class="key-term">重陽子</span>が結合してヘリウム3になる核融合が進行中。</li>
+              <li>遠距離では正電荷どうしの<span class="key-term">クーロン斥力</span>が邪魔をし、陽子エネルギーは壁の<strong>約 0.002 倍</strong>しかないが、トンネル効果で近づき、極短距離でのみ働く<span class="key-term">核力</span>で結合する！</li>
+            </ul>
+          </article>
+
+          <!-- トピック3：井戸型ポテンシャルと離散的エネルギー -->
+          <article class="lecture-topic">
+            <div class="topic-head">
+              <h3 class="topic-title">③ 井戸型ポテンシャルと離散的エネルギー</h3>
+              <span class="topic-tag">線スペクトル</span>
+            </div>
+            <p class="topic-body">
+              原子や原子核の引力を長さ L の閉じ込め空間に単純化した<span class="key-term">井戸型ポテンシャル</span>では、端で波が0になる境界条件から、波長は <strong>λ = 2L, L, 2L/3, …</strong> と飛び飛び（<span class="key-term">離散的</span>）な値しかとれません。
+            </p>
+            <ul class="topic-list">
+              <li>高いエネルギー準位（励起状態）から低い準位（基底状態）へ遷移するとき、そのエネルギー差に等しい特定波長の光を放出する → <span class="key-term">線スペクトル</span>。</li>
+              <li>閉じ込めサイズ L が小さいほど波長が短くエネルギーが大きくなるため、原子より10万分の1小さい原子核のエネルギーは桁違いに大きい。</li>
+            </ul>
+          </article>
+
+          <!-- トピック4：半導体・pn接合・LED発光の仕組み -->
+          <article class="lecture-topic">
+            <div class="topic-head">
+              <h3 class="topic-title">④ 半導体・pn接合とLEDが発光する仕組み</h3>
+              <span class="topic-tag">大問2 記述頻出！</span>
+            </div>
+            <ul class="topic-list">
+              <li>ケイ素にリン等を添加し自由電子が余ったもの＝<span class="key-term">n型半導体</span> ／ ホウ素等を添加しホール（正孔）が余ったもの＝<span class="key-term">p型半導体</span>。</li>
+              <li>両者を合わせた<span class="key-term">pn接合</span>の境界にはキャリアがほぼない<span class="key-term">空乏層</span>が生じ、一方向に電流が流れやすくなる。</li>
+              <li><strong>太陽電池</strong>：光エネルギー → 電気エネルギー ／ <strong>LED（発光ダイオード）</strong>：電気エネルギー → 光エネルギー（逆の変換！）。</li>
+              <li>LEDに順方向電圧をかけると<span class="key-term">電子</span>とホールが移動・再結合し、エネルギー差である<span class="key-term">バンドギャップ</span>に応じた光エネルギーを放出。<span class="key-term">半導体</span>材料によってバンドギャップが異なるため様々な波長（色）を出せる！</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 第11回講義 ===== -->
+      <section id="lec-11" class="section-card secondary">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">LECTURE 11 • RADIATION &amp; NUCLEOSYNTHESIS</span>
+            <h2 class="section-title">第11回 講義まとめ：放射線・放射年代測定・宇宙の元素合成</h2>
+          </div>
+          <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;" onclick="goToPractice('#sec-cloze-main')">
+            第11回の問題へ →
+          </button>
+        </div>
+
+        <div class="lecture-grid">
+          <!-- トピック1：放射線の種類とラジオグラフィ -->
+          <article class="lecture-topic">
+            <div class="topic-head">
+              <h3 class="topic-title">① 放射線の正体とラジオグラフィ</h3>
+              <span class="topic-tag">電離作用</span>
+            </div>
+            <p class="topic-body">
+              原子や分子から電子を弾き飛ばす<span class="key-term">電離作用</span>を持つ粒子や高エネルギー電磁波を<span class="key-term">放射線</span>といい、放射線を出す能力（放射能）を持つ物質を放射性物質といいます。
+            </p>
+            <table class="mini-table">
+              <thead>
+                <tr><th>放射線の種類</th><th>正体・特徴</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>α線（アルファ線）</strong></td><td><span class="key-term">ヘリウム4原子核</span>（粒子）</td></tr>
+                <tr><td><strong>β線（ベータ線）</strong></td><td><span class="key-term">電子</span>（粒子）</td></tr>
+                <tr><td><strong>中性子線</strong></td><td>中性子（電荷なし・透過力が高い）</td></tr>
+                <tr><td><strong>X線・γ線</strong></td><td>高エネルギーの<span class="key-term">電磁波</span></td></tr>
+              </tbody>
+            </table>
+            <p class="topic-body" style="font-size:0.86rem;">
+              透過性を使って物体内部を調べる手法を<span class="key-term">ラジオグラフィ</span>といい、医療X線のほか、宇宙線<span class="key-term">ミューオン</span>でクフ王のピラミッド内部空間が発見されました。
+            </p>
+          </article>
+
+          <!-- トピック2：同位体・半減期・放射年代測定 -->
+          <article class="lecture-topic">
+            <div class="topic-head">
+              <h3 class="topic-title">② 同位体・半減期と放射年代測定</h3>
+              <span class="topic-tag">大問2 記述頻出！</span>
+            </div>
+            <p class="topic-body">
+              陽子数（原子番号）が同じで中性子数が異なる原子核を<span class="key-term">同位体</span>といいます。水素同位体では ¹H（水素）・²H（重水素）は安定ですが、<span class="key-term">三重水素</span>（³H）は半減期約12年の不安定な放射性同位体で、<span class="key-term">ベータ崩壊</span>（中性子→陽子）で ³He になります。
+            </p>
+            <ul class="topic-list">
+              <li>放射性同位体が元の半分に減る一定の時間＝<span class="key-term">半減期</span>。</li>
+              <li><strong><span class="key-term">放射年代測定</span>の使い分け</strong>：
+                <ul>
+                  <li><strong>数万年程度まで（遺跡・生物遺骸）</strong>：半減期約 5,000〜5,730 年の放射性<span class="key-term">炭素</span>（¹⁴C）の安定な ¹²C に対する割合を測定（5万年で (1/2)¹⁰ ≒ 1/1,000 に減少するため古すぎると測れない）。</li>
+                  <li><strong>数億〜数十億年規模（恐竜時代・岩石・地球年齢）</strong>：半減期が非常に長い<span class="key-term">ウラン</span>同位体などを使用！</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- トピック3：宇宙の元素合成ストーリー（全幅） -->
+          <article class="lecture-topic full">
+            <div class="topic-head">
+              <h3 class="topic-title">③ 宇宙における元素合成の全体ストーリー（ビッグバン → 恒星 → 超新星・中性子星合体）</h3>
+              <span class="topic-tag">s過程・r過程・ホイル状態</span>
+            </div>
+            <div class="svg-figure">
+              <svg viewBox="0 0 880 132" role="img" aria-label="宇宙の元素合成タイムライン">
+                <defs>
+                  <marker id="phArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#9A3412" />
+                  </marker>
+                </defs>
+                <!-- Step 1 -->
+                <rect x="8" y="14" width="194" height="104" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6" />
+                <text x="105" y="34" text-anchor="middle" fill="#9A3412" font-size="11.5" font-weight="bold">① ビッグバン直後</text>
+                <text x="105" y="54" text-anchor="middle" fill="#334155" font-size="10.5">H, He, わずかな Li を合成</text>
+                <text x="105" y="74" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="bold">質量数 A = 5, 8 に</text>
+                <text x="105" y="89" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="bold">安定同位体がなく停止！</text>
+
+                <line x1="202" y1="66" x2="225" y2="66" stroke="#9A3412" stroke-width="2" marker-end="url(#phArr)" />
+
+                <!-- Step 2 -->
+                <rect x="229" y="14" width="206" height="104" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6" />
+                <text x="332" y="34" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="bold">② 重い恒星の内部</text>
+                <text x="332" y="54" text-anchor="middle" fill="#334155" font-size="10.5">⁴He×3 →「ホイル状態」経由</text>
+                <text x="332" y="71" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="bold">→ 炭素12 (¹²C) が誕生！</text>
+                <text x="332" y="92" text-anchor="middle" fill="#475569" font-size="10">核融合で鉄(26)・ニッケル(28)まで</text>
+                <text x="332" y="106" text-anchor="middle" fill="#B91C1C" font-size="9.5">(それ以上はクーロン斥力で不可)</text>
+
+                <line x1="435" y1="66" x2="458" y2="66" stroke="#9A3412" stroke-width="2" marker-end="url(#phArr)" />
+
+                <!-- Step 3 -->
+                <rect x="462" y="14" width="212" height="104" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.6" />
+                <text x="568" y="34" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="bold">③ 鉄より重い元素の生成</text>
+                <text x="568" y="55" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="bold">・s過程 (slow)：恒星内でゆっくり</text>
+                <text x="568" y="75" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="bold">・r過程 (rapid)：超新星爆発や</text>
+                <text x="568" y="91" text-anchor="middle" fill="#334155" font-size="10">中性子星合体で中性子過剰核を</text>
+                <text x="568" y="105" text-anchor="middle" fill="#334155" font-size="10">経由して急速に生成！</text>
+
+                <line x1="674" y1="66" x2="697" y2="66" stroke="#9A3412" stroke-width="2" marker-end="url(#phArr)" />
+
+                <!-- Step 4 -->
+                <rect x="701" y="14" width="171" height="104" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6" />
+                <text x="786" y="34" text-anchor="middle" fill="#5B21B6" font-size="11.5" font-weight="bold">④ 人工的な超重元素</text>
+                <text x="786" y="57" text-anchor="middle" fill="#334155" font-size="10.5">ニホニウムなどや</text>
+                <text x="786" y="74" text-anchor="middle" fill="#334155" font-size="10.5">中性子過剰核は</text>
+                <text x="786" y="92" text-anchor="middle" fill="#6D28D9" font-size="10.5" font-weight="bold">大型加速器で人工生成</text>
+              </svg>
+            </div>
+            <p class="topic-body" style="font-size:0.88rem;">
+              陽子数を縦軸・中性子数を横軸に並べた<span class="key-term">核図表</span>で見ると、軽い核は陽子と中性子がほぼ同数で安定です。重い元素の合成では、恒星内部でゆっくり進む<span class="key-term">s過程</span>と、超新星爆発や中性子星連星合体で中性子過剰核を経由して急速に進む<span class="key-term">r過程</span>（そして炭素12を生む<span class="key-term">ホイル状態</span>）の3用語を確実に区別しましょう！
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 第12回講義 ===== -->
+      <section id="lec-12" class="section-card quantum">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">LECTURE 12 • SUPERPOSITION &amp; QUANTUM COMPUTING</span>
+            <h2 class="section-title">第12回 講義まとめ：重ね合わせ・ニュートリノ振動・量子コンピュータと暗号</h2>
+          </div>
+          <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;" onclick="goToPractice('#sec-cloze-main')">
+            第12回の問題へ →
+          </button>
+        </div>
+
+        <div class="lecture-grid">
+          <!-- トピック1：波動関数と確率振幅 -->
+          <article class="lecture-topic">
+            <div class="topic-head">
+              <h3 class="topic-title">① 波動関数・確率振幅とトンネル効果</h3>
+              <span class="topic-tag">重ね合わせ</span>
+            </div>
+            <p class="topic-body">
+              トンネル効果のような波動性に起因する現象は、電子の状態を表す<span class="key-term">波動関数</span>（<strong>ψ = A e<sup>ikx</sup> + B e<sup>−ikx</sup></strong>：透過波と反射波の<span class="key-term">重ね合わせ</span>）で記述されます。
+            </p>
+            <ul class="topic-list">
+              <li>係数 A, B にあたる<span class="key-term">確率振幅</span>の<strong>2乗</strong>が、電子がその状態で観測される確率を表す。</li>
+              <li>ポテンシャル障壁が<strong>小さい</strong>ほど透過波の確率振幅 A が大きく透過確率が高い。逆に障壁が<strong>大きい</strong>ほど透過波の確率振幅は<span class="key-term">小さく</span>なり、透過確率は低くなる！</li>
+            </ul>
+          </article>
+
+          <!-- トピック2：空気シャワーとニュートリノ振動 -->
+          <article class="lecture-topic">
+            <div class="topic-head">
+              <h3 class="topic-title">② ニュートリノ振動とスーパーカミオカンデ</h3>
+              <span class="topic-tag">大問2 記述頻出！</span>
+            </div>
+            <p class="topic-body">
+              高エネルギー宇宙線が空気中の原子核と衝突する<strong>空気シャワー</strong>（パイ中間子→ミューオン等）で、ほとんどの物質を透過する<span class="key-term">ニュートリノ</span>が生成されます。
+            </p>
+            <ul class="topic-list">
+              <li>岐阜県飛騨市神岡町の<span class="key-term">スーパーカミオカンデ</span>で観測すると、上空から来るミューニュートリノと<strong>地球の裏側から来る個数が異なり</strong>、遠くから来るミューニュートリノが減少していた。</li>
+              <li>発生したニュートリノは3種類（ν<sub>e</sub>, ν<sub>μ</sub>, ν<sub>τ</sub>）の<span class="key-term">重ね合わせ</span>状態（<strong>ψ = Aψ<sub>e</sub> + Bψ<sub>μ</sub> + Cψ<sub>τ</sub></strong>）にあり、飛行中に<span class="key-term">確率振幅</span>が変化して別の種類に変わる<span class="key-term">ニュートリノ振動</span>が起きている！</li>
+            </ul>
+          </article>
+
+          <!-- トピック3：スピン・量子ビットとグローバーのアルゴリズム（全幅＋SVG図解） -->
+          <article class="lecture-topic full">
+            <div class="topic-head">
+              <h3 class="topic-title">③ 量子ビットとグローバーのアルゴリズム（探索の高速化）</h3>
+              <span class="topic-tag">計算問題頻出！</span>
+            </div>
+            <p class="topic-body">
+              電子の<span class="key-term">スピン</span>（上向き・下向き）のように「0」と「1」の2状態を考えると、<strong>古典コンピュータ</strong>では0か1のどちらかの値をとる<span class="key-term">ビット</span>で情報を表します。一方、<strong>量子コンピュータ</strong>では0と1の重ね合わせ状態をとる<span class="key-term">量子ビット</span>を用い、量子の性質を活用して問題を解く手順である<span class="key-term">量子アルゴリズム</span>で高速計算を目指します。
+            </p>
+            <div class="svg-figure">
+              <svg viewBox="0 0 880 148" role="img" aria-label="グローバーのアルゴリズム3ステップの図解">
+                <defs>
+                  <marker id="qvArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9" />
+                  </marker>
+                </defs>
+                <!-- Step 1 -->
+                <rect x="8" y="12" width="204" height="124" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6" />
+                <text x="110" y="32" text-anchor="middle" fill="#5B21B6" font-size="11.5" font-weight="bold">ステップ1：均等な重ね合わせ</text>
+                <line x1="26" y1="96" x2="194" y2="96" stroke="#64748B" stroke-width="1.4" />
+                <rect x="38" y="66" width="24" height="30" fill="#3B82F6" rx="2" />
+                <rect x="70" y="66" width="24" height="30" fill="#3B82F6" rx="2" />
+                <rect x="102" y="66" width="24" height="30" fill="#EA580C" rx="2" />
+                <rect x="134" y="66" width="24" height="30" fill="#3B82F6" rx="2" />
+                <line x1="26" y1="66" x2="194" y2="66" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 3" />
+                <text x="110" y="114" text-anchor="middle" fill="#334155" font-size="10">全N個に同じ確率振幅 1/√N</text>
+                <text x="110" y="128" text-anchor="middle" fill="#6D28D9" font-size="9.5" font-weight="bold">例: N=4 なら全員 +0.5</text>
+
+                <line x1="212" y1="74" x2="234" y2="74" stroke="#6D28D9" stroke-width="2" marker-end="url(#qvArr)" />
+
+                <!-- Step 2 -->
+                <rect x="238" y="12" width="204" height="124" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.6" />
+                <text x="340" y="32" text-anchor="middle" fill="#9A3412" font-size="11.5" font-weight="bold">ステップ2：オラクルで符号反転</text>
+                <line x1="256" y1="84" x2="424" y2="84" stroke="#64748B" stroke-width="1.4" />
+                <rect x="268" y="54" width="24" height="30" fill="#3B82F6" rx="2" />
+                <rect x="300" y="54" width="24" height="30" fill="#3B82F6" rx="2" />
+                <rect x="332" y="84" width="24" height="30" fill="#EA580C" rx="2" />
+                <rect x="364" y="54" width="24" height="30" fill="#3B82F6" rx="2" />
+                <line x1="256" y1="69" x2="424" y2="69" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4 3" />
+                <text x="404" y="65" text-anchor="middle" fill="#DC2626" font-size="9" font-weight="bold">平均値</text>
+                <text x="340" y="127" text-anchor="middle" fill="#9A3412" font-size="9.5" font-weight="bold">探す要素だけ −0.5（平均 +0.25）</text>
+
+                <line x1="442" y1="74" x2="464" y2="74" stroke="#6D28D9" stroke-width="2" marker-end="url(#qvArr)" />
+
+                <!-- Step 3 -->
+                <rect x="468" y="12" width="204" height="124" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.6" />
+                <text x="570" y="32" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="bold">ステップ3：平均値で折り返し</text>
+                <line x1="486" y1="102" x2="654" y2="102" stroke="#64748B" stroke-width="1.4" />
+                <rect x="498" y="99" width="24" height="3" fill="#94A3B8" />
+                <rect x="530" y="99" width="24" height="3" fill="#94A3B8" />
+                <rect x="562" y="42" width="24" height="60" fill="#059669" rx="2" />
+                <rect x="594" y="99" width="24" height="3" fill="#94A3B8" />
+                <text x="570" y="117" text-anchor="middle" fill="#065F46" font-size="9.5" font-weight="bold">探す要素の振幅が大きく増幅！</text>
+                <text x="570" y="130" text-anchor="middle" fill="#047857" font-size="9.5" font-weight="bold">N=4 なら1回で 1.0（確率100%）</text>
+
+                <line x1="672" y1="74" x2="694" y2="74" stroke="#6D28D9" stroke-width="2" marker-end="url(#qvArr)" />
+
+                <!-- Result -->
+                <rect x="698" y="12" width="174" height="124" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6" />
+                <text x="785" y="34" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="bold">圧倒的な高速化</text>
+                <text x="785" y="58" text-anchor="middle" fill="#334155" font-size="10">N = 10⁸ 個の探索：</text>
+                <text x="785" y="79" text-anchor="middle" fill="#B91C1C" font-size="10.5" font-weight="bold">古典：平均 N/2 = 5×10⁷回</text>
+                <text x="785" y="100" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="bold">量子：約 √N = 10⁴回！</text>
+                <text x="785" y="122" text-anchor="middle" fill="#475569" font-size="9.5">測定するとほぼ100%で発見</text>
+              </svg>
+            </div>
+            <ul class="topic-list">
+              <li>N個の要素から探している要素にだけ異なる結果（1と0）を与える操作を<span class="key-term">オラクル</span>という。古典探索では最小1回・最大 N−1 回・平均<span class="key-term">N/2回</span>必要。</li>
+              <li><span class="key-term">グローバーのアルゴリズム</span>は「①全員に 1/√N → ②オラクルで目的要素の符号反転 → ③平均値に対して全員折り返し」を約<span class="key-term">√N回</span>繰り返す（<strong>N=4 ならたった1回</strong>で振幅 1.0 に到達！）。</li>
+            </ul>
+          </article>
+
+          <!-- トピック4：暗号通信・ショアのアルゴリズム・耐量子暗号・量子暗号 -->
+          <article class="lecture-topic full">
+            <div class="topic-head">
+              <h3 class="topic-title">④ 現行暗号への脅威（ショアのアルゴリズム）と2つの次世代暗号</h3>
+              <span class="topic-tag">暗号・セキュリティ</span>
+            </div>
+            <table class="mini-table">
+              <thead>
+                <tr><th>キーワード</th><th>内容・試験で押さえるべきポイント</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>RSA暗号（現行の暗号通信）</strong></td>
+                  <td>素数 p, q のかけ算は簡単だが、大きな整数の<span class="key-term">素因数分解</span>には古典コンピュータ（スパコンでも2048ビット鍵で1億年以上）で膨大な時間がかかることを利用。</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="key-term">ショアのアルゴリズム</span></strong></td>
+                  <td>大きな数の素因数分解を高速に解く量子アルゴリズム。実用的な量子コンピュータが実現すると現行RSA暗号が解読される恐れがある。</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="key-term">耐量子暗号</span></strong></td>
+                  <td>量子コンピュータでも解読されない新しい数学的暗号方式（現在、開発・移行が進められている）。</td>
+                </tr>
+                <tr>
+                  <td><strong><span class="key-term">量子暗号</span>（量子鍵配送）</strong></td>
+                  <td>量子力学の性質を利用し、送受信の間で第三者が盗み見ると光子が変化・消失するため、<strong>盗み見（盗聴）を検出できる</strong>仕組み。</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <!-- インタラクティブ物理実験室（半減期・放射年代測定 & 量子重ね合わせ観測） -->
+      <section class="ph-lab-card" aria-label="物理インタラクティブ実験室">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <span style="font-size:0.72rem;font-weight:800;color:#EA580C;font-family:var(--font-mono);">QUANTUM &amp; NUCLEAR LAB • MANALAB v2.3</span>
+            <h3 style="margin:2px 0 0;font-size:1.05rem;color:#0F172A;">⚛ 動かして理解！半減期・放射年代測定 ＆ 量子ビット重ね合わせシミュレータ</h3>
+          </div>
+        </div>
+        <div class="ph-lab-grid">
+          <div class="ph-lab-box">
+            <div style="font-weight:800;font-size:0.84rem;color:#9A3412;margin-bottom:6px;">☢ 1. 半減期 ＆ 放射年代測定カーブ（第11回）</div>
+            <div class="ph-preset-row">
+              <button type="button" class="ph-preset-btn" onclick="setHalfLifePreset('¹⁴C（炭素14）', 5730, '年')">🦴 ¹⁴C (5730年)</button>
+              <button type="button" class="ph-preset-btn" onclick="setHalfLifePreset('²³⁸U（ウラン238）', 44.7, '億年')">🪨 ²³⁸U (44.7億年)</button>
+              <button type="button" class="ph-preset-btn" onclick="setHalfLifePreset('¹³¹I（ヨウ素131）', 8, '日')">⚡ ¹³¹I (8日)</button>
+            </div>
+            <div class="ph-slider-row">
+              <span style="font-weight:700;">経過半減期 n = t/T</span>
+              <input id="phHalfN" type="range" min="0" max="6" step="0.25" value="2" oninput="updatePhysicsLabs()" />
+              <span id="phHalfNV" style="font-family:var(--font-mono);width:42px;text-align:right;">2.00</span>
+            </div>
+            <svg id="phDecaySvg" width="100%" height="125" viewBox="0 0 320 125" style="background:#FFFFFF;border:1px solid var(--border-color);border-radius:8px;display:block;margin-top:6px;"></svg>
+            <div class="ph-metric-row">
+              <div class="ph-metric-pill">残存割合 N(t)/N₀<strong id="phRemainVal">25.00%</strong></div>
+              <div class="ph-metric-pill">推定年代 t (<span id="phIsoLabel">¹⁴C</span>)<strong id="phAgeVal">11,460 年</strong></div>
+            </div>
+          </div>
+
+          <div class="ph-lab-box">
+            <div style="font-weight:800;font-size:0.84rem;color:#1D4ED8;margin-bottom:6px;">🌀 2. 量子ビット重ね合わせ ＆ 観測確率（第12回）</div>
+            <div class="ph-slider-row">
+              <span style="font-weight:700;">状態角 θ (度)</span>
+              <input id="phQubitTheta" type="range" min="0" max="90" step="1" value="45" oninput="updatePhysicsLabs()" />
+              <span id="phQubitThetaV" style="font-family:var(--font-mono);width:36px;text-align:right;">45°</span>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:0.79rem;background:#FFFFFF;border:1px solid var(--border-color);border-radius:8px;padding:7px 10px;margin:6px 0;">
+              |ψ⟩ = <strong id="phAlphaVal" style="color:#2563EB;">0.707</strong>|0⟩ + <strong id="phBetaVal" style="color:#EA580C;">0.707</strong>|1⟩
+            </div>
+            <div style="height:14px;border-radius:999px;overflow:hidden;display:flex;border:1px solid var(--border-strong);margin:8px 0;">
+              <div id="phProb0Bar" style="background:#2563EB;width:50%;transition:width 0.15s;"></div>
+              <div id="phProb1Bar" style="background:#EA580C;width:50%;transition:width 0.15s;"></div>
+            </div>
+            <div class="ph-metric-row">
+              <div class="ph-metric-pill">|0⟩ 観測確率 |α|²<strong id="phP0Val" style="color:#2563EB;">50.0%</strong></div>
+              <div class="ph-metric-pill">|1⟩ 観測確率 |β|²<strong id="phP1Val" style="color:#EA580C;">50.0%</strong></div>
+            </div>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <button type="button" class="ph-preset-btn" style="background:#1D4ED8;color:#FFFFFF;border-color:#1D4ED8;padding:5px 11px;" onclick="measureQubitTenTimes()">🔬 10回観測してみる（波動関数の収縮）</button>
+              <span id="phMeasureSummary" style="font-size:0.72rem;font-weight:700;color:var(--text-muted);"></span>
+            </div>
+            <div id="phMeasureDots" class="q-collapse-dots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 への誘導CTA（ご褒美エフェクトムービー起動！） -->
+      <div class="lecture-cta-box">
+        <div>
+          <h3>🎉 インプット完了！ご褒美ムービーでテンションを上げて予想問題へ！</h3>
+          <p>下のボタンを押すと「QUANTUM INPUT COMPLETE」シネマティックエフェクトムービーが再生され、そのままSTEP 2へ突入します！</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn btn-primary" style="padding:12px 22px; font-size:0.95rem; border:1.5px solid #FDE68A;" onclick="playRewardMovie(true)">
+            🎬 インプット完了！ご褒美ムービーを再生 →
+          </button>
+          <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#FFFFFF; border-color:rgba(255,255,255,0.35); padding:10px 15px; font-size:0.84rem;" onclick="switchStep('practice')">
+            すぐ問題へ
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================================================================
+         STEP 2: 試験予想問題演習（大問1・大問1追加・大問2・大問3）
+         =================================================================== -->
+    <div id="panelPractice" class="hidden">
+
+      <!-- ===================================================================
+           【大問1】穴埋め選択問題（基本セット ①〜⑪：第10〜12回 講義内課題）
+           =================================================================== -->
+    <section id="sec-cloze-main" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SECTION 01 • CLOZE QUIZ (①〜⑪)</span>
+          <h2 class="section-title">【大問1】穴埋め選択問題（第10回〜第12回 基本予想セット）</h2>
+        </div>
+        <span id="mainScorePill" class="score-pill">未採点（全11空欄）</span>
+      </div>
+
+      <!-- 問1 -->
+      <div class="sub-problem">
+        <h3 class="sub-problem-title">
+          <span class="badge">第10回範囲</span>
+          <span>問1：粒子の波動性とトンネル効果</span>
+        </h3>
+        <p id="clozeMainQ1" class="cloze-paragraph"></p>
+      </div>
+
+      <!-- 問2 -->
+      <div class="sub-problem">
+        <h3 class="sub-problem-title">
+          <span class="badge">第11回範囲</span>
+          <span>問2：原子核・元素合成</span>
+        </h3>
+        <p id="clozeMainQ2" class="cloze-paragraph"></p>
+      </div>
+
+      <!-- 問3 -->
+      <div class="sub-problem">
+        <h3 class="sub-problem-title">
+          <span class="badge">第12回範囲（講義内課題）</span>
+          <span>問3：重ね合わせと量子コンピュータ</span>
+        </h3>
+        <p id="clozeMainQ3" class="cloze-paragraph"></p>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" onclick="gradeClozeSet('main')">
+          ✅ 採点する（①〜⑪）
+        </button>
+        <button type="button" class="btn btn-outline" onclick="retryWrongCloze('main')">
+          🔥 間違えた空欄だけやり直す
+        </button>
+        <button type="button" class="btn btn-outline" onclick="resetClozeSet('main')">
+          🔄 すべてリセット
+        </button>
+      </div>
+
+      <!-- 採点結果・誤答ピンポイント解説・対策ポイント -->
+      <div id="mainGradeBox" class="grade-summary hidden" aria-live="polite">
+        <div class="grade-head">
+          <div id="mainGradeScore" class="grade-score-big">0 / 11 問正解</div>
+          <span id="mainGradeMsg" style="font-size:0.88rem; font-weight:700; color:var(--text-secondary);"></span>
+        </div>
+        <div id="mainWrongDetails" class="wrong-detail-list"></div>
+        <div class="tip-box">
+          <strong>📌 大問1 解説・テスト対策ポイント：</strong><br />
+          ・第10回：<strong>原子の大きさ（10⁻¹⁰ m = 0.1 nm）</strong>や<strong>原子核の大きさ（10⁻¹⁵ m = 1 fm）</strong>のスケール感、<strong>離散的なエネルギー</strong>を押さえよう。<br />
+          ・第11回：陽子数と中性子数の関係（同位体）、<strong>s過程（slow）</strong>と<strong>r過程（rapid）</strong>の対比が頻出。<br />
+          ・第12回：ポテンシャル障壁が大きいほど透過波の<strong>確率振幅が小さく</strong>透過確率は低い。古典は0か1の<strong>ビット</strong>、量子は0と1の重ね合わせの<strong>量子ビット</strong>＋<strong>量子アルゴリズム</strong>で高速計算する！
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         【大問1・発展予想】追加穴埋め選択問題（⑫〜㉔）
+         =================================================================== -->
+    <section id="sec-cloze-extra" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SECTION 01+ • EXTRA PREDICTED CLOZE (⑫〜㉔)</span>
+          <h2 class="section-title">【大問1・追加予想】講義資料から厳選した穴埋め問題（⑫〜㉔）</h2>
+        </div>
+        <span id="extraScorePill" class="score-pill">未採点（全13空欄）</span>
+      </div>
+
+      <!-- 問4 -->
+      <div class="sub-problem">
+        <h3 class="sub-problem-title">
+          <span class="badge">第10回 追加予想</span>
+          <span>問4：井戸型ポテンシャル・離散的エネルギー・半導体とpn接合</span>
+        </h3>
+        <p id="clozeExtraQ3" class="cloze-paragraph"></p>
+      </div>
+
+      <!-- 問5 -->
+      <div class="sub-problem">
+        <h3 class="sub-problem-title">
+          <span class="badge">第11回 追加予想</span>
+          <span>問5：放射線の性質・ラジオグラフィ・ベータ崩壊とホイル状態</span>
+        </h3>
+        <p id="clozeExtraQ4" class="cloze-paragraph"></p>
+      </div>
+
+      <!-- 問6 -->
+      <div class="sub-problem">
+        <h3 class="sub-problem-title">
+          <span class="badge">第12回 追加予想</span>
+          <span>問6：波動関数・ニュートリノ振動・グローバー＆ショアのアルゴリズム・次世代暗号</span>
+        </h3>
+        <p id="clozeExtraQ5" class="cloze-paragraph"></p>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" onclick="gradeClozeSet('extra')">
+          ✅ 採点する（⑫〜㉔）
+        </button>
+        <button type="button" class="btn btn-outline" onclick="retryWrongCloze('extra')">
+          🔥 間違えた空欄だけやり直す
+        </button>
+        <button type="button" class="btn btn-outline" onclick="resetClozeSet('extra')">
+          🔄 すべてリセット
+        </button>
+      </div>
+
+      <div id="extraGradeBox" class="grade-summary hidden" aria-live="polite">
+        <div class="grade-head">
+          <div id="extraGradeScore" class="grade-score-big">0 / 13 問正解</div>
+          <span id="extraGradeMsg" style="font-size:0.88rem; font-weight:700; color:var(--text-secondary);"></span>
+        </div>
+        <div id="extraWrongDetails" class="wrong-detail-list"></div>
+        <div class="tip-box">
+          <strong>📌 追加予想 解説・テスト対策ポイント：</strong><br />
+          ・第10回：井戸型ポテンシャルでは波長が <strong>λ = 2L, L, 2L/3, …</strong> と離散的。半導体は<strong>リン添加 → n型（自由電子）</strong>、<strong>ホウ素添加 → p型（ホール）</strong>、境界に<strong>空乏層</strong>。<br />
+          ・第11回：宇宙線<strong>ミューオン</strong>によるピラミッド調査（ラジオグラフィ）、質量数 <strong>A = 5, 8</strong> の壁を越える<strong>ホイル状態</strong>が頻出。<br />
+          ・第12回：<strong>探索＝グローバーのアルゴリズム（オラクル＋平均値折り返しで約 √N 回）</strong>、<strong>素因数分解＝ショアのアルゴリズム</strong>、<strong>量子でも解けない暗号＝耐量子暗号</strong>、<strong>盗聴検出＝量子暗号</strong>の4つを混同せずに覚えよう！
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         【大問2】記述問題（選択式：A・B ＋ 追加予想 C・D）
+         =================================================================== -->
+    <section id="sec-essay" class="section-card secondary">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SECTION 02 • ESSAY &amp; KEYWORD CHECK</span>
+          <h2 class="section-title">【大問2】記述問題（選択式・リアルタイム指定語句チェック付き）</h2>
+        </div>
+        <span id="essayActiveBadge" class="score-pill">問題A を選択中</span>
+      </div>
+
+      <!-- 問題選択タブ（A, B, C, D） -->
+      <div id="essaySelector" class="essay-selector" role="tablist" aria-label="記述問題の選択"></div>
+
+      <!-- 選択中の問題お題＋リアルタイム指定語句チェック -->
+      <div class="essay-prompt-box">
+        <p id="essayPromptText" class="essay-prompt-text"></p>
+        <div id="essayKeywordBar" class="keyword-bar"></div>
+      </div>
+
+      <!-- 解答入力エリア -->
+      <textarea
+        id="essayTextarea"
+        class="essay-textarea"
+        placeholder="ここに解答を入力してください。指定された3つの語句を入力すると上のバッジが自動で緑色に変わります。"
+        aria-label="記述問題の解答入力欄"
+      ></textarea>
+      <div class="textarea-meta">
+        <span id="essayCharCount">文字数：0 文字</span>
+        <span>※入力内容はブラウザに自動保存されます</span>
+      </div>
+
+      <div class="action-row">
+        <button id="btnToggleModel" type="button" class="btn btn-blue" onclick="toggleModelAnswer()">
+          📖 解答例を表示（自分の解答と並べて比較）
+        </button>
+        <button type="button" class="btn btn-outline" onclick="clearCurrentEssay()">
+          🧹 この問題の入力をクリア
+        </button>
+      </div>
+
+      <!-- 並列比較エリア -->
+      <div id="essayCompareWrap" class="hidden">
+        <div id="essayMissingAlert" class="wrong-why hidden" style="margin-top:14px;"></div>
+        <div class="essay-compare">
+          <div class="compare-col mine">
+            <div class="compare-col-head">
+              <span>✏️ あなたの解答（指定語句ハイライト）</span>
+              <span id="compareMyCount">0 / 3 語句使用</span>
+            </div>
+            <div id="compareMyText" style="white-space:pre-wrap;"></div>
+          </div>
+          <div class="compare-col model">
+            <div class="compare-col-head">
+              <span>✨ 模範解答（指定語句ハイライト）</span>
+              <span>3 / 3 語句使用</span>
+            </div>
+            <div id="compareModelText" style="white-space:pre-wrap;"></div>
+          </div>
+        </div>
+        <div id="essayPointBox" class="tip-box" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         【大問3】講義内の重要計算・4択予想問題（全6問・誤答詳細解説付き）
+         =================================================================== -->
+    <section id="sec-mc" class="section-card bonus">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SECTION 03 • CALCULATION &amp; CONCEPT PREDICTIONS</span>
+          <h2 class="section-title">【大問3・予想問題】講義内の計算問題 ＆ 重要知識チェック（全6問）</h2>
+        </div>
+        <span id="mcScorePill" class="score-pill">0 / 6 問正解</span>
+      </div>
+      <div id="mcContainer"></div>
+      <div class="action-row" style="margin-top:8px;">
+        <button type="button" class="btn btn-outline" onclick="resetMcQuiz()">🔄 大問3をリセット</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         【大問4・エクストラステージ】講義未出題トピック厳選 予想問題（全10問）
+         =================================================================== -->
+    <section id="sec-extra" class="section-card bonus" style="border-top:4px solid #D97706;">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker" style="color:#D97706;">SECTION 04 • EXTRA STAGE PREDICTED EXAM (10 QUESTIONS)</span>
+          <h2 class="section-title">🌟【大問4・エクストラステージ】未出題範囲 予想問題（全10問）</h2>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--text-secondary);">第10〜12回の講義スライドで扱われたものの、穴埋め・記述・大問3でまだ出題されていない重要論点を厳選！全問解答すると統一リザルト＆解説まとめが表示されます。</p>
+        </div>
+        <span id="phExtraScorePill" class="score-pill">0 / 10 問正解</span>
+      </div>
+      <div id="phExtraContainer"></div>
+      <div class="action-row" style="margin-top:10px;">
+        <button type="button" class="btn btn-primary" style="background:linear-gradient(135deg,#B45309,#D97706);" onclick="showPhExtraSummary()">📊 エクストラ10問のリザルト＆全問解説を見る</button>
+        <button type="button" class="btn btn-outline" onclick="resetPhExtraQuiz()">🔄 エクストラをリセット</button>
+      </div>
+      <div id="phExtraResultBox" class="hidden" style="margin-top:16px;"></div>
+    </section>
+
+    </div><!-- /#panelPractice -->
+
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0;">
+      <strong>MANALAB — 物理の世界と先端技術 第10回〜第12回 試験予想問題</strong>（講義スライド10・11・12準拠）
+    </p>
+  </footer>
+
+  <!-- ご褒美シネマティック・エフェクトムービー オーバーレイ -->
+  <div id="rewardOverlay" class="reward-overlay" role="dialog" aria-modal="true" aria-label="インプット完了ご褒美ムービー">
+    <canvas id="rewardCanvas" class="reward-canvas"></canvas>
+    <div class="cinema-bar top" aria-hidden="true"></div>
+    <div class="cinema-bar bottom" aria-hidden="true"></div>
+    <div id="rewardProgressBar" class="reward-progress-bar" aria-hidden="true"></div>
+
+    <div class="reward-controls-top">
+      <button id="rewardSoundBtn" type="button" class="reward-mini-btn" onclick="toggleRewardSound()">🔊 音 ON</button>
+      <button type="button" class="reward-mini-btn" onclick="closeRewardMovie(false)">✕ スキップ</button>
+    </div>
+
+    <div class="reward-stage">
+      <div class="reward-kicker">⚡ QUANTUM IGNITION • TUNNELING BREAKTHROUGH ⚡</div>
+      <h2 class="reward-title">INPUT COMPLETE!!</h2>
+      <p class="reward-sub">知識エネルギー 100% チャージ完了！さあ、試験予想問題をぶち抜こう！</p>
+      <div class="reward-badges">
+        <span class="reward-badge">✓ 第10回：波動性・トンネル効果・LED</span>
+        <span class="reward-badge">✓ 第11回：放射線・放射年代測定・元素合成</span>
+        <span class="reward-badge">✓ 第12回：重ね合わせ・ニュートリノ振動・量子コンピュータ</span>
+      </div>
+      <div class="reward-actions">
+        <button type="button" class="reward-go-btn" onclick="closeRewardMovie(true)">
+          🚀 いざ STEP 2：試験予想問題へ突入！ →
+        </button>
+        <button type="button" class="reward-ghost-btn" onclick="playRewardMovie(true)">
+          🔁 もう1回見る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../manalab-core.js"></script>
+  <script src="../manalab-changelog.js"></script>
+  <script src="../manalab-diagrams.js"></script>
+  <script src="../manalab-suite.js"></script>
+  <script>
+    /* =====================================================================
+       1. 大問1 穴埋め問題データ（基本 ①〜⑪ ＋ 追加予想 ⑫〜㉔）
+       ===================================================================== */
+    const CLOZE_SETS = {
+      main: {
+        containerIds: { q1: "clozeMainQ1", q2: "clozeMainQ2", q3: "clozeMainQ3" },
+        scorePillId: "mainScorePill",
+        gradeBoxId: "mainGradeBox",
+        gradeScoreId: "mainGradeScore",
+        gradeMsgId: "mainGradeMsg",
+        wrongDetailsId: "mainWrongDetails",
+        blanks: {
+          1: {
+            label: "①",
+            options: ["干渉縞", "偏光", "熱放射"],
+            answer: "干渉縞",
+            wrongReasons: {
+              "偏光": "「偏光」は光（横波）の振動方向が特定の向きに偏る現象であり、2つのスリットの波が重なり合ってできる明暗の縞模様ではありません。",
+              "熱放射": "「熱放射」は温度を持つ物体が電磁波を放出する現象であり、スリットの重ね合わせによる明暗模様とは異なります。"
+            },
+            explanation: "2つのスリットを通過した波の山どうしが重なる場所では強め合って明るく、山と谷が重なる場所では弱め合って暗くなるため、スクリーン上に明暗が交互に並ぶ「干渉縞」が現れます。"
+          },
+          2: {
+            label: "②",
+            options: ["マイケルソン・モーリーの実験", "二重スリット実験", "数値計算"],
+            answer: "二重スリット実験",
+            wrongReasons: {
+              "マイケルソン・モーリーの実験": "マイケルソン・モーリーの実験はエーテルの検出を試み、光速不変（特殊相対性理論の土台）を示した実験です。",
+              "数値計算": "光や電子の波動性を実験的に示した象徴的な実験の名称は「二重スリット実験」です。"
+            },
+            explanation: "2つの細いスリットを通してスクリーン上の干渉縞を観測する「二重スリット実験」により、光だけでなく電子などのミクロな粒子も波の性質（波動性）を持つことが示されました。"
+          },
+          3: {
+            label: "③",
+            options: ["ローレンツ収縮", "相転移", "トンネル効果"],
+            answer: "トンネル効果",
+            wrongReasons: {
+              "ローレンツ収縮": "ローレンツ収縮は光速に近い速さで運動する物体の長さが縮む「特殊相対性理論」の現象です。",
+              "相転移": "相転移は固体・液体・気体など物質の状態（相）が温度・圧力で変化する現象です。"
+            },
+            explanation: "古典力学（ニュートン力学）ではエネルギーが足りず越えられないポテンシャル障壁を、ミクロな粒子が波動性によって確率的に透過してしまう量子力学的現象を「トンネル効果」といいます。"
+          },
+          4: {
+            label: "④",
+            options: ["重陽子", "ミューオン", "クォーク"],
+            answer: "重陽子",
+            wrongReasons: {
+              "ミューオン": "ミューオンは電子の仲間（レプトン）で宇宙線などに含まれ、ピラミッドのラジオグラフィ等に使われますが、太陽のヘリウム3生成の反応相手ではありません。",
+              "クォーク": "クォークは陽子や中性子を構成するさらに小さな素粒子であり、核融合で単独の粒子として陽子と結合してヘリウム3になるわけではありません。"
+            },
+            explanation: "太陽内部の陽子-陽子連鎖反応では、陽子（¹H）どうしが反応してできた「重陽子（²H：陽子1＋中性子1）」に、さらに陽子が結合してヘリウム3（³He：陽子2＋中性子1）が生成されます。"
+          },
+          5: {
+            label: "⑤",
+            options: ["静電気力", "核力", "ローレンツ力"],
+            answer: "核力",
+            wrongReasons: {
+              "静電気力": "静電気力（クーロン力）は正電荷を持つ陽子どうしの間では【斥力（反発する力）】として働き、むしろ近づくのを妨げます。",
+              "ローレンツ力": "ローレンツ力は電磁場中を運動する荷電粒子が受ける力であり、陽子と中性子を原子核に結びつける力ではありません。"
+            },
+            explanation: "陽子や中性子（核子）どうしを強く結びつける「核力」は、原子核サイズ（約 1 fm = 10⁻¹⁵ m）の極めて短い距離でしか働きません。遠距離ではクーロン斥力が邪魔するため、太陽の核融合にはトンネル効果が必要です。"
+          },
+          6: {
+            label: "⑥",
+            options: ["放射線", "イオン", "同位体"],
+            answer: "同位体",
+            wrongReasons: {
+              "放射線": "放射線は電離作用を持つ粒子や電磁波のことであり、原子核の分類名ではありません。",
+              "イオン": "イオンは原子から電子が出入りして電荷を帯びた状態であり、原子核の中性子数の違いではありません。"
+            },
+            explanation: "元素の種類は陽子数（原子番号）で決まります。陽子数が同じ（同じ元素）で中性子数が異なる原子核どうしを「同位体（アイソトープ）」といいます。"
+          },
+          7: {
+            label: "⑦",
+            options: ["水素", "重水素", "三重水素"],
+            answer: "三重水素",
+            wrongReasons: {
+              "水素": "通常の水素（¹H：陽子1・中性子0）は安定な原子核です。",
+              "重水素": "重水素（²H：陽子1・中性子1）も安定な原子核です。不安定で半減期約12年の放射性同位体は三重水素（³H）です。"
+            },
+            explanation: "水素の同位体のうち ¹H（水素）と ²H（重水素）は安定ですが、中性子を2個持つ「三重水素（³H、トリチウム）」は半減期約12年の不安定な放射性同位体で、ベータ崩壊してヘリウム3（³He）になります。"
+          },
+          8: {
+            label: "⑧",
+            options: ["s過程", "r過程", "ホイル状態"],
+            answer: "r過程",
+            wrongReasons: {
+              "s過程": "s過程（slow process）は恒星内部で「ゆっくり」中性子を捕獲する過程です。問題文のキーワード「中性子過剰核を経由して【急速に】生成」に対応するのは r過程（rapid）です。",
+              "ホイル状態": "ホイル状態はヘリウム4が3つ集まって炭素12（¹²C）ができるときの励起状態であり、鉄・ニッケルより重い元素の生成過程ではありません。"
+            },
+            explanation: "鉄（陽子数26）やニッケル（陽子数28）より重い元素はクーロン斥力が強すぎて通常の核融合では作られません。超新星爆発や中性子星合体などで中性子過剰核を経由して急速（rapid）に合成する過程を「r過程」、恒星内部でゆっくり（slow）進む過程を「s過程」といいます。"
+          },
+          9: {
+            label: "⑨",
+            options: ["小さく", "大きく"],
+            answer: "小さく",
+            wrongReasons: {
+              "大きく": "ポテンシャル障壁が【小さい】ときに透過波の確率振幅が大きく、透過確率が高くなります。障壁が【大きい】ときは波が障壁内で強く減衰するため、透過波の確率振幅は「小さく」なります。"
+            },
+            explanation: "トンネル効果は波動関数 ψ = A e^{ikx} + B e^{-ikx}（透過波と反射波の重ね合わせ）で記述され、確率振幅の2乗が観測確率を表します。ポテンシャル障壁が大きいほど透過波の確率振幅 A が小さくなり、透過する確率は低くなります。"
+          },
+          10: {
+            label: "⑩",
+            options: ["ビット", "量子ビット", "オラクル"],
+            answer: "ビット",
+            wrongReasons: {
+              "量子ビット": "量子ビットは「0」と「1」の重ね合わせ状態をとる【量子コンピュータ】の情報単位です。古典コンピュータで0か1のどちらかの値をとるのは「ビット」です。",
+              "オラクル": "オラクルは探索問題で探している要素にだけ異なる結果を与える操作のことであり、古典コンピュータの情報単位ではありません。"
+            },
+            explanation: "現在普及している古典コンピュータでは、2進数の「0」か「1」のどちらかの値をとる「ビット」の組み合わせで文字や10進数などの情報を表します。"
+          },
+          11: {
+            label: "⑪",
+            options: ["量子ビット", "量子アルゴリズム", "量子暗号"],
+            answer: "量子アルゴリズム",
+            wrongReasons: {
+              "量子ビット": "量子ビットは0と1の重ね合わせ状態をとる情報単位（ハードウェア上の状態）であり、問題を解くための「手順」ではありません。",
+              "量子暗号": "量子暗号は量子力学の性質を使って第三者の盗み見を検出する通信セキュリティ技術であり、計算問題を解く手順の総称ではありません。"
+            },
+            explanation: "量子コンピュータの性能を発揮するためには、量子ビットの性質（重ね合わせや確率振幅の干渉など）をうまく活用して問題を解く手順である「量子アルゴリズム」（グローバーやショアのアルゴリズムなど）を考える必要があります。"
+          }
+        },
+        templates: {
+          q1: "量子力学では、原子（約 10⁻¹⁰ m）や原子核（約 10⁻¹⁵ m）といったミクロな粒子の振る舞いを調べる。光が波の性質を持つことは、2つのスリットを通過した波が重なり合ってスクリーン上に明るい線と暗い線が交互に現れる（ {1} ）を観測する（ {2} ）によって示された。\n同様に、電子などのミクロな粒子にも波動性があり、粒子のエネルギーよりも高いポテンシャルを通り抜ける（ {3} ）などの現象が起こる。例えば太陽の内部では、陽子と（ {4} ）が結合してヘリウム3になる核融合反応が起こっている。陽子や中性子を結びつける力である（ {5} ）は近距離でしか働かないため、これはクーロン斥力によるポテンシャルを通り抜けることで起こる量子力学的な現象である。",
+          q2: "原子核の種類は陽子と中性子の数によって決まり、陽子数が同じで中性子数が異なる原子核を（ {6} ）という。同じ元素でも中性子の数によって不安定になることがあり、水素同位体の中で（ {7} ）は半減期が12年ほどの不安定な原子核である。宇宙での元素合成において、中性子過剰核を経由して鉄やニッケルよりも重い元素を急速に生成する過程を（ {8} ）という。",
+          q3: "トンネル効果は、透過波と反射波の重ね合わせによって説明される。ポテンシャル障壁が大きいほど透過波の確率振幅が（ {9} ）、透過する確率は低くなる。古典コンピュータでは、0か1どちらかの値をとる（ {10} ）を使って10進数や文字などの情報を表す。これに対して、量子コンピュータでは、0と1の重ね合わせ状態を利用する。量子の性質をうまく利用して問題を解く手順である（ {11} ）があれば、古典コンピュータでは膨大な時間を要する計算を効率よく実行できる可能性がある。"
+        }
+      },
+
+      extra: {
+        containerIds: { q3: "clozeExtraQ3", q4: "clozeExtraQ4", q5: "clozeExtraQ5" },
+        scorePillId: "extraScorePill",
+        gradeBoxId: "extraGradeBox",
+        gradeScoreId: "extraGradeScore",
+        gradeMsgId: "extraGradeMsg",
+        wrongDetailsId: "extraWrongDetails",
+        blanks: {
+          12: {
+            label: "⑫",
+            options: ["連続スペクトル", "線スペクトル", "ドップラーシフト"],
+            answer: "線スペクトル",
+            wrongReasons: {
+              "連続スペクトル": "連続スペクトルは太陽光の虹のようにあらゆる波長が切れ目なく続く光です。原子の離散エネルギー遷移では特定波長だけの線スペクトルになります。",
+              "ドップラーシフト": "ドップラーシフトは光源の運動による波長の変化であり、離散エネルギー準位間の遷移による放出光ではありません。"
+            },
+            explanation: "原子は離散的なエネルギー準位（基底状態・励起状態）を持ち、高い状態から低い状態へ遷移する際にそのエネルギー差に等しい特定の電磁波を放出するため、「線スペクトル」が観測されます。"
+          },
+          13: {
+            label: "⑬",
+            options: ["井戸型ポテンシャル", "重力ポテンシャル", "球対称ポテンシャル"],
+            answer: "井戸型ポテンシャル",
+            wrongReasons: {
+              "重力ポテンシャル": "重力ポテンシャル U=mgy はマクロな物体の落下を扱うニュートン力学のポテンシャルです。",
+              "球対称ポテンシャル": "第10回スライドで原子・原子核の引力を長さ L の空間閉じ込めとして単純化したモデルは「井戸型ポテンシャル」です。"
+            },
+            explanation: "長さ L の空間に閉じ込められた電子を単純化した「井戸型ポテンシャル」では、端で波が0になる境界条件から波長が λ = 2L, L, 2L/3, … と離散的な値だけをとります。"
+          },
+          14: {
+            label: "⑭",
+            options: ["n型半導体", "p型半導体", "超伝導体"],
+            answer: "n型半導体",
+            wrongReasons: {
+              "p型半導体": "p型半導体はケイ素にホウ素などを添加して「ホール（正孔）」が余った状態の半導体です。自由電子が余るのは n型（negative）です。",
+              "超伝導体": "超伝導体は極低温で電気抵抗が0になる物質であり、不純物添加で自由電子を増やした半導体ではありません。"
+            },
+            explanation: "ケイ素にリンなどの不純物を添加してキャリアとなる自由電子が余ったものを「n型半導体」、ホウ素などを添加してホール（正孔）が余ったものを「p型半導体」といいます。"
+          },
+          15: {
+            label: "⑮",
+            options: ["空乏層", "電離層", "対流層"],
+            answer: "空乏層",
+            wrongReasons: {
+              "電離層": "電離層は地球の上空大気にあり電波を反射する層であり、半導体の接合構造ではありません。",
+              "対流層": "対流層は地球大気や太陽内部の熱対流の領域です。"
+            },
+            explanation: "p型半導体とn型半導体を接合した pn接合 の境界付近では、電子とホールが打ち消し合ってキャリアがほとんど存在しない「空乏層」が生じ、一方向にのみ電流が流れやすい整流作用が生まれます。"
+          },
+          16: {
+            label: "⑯",
+            options: ["電離作用", "屈折作用", "磁化作用"],
+            answer: "電離作用",
+            wrongReasons: {
+              "屈折作用": "屈折は媒質境界で波の進行方向が曲がる現象であり、放射線の定義ではありません。",
+              "磁化作用": "磁化は物質が磁気を帯びる現象であり、電子を弾き飛ばす作用ではありません。"
+            },
+            explanation: "第11回スライド p.4 の定義：原子や分子から電子を弾き飛ばす「電離作用」を持つ粒子（α線・β線・中性子線）や高エネルギー電磁波（X線・γ線）を放射線といいます。"
+          },
+          17: {
+            label: "⑰",
+            options: ["ラジオグラフィ", "トポグラフィ", "クロマトグラフィ"],
+            answer: "ラジオグラフィ",
+            wrongReasons: {
+              "トポグラフィ": "トポグラフィは地形や表面の凹凸分布の測量・表現を指します。",
+              "クロマトグラフィ": "クロマトグラフィは化学物質の混合物を分離・分析する手法です。"
+            },
+            explanation: "X線レントゲン検査や、宇宙から飛来するミューオンを用いたクフ王のピラミッド内部空間発見のように、放射線の透過性を使って物体内部の構造を調べる手法を「ラジオグラフィ」といいます。"
+          },
+          18: {
+            label: "⑱",
+            options: ["アルファ崩壊", "ベータ崩壊", "核分裂"],
+            answer: "ベータ崩壊",
+            wrongReasons: {
+              "アルファ崩壊": "アルファ崩壊はヘリウム4原子核（陽子2＋中性子2）を放出する崩壊であり、中性子が陽子に変わる崩壊ではありません。",
+              "核分裂": "核分裂はウランなどの重い原子核が2つの原子核に割れる反応です。"
+            },
+            explanation: "三重水素（³H）のように中性子が多く不安定な原子核は、中性子が電子（ベータ線）などを放出して陽子に変化する「ベータ崩壊」によって安定な原子核（³He）へ変わります。"
+          },
+          19: {
+            label: "⑲",
+            options: ["ホイル状態", "基底状態", "超伝導状態"],
+            answer: "ホイル状態",
+            wrongReasons: {
+              "基底状態": "基底状態は最もエネルギーが低い安定状態であり、3つのヘリウム4が一時的に結合する共鳴励起状態（ホイル状態）とは異なります。",
+              "超伝導状態": "超伝導状態は低温で電気抵抗がゼロになる状態であり、恒星内部の炭素合成とは無関係です。"
+            },
+            explanation: "ビッグバン直後は質量数 A=5, 8 の安定同位体が存在しないため重い元素ができにくかったのですが、重い恒星内部ではヘリウム4（⁴He）が3つ集まった特殊な励起状態である「ホイル状態」を経由して炭素12（¹²C）が生成されます。"
+          },
+          20: {
+            label: "⑳",
+            options: ["波動関数", "状態方程式", "運動方程式"],
+            answer: "波動関数",
+            wrongReasons: {
+              "状態方程式": "状態方程式（PV=nRT など）は気体の圧力・体積・温度を結ぶ熱力学の式です。",
+              "運動方程式": "運動方程式（F=ma）は古典力学（ニュートン力学）で粒子の軌道を求める式であり、確率振幅を含む量子状態の記述には波動関数 ψ を使います。"
+            },
+            explanation: "第12回 p.2：トンネル効果や重ね合わせなどの量子状態は、電子などの状態を表す「波動関数（ψ）」によって記述され、その係数である確率振幅の2乗が観測確率を表します。"
+          },
+          21: {
+            label: "㉑",
+            options: ["ニュートリノ振動", "熱振動", "プラズマ振動"],
+            answer: "ニュートリノ振動",
+            wrongReasons: {
+              "熱振動": "熱振動は結晶中の原子などが熱エネルギーで揺れる現象です。",
+              "プラズマ振動": "プラズマ振動は電離気体（プラズマ）中の電子密度の集団振動であり、ニュートリノの種類の変化とは無関係です。"
+            },
+            explanation: "空気シャワーで生じたニュートリノは3種類の重ね合わせ状態にあり、観測装置（スーパーカミオカンデなど）へ届くまでに確率振幅が変化して別の種類のニュートリノに変わる現象を「ニュートリノ振動」といいます。"
+          },
+          22: {
+            label: "㉒",
+            options: ["オラクル", "スピン", "バンドギャップ"],
+            answer: "オラクル",
+            wrongReasons: {
+              "スピン": "スピンは電子などが持つ固有の角運動量（上向き・下向き）であり、探索問題の判定操作ではありません。",
+              "バンドギャップ": "バンドギャップは半導体におけるエネルギー差であり、LED発光などに関係する概念です。"
+            },
+            explanation: "第12回 p.10：N個の要素の中から特定の要素を探索するとき、探している要素にだけ異なる結果（探している要素なら1、それ以外なら0、量子版では符号反転）を与える操作を「オラクル」といいます。"
+          },
+          23: {
+            label: "㉓",
+            options: ["グローバーのアルゴリズム", "ショアのアルゴリズム", "ダイクストラ法"],
+            answer: "グローバーのアルゴリズム",
+            wrongReasons: {
+              "ショアのアルゴリズム": "ショアのアルゴリズムは大きな整数の【素因数分解】を高速に解く量子アルゴリズムです。N個の要素からの【探索】を約 √N 回で行うのは「グローバーのアルゴリズム」です。",
+              "ダイクストラ法": "ダイクストラ法はグラフの最短経路を求める古典アルゴリズムです。"
+            },
+            explanation: "N個の要素から目的の要素を探す問題で、全要素の確率振幅を 1/√N にして「オラクルで符号反転→平均値に対して折り返し」を繰り返すことで、古典の平均 N/2 回に対しおよそ √N 回で探索できる量子アルゴリズムが「グローバーのアルゴリズム」です。"
+          },
+          24: {
+            label: "㉔",
+            options: ["ショアのアルゴリズム", "グローバーのアルゴリズム", "耐量子暗号"],
+            answer: "ショアのアルゴリズム",
+            wrongReasons: {
+              "グローバーのアルゴリズム": "グローバーのアルゴリズムはデータベースなどの【探索】を高速化するアルゴリズムであり、素因数分解に特化したアルゴリズムはショアのアルゴリズムです。",
+              "耐量子暗号": "耐量子暗号は量子コンピュータでも解読されないように開発が進められている【新しい暗号方式】の名称であり、素因数分解を解くアルゴリズムではありません。"
+            },
+            explanation: "現行の暗号通信（RSA暗号など）は素因数分解の難しさを利用していますが、素因数分解を高速に解く量子アルゴリズムである「ショアのアルゴリズム」が考案されており、対策として「耐量子暗号」や盗聴を検出できる「量子暗号」の開発が進められています。"
+          }
+        },
+        templates: {
+          q3: "原子は離散的なエネルギーをもち、励起状態から基底状態など低い状態へ遷移することで特定の波長の電磁波を放出する。これを（ {12} ）という。原子や原子核の引力を長さ L の閉じ込め空間として単純化した（ {13} ）では、境界条件から電子の波長やエネルギーが離散的な値となる。\nまた半導体にリンなどの不純物を添加して自由電子が余った状態にしたものを（ {14} ）といい、p型半導体と組み合わせたpn接合の境界付近にはキャリアがほとんどない（ {15} ）が生じる。",
+          q4: "原子や分子から電子を弾き飛ばす（ {16} ）を持つ粒子や高エネルギー電磁波を放射線という。X線レントゲンや宇宙線ミューオンによるピラミッド調査のように、放射線の透過性を利用して物体の内部構造を調べる手法を（ {17} ）という。\nまた、中性子数が多く不安定な原子核は、中性子が陽子に変化する（ {18} ）によって安定化する。重い恒星の内部では、ヘリウム4が3つ集まった（ {19} ）を経由して炭素12が生成される。",
+          q5: "量子力学では電子などの状態は（ {20} ）で記述され、確率振幅の2乗が観測確率を表す。空気シャワーで発生したニュートリノが飛行中に確率振幅を変化させ、別の種類に変わる現象を（ {21} ）という。\n探索問題で探している要素にだけ異なる結果を与える操作を（ {22} ）といい、古典では平均 N/2 回かかる探索をおよそ √N 回で行える量子アルゴリズムとして（ {23} ）が知られている。また、現行暗号が依存する素因数分解を高速に解く（ {24} ）も考案されており、耐量子暗号や量子暗号の研究が進んでいる。"
+        }
+      }
+    };
+
+    /* =====================================================================
+       2. 大問2 記述問題データ（サンプルA・B ＋ 追加予想C・D）
+       ===================================================================== */
+    const ESSAY_PROBLEMS = [
+      {
+        id: "A",
+        label: "問題A（第10回 講義内課題）",
+        shortTitle: "LEDが発光する仕組み",
+        prompt: "以下の語句を使って、LEDが発光する仕組みについて説明せよ。",
+        keywords: ["電子", "半導体", "バンドギャップ"],
+        modelAnswer:
+          "発光ダイオード（LED）では、p型半導体とn型半導体を組み合わせたpn接合に順方向電圧をかけることで電子やホールが移動・再結合し、その際のエネルギー差であるバンドギャップに応じた光エネルギーを放出する。このように半導体のpn接合を利用して電気エネルギーを光エネルギーに変換することで発光し、用いる半導体の材料によってバンドギャップの大きさが異なるため、様々な波長（色）の光を出すことができる。",
+        point: "採点ポイント：①p型半導体とn型半導体の「pn接合」に言及する、②「電子」とホールが再結合して電気エネルギー→光エネルギーに変換される流れを書く、③半導体の材料による「バンドギャップ」の差が光の波長（色）の違いになることまで書くと満点！"
+      },
+      {
+        id: "B",
+        label: "問題B（第11回 講義内課題）",
+        shortTitle: "放射年代測定の仕組み",
+        prompt: "以下の語句を使って、放射年代測定について説明せよ。",
+        keywords: ["炭素", "ウラン", "半減期"],
+        modelAnswer:
+          "放射年代測定とは、不安定な放射性同位体が崩壊して元の量の半分になるまでの時間である半減期が元素ごとに一定であることを利用し、試料に含まれる放射性同位体の残存割合から年代を推定する手法である。比較的短い年代（数万年程度まで）の遺跡や生物遺骸の測定には半減期が約5730年の放射性炭素（炭素14）が用いられ、岩石や地球の年齢のような数億〜数十億年規模の非常に古い年代の測定には、半減期が非常に長いウランなどが用いられる。",
+        point: "採点ポイント：①「半減期」の定義（元の量の半分になる時間・一定）と残存割合から年代を推定する原理を書く、②数万年規模の生物遺骸には「炭素」（¹⁴C：半減期約5,000〜5,730年、¹²Cとの比）を使うこと、③恐竜時代や地球年齢など超古い年代には半減期の長い「ウラン」を使う対比を書くと完璧！"
+      },
+      {
+        id: "C",
+        label: "問題C（第10回 予想問題）",
+        shortTitle: "太陽の核融合とトンネル効果",
+        prompt: "以下の語句を使って、太陽の内部で核融合反応が起こる仕組みについて説明せよ。",
+        keywords: ["トンネル効果", "クーロン斥力", "核力"],
+        modelAnswer:
+          "太陽の内部では陽子などの正電荷を持つ粒子が結合する核融合反応が起こっている。遠距離では正電荷どうしのクーロン斥力が強く働くため、太陽中心の温度における陽子のエネルギーだけでは古典力学的にポテンシャル障壁を越えて近づくことができない。しかし、ミクロな粒子は波動性を持つため、エネルギーより高い障壁を確率的に透過するトンネル効果によって近づくことができ、極めて短い距離でのみ働く核力によって結合することで核融合反応が起きる。",
+        point: "採点ポイント：①正電荷どうしには「クーロン斥力」が働き通常は近づけないこと、②陽子のエネルギーは障壁の約0.002倍しかなく古典的には不可能であること、③「トンネル効果」で通り抜けた先で近距離力である「核力」が働いて結合する因果関係を書けば満点！"
+      },
+      {
+        id: "D",
+        label: "問題D（第11回 予想問題）",
+        shortTitle: "宇宙における重い元素の合成",
+        prompt: "以下の語句を使って、宇宙で炭素や鉄より重い元素が生成される仕組みについて説明せよ。",
+        keywords: ["ホイル状態", "s過程", "r過程"],
+        modelAnswer:
+          "ビッグバン直後は質量数5や8の安定同位体がないためヘリウムやリチウムより重い元素はほとんど作られなかったが、重い恒星内部ではヘリウム4が3つ集まったホイル状態を経由して炭素12が生成され、さらに核融合で鉄やニッケルまでが作られる。鉄やニッケルより重い元素はクーロン斥力が強く通常の核融合では作れないため、恒星内部で中性子をゆっくり捕獲するs過程や、超新星爆発・中性子星合体などで中性子過剰核を経由して急速に合成するr過程によって形成される。",
+        point: "採点ポイント：①「ホイル状態」（⁴He×3→¹²C）で炭素ができること、②鉄・ニッケルまでで通常の核融合が止まる理由（クーロン斥力）、③それより重い元素は「s過程（ゆっくり）」と「r過程（超新星爆発・中性子星合体で急速）」で作られる流れを整理しよう！"
+      },
+      {
+        id: "E",
+        label: "問題E（第12回 講義内課題）",
+        shortTitle: "ニュートリノ振動の仕組み",
+        prompt: "以下の語句を使って、ニュートリノ振動について説明せよ。",
+        keywords: ["重ね合わせ", "確率振幅", "スーパーカミオカンデ"],
+        modelAnswer:
+          "空気シャワーによって生成されたニュートリノは、電子ニュートリノ・ミューニュートリノ・タウニュートリノの3種類の重ね合わせ状態になっており、それぞれの確率振幅が大きい種類ほど観測される確率が高い。ニュートリノが飛行するうちにこの確率振幅が時間とともに変化して他の種類のニュートリノに変わる現象をニュートリノ振動といい、岐阜県飛騨市神岡町のスーパーカミオカンデにおいて、上空から来るミューニュートリノに比べて地球の裏側から長い距離を飛んで来るミューニュートリノの個数が減少していることが観測されたことで明らかになった。",
+        point: "採点ポイント：①3種類のニュートリノの「重ね合わせ」状態（ψ = Aψ_e + Bψ_μ + Cψ_τ）にあること、②飛行中に「確率振幅」が変化して別の種類に変わること、③「スーパーカミオカンデ」で上空からと地球の裏側から来るミューニュートリノの個数が異なっていた（遠くから来るミューニュートリノが減少）事実を結びつければ満点！"
+      },
+      {
+        id: "F",
+        label: "問題F（第12回 予想問題）",
+        shortTitle: "量子コンピュータと次世代暗号",
+        prompt: "以下の語句を使って、量子コンピュータの特徴と暗号通信への影響について説明せよ。",
+        keywords: ["量子ビット", "量子アルゴリズム", "耐量子暗号"],
+        modelAnswer:
+          "古典コンピュータが0か1のどちらかの値をとるビットを用いるのに対し、量子コンピュータでは0と1の重ね合わせ状態をとる量子ビットを用いる。この量子ビットの性質をうまく活用して問題を解く手順である量子アルゴリズム（探索を高速化するグローバーのアルゴリズムや、素因数分解を高速に解くショアのアルゴリズムなど）により、古典コンピュータでは膨大な時間のかかる計算を効率よく実行できる可能性がある。そのため、素因数分解の難しさに依存する現行の暗号通信が解読される恐れがあり、量子コンピュータでも解読されない耐量子暗号や盗聴を検出できる量子暗号の開発が進められている。",
+        point: "採点ポイント：①古典のビットと対比して0と1の重ね合わせを使う「量子ビット」を説明、②グローバーやショアのような「量子アルゴリズム」で探索や素因数分解を高速化できること、③現行RSA暗号の危険性から「耐量子暗号」（および量子暗号）の開発が進んでいる流れを書けば完璧！"
+      }
+    ];
+
+    /* =====================================================================
+       3. 大問3 計算・4択予想問題（全4問・誤答ピンポイント解説付き）
+       ===================================================================== */
+    const MC_QUESTIONS = [
+      {
+        id: "mc1",
+        tag: "第10回 p.13 講義内計算問題",
+        prompt: "太陽の中心付近（温度 T = 1.5×10⁷ K）での陽子の典型的なエネルギー k_B T は、陽子どうしが距離 r = 2.0 fm まで近づいたときのクーロンエネルギー V(r) のおよそ何倍か？",
+        hint: "ヒント：ボルツマン定数 k_B = 8.6×10⁻⁵ eV/K\nクーロンエネルギー V(r) = (1.4×10⁶) / r(fm)  [eV]",
+        choices: ["0.002 倍", "0.2 倍", "20 倍", "2,000 倍"],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "0.2 倍だと指数（10のべき乗）を2桁見誤っています。k_B T ≒ 1.29×10³ eV、V(2 fm) = 7.0×10⁵ eV なので約 10⁻³ オーダーになります。",
+          2: "もし 20 倍もあれば古典力学だけで楽に障壁を越えられてしまいますが、実際はまったくエネルギーが足りずトンネル効果が必要です。",
+          3: "分子と分母を逆に計算すると約 540 倍〜1000 倍オーダーになってしまいます。求めるのは (陽子エネルギー) ÷ (クーロンエネルギー) です。"
+        },
+        explanation: "① 陽子の熱エネルギー：k_B T = (8.6×10⁻⁵) × (1.5×10⁷) = 1.29×10³ eV（約 1,290 eV）\n② クーロンエネルギー：V(2.0 fm) = 1.4×10⁶ / 2.0 = 7.0×10⁵ eV（700,000 eV）\n③ 比：(1.29×10³) / (7.0×10⁵) ≒ 0.00184 ≒ 0.002 倍！\n古典的には約500分の1しかエネルギーがないのに核融合が起きるのは、まさに「トンネル効果」のおかげです。"
+      },
+      {
+        id: "mc2",
+        tag: "第11回 p.14 講義内計算問題",
+        prompt: "半減期が 5,000 年の放射性同位体（炭素14など）は、50,000 年が経過するとはじめの個数と比べておよそどのくらいの割合になっているか？",
+        hint: "ヒント：5,000 年ごとに個数が 1/2 になる（50,000 ÷ 5,000 = 10 回半減）",
+        choices: ["約 1/4", "約 1/10", "約 1/100", "約 1/1,000"],
+        correctIndex: 3,
+        wrongReasons: {
+          0: "1/4 = (1/2)² になるのは 2 回半減した 10,000 年後です。",
+          1: "10回半減するからといって単純に 1/10 になるわけではありません！毎回「半分（×1/2）」になる指数減少なので (1/2)¹⁰ を計算します。",
+          2: "1/100 に近いのは 6〜7 回半減した 30,000〜35,000 年後です。"
+        },
+        explanation: "50,000 年は半減期 5,000 年のちょうど 10 回分です。よって残存割合は\n(1/2)¹⁰ = 1 / 1,024 ≒ 1 / 1,000（約 0.1%）となります。\nこのように 5万年〜10万年も経つと ¹⁴C はごくわずか（10万年後には約 0.0006%）になってしまうため、恐竜時代など数億年前の測定には半減期の長いウランなどを使います。"
+      },
+      {
+        id: "mc3",
+        tag: "第10回 重要知識予想",
+        prompt: "原子の大きさ（約 10⁻¹⁰ m）と原子核の大きさ（約 10⁻¹⁵ m）、および井戸型ポテンシャルのサイズ L とエネルギーの関係について正しいものはどれか？",
+        choices: [
+          "原子は 0.1 nm、原子核は 1 fm であり、空間サイズ L が小さい原子核のほうが閉じ込めエネルギーは【大きく】なる",
+          "原子は 1 fm、原子核は 0.1 nm であり、空間サイズ L が大きいほうがエネルギーは大きくなる",
+          "原子と原子核の大きさはほぼ同じ（約 10⁻¹⁰ m）である",
+          "井戸型ポテンシャルの中では波長は連続的な任意の値をとれる"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "原子と原子核の大きさが逆です（原子 10⁻¹⁰ m = 0.1 nm の中に 10万分の1のサイズの原子核 10⁻¹⁵ m = 1 fm があります）。",
+          2: "原子核は原子の約 10万分の1（10⁻⁵ 倍）という極めて小さなサイズです。",
+          3: "閉じ込められた境界条件により、波長は λ = 2L, L, 2L/3, … のように「離散的な値」しかとれません。"
+        },
+        explanation: "第10回 p.3・p.16 の重要ポイント：\n・原子の大きさ：10⁻¹⁰ m = 0.1 nm ／ 原子核の大きさ：10⁻¹⁵ m = 1 fm\n・閉じ込め空間の長さ L が小さいほど波長 λ が短くなり、量子力学的エネルギーは大きくなります（だから化学反応より原子核反応の方が桁違いに大きなエネルギーを出します）。"
+      },
+      {
+        id: "mc4",
+        tag: "第11回 重要知識予想",
+        prompt: "放射線の種類と、ビッグバン直後の元素合成に関する記述として正しいものはどれか？",
+        choices: [
+          "アルファ線の正体はヘリウム4原子核、ベータ線の正体は電子、X線やガンマ線は高エネルギーの電磁波である。また質量数 A = 5, 8 の安定同位体がないためビッグバン直後は重い元素がほとんど作られなかった",
+          "アルファ線の正体は電子であり、ガンマ線は中性子の流れである",
+          "ビッグバン直後の核融合だけで、すでにウランや金などの重い元素が大量に作られた",
+          "ニホニウムなどの超重元素は自然界の岩石の中に大量に存在している"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "アルファ線はヘリウム4原子核（⁴He）、ベータ線が電子、ガンマ線・X線が高エネルギーの電磁波です。",
+          2: "ビッグバン直後にできたのは主に水素・ヘリウムとわずかなリチウムまでで、炭素以上は恒星内部や超新星爆発・中性子星合体で作られます。",
+          3: "第11回 p.25 の通り、ニホニウムなどの超重元素や中性子過剰核は自然界に存在しないため、大型加速器で人工的に生成します。"
+        },
+        explanation: "第11回スライドの重要まとめ：\n・放射線：α線（⁴He原子核）、β線（電子）、中性子線、X線・γ線（高エネルギー電磁波）\n・ビッグバン後：質量数 A = 5, 8 に安定同位体が存在しない壁があるためヘリウム・リチウム程度で止まり、炭素以降は恒星内部のホイル状態、鉄・ニッケルより重い元素は s過程・r過程で作られました。"
+      },
+      {
+        id: "mc5",
+        tag: "第12回 p.17 講義内計算問題",
+        prompt: "グローバーのアルゴリズムを使って 4つの要素（N = 4）から 1つを探すとき、ステップ2（目的要素の振幅を反転）とステップ3（平均値に対して全要素の振幅を折り返す）を何回繰り返すと、探している要素の確率振幅が 0.9 を超えるか？",
+        hint: "ヒント：\n・ステップ1：4つすべての要素に同じ確率振幅 1/√4 = 1/2 (= 0.5) を与える\n・ステップ2：探している要素のみ符号反転（−1/2）\n・ステップ3：4要素の平均値 μ を求め、各振幅 a を 2μ − a に折り返す",
+        choices: ["1 回", "2 回", "3 回", "4 回"],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "N = 4 の場合、1回目のステップ3ですでに確率振幅が 1.0（確率 100%）に到達します！2回繰り返すと逆に平均値折り返しで振幅が小さくなってしまいます（行き過ぎ）。",
+          2: "3回繰り返すと N = 4 では大きく振動してしまい、目的要素の振幅は 0.9 を下回ります。1回目を丁寧に手で計算してみましょう！",
+          3: "古典の総当たりでも最大 N−1 = 3 回、平均 2 回です。グローバーでは N = 4 ならたった 1 回で振幅 1.0 に達します。"
+        },
+        explanation: "【ステップごとの厳密計算（N = 4）】\n① ステップ1（初期化）：4要素の振幅はすべて (+0.5, +0.5, +0.5, +0.5)\n② 1回目・ステップ2（オラクル反転）：探す要素だけ反転 → (+0.5, +0.5, +0.5, −0.5)\n③ 4要素の平均値 μ = (0.5 + 0.5 + 0.5 − 0.5) ÷ 4 = 1.0 ÷ 4 = +0.25\n④ 1回目・ステップ3（平均値 0.25 に対して折り返し：2μ − a）：\n   ・探す要素：2 × 0.25 − (−0.5) = 0.5 + 0.5 = 1.0（いきなり 0.9 超え＆確率 100%！）\n   ・その他の3要素：2 × 0.25 − 0.5 = 0\nよって正解は【1 回】です！"
+      },
+      {
+        id: "mc6",
+        tag: "第12回 計算量・暗号知識予想",
+        prompt: "N = 10⁸ 個の要素からの探索におけるオラクル使用回数の比較、および量子コンピュータと暗号に関する記述として正しいものはどれか？",
+        choices: [
+          "古典では平均 N/2 = 5×10⁷ 回だがグローバーのアルゴリズムでは約 √N = 10⁴ 回で探索できる。また量子暗号は第三者が盗み見ると光子が変化するため盗聴を検出できる",
+          "グローバーのアルゴリズムではオラクルを平均 N² = 10¹⁶ 回使う必要があり、ショアのアルゴリズムで探索を高速化する",
+          "現行のRSA暗号は足し算の難しさを利用しているため、量子コンピュータでもショアのアルゴリズムでも絶対に解読できない",
+          "量子暗号と耐量子暗号はまったく同じ意味であり、どちらも第三者の盗み見を検出できない"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "計算量とアルゴリズム名が逆＆誤りです。探索を約 √N = 10⁴ 回に高速化するのが「グローバー」、素因数分解を高速化するのが「ショア」です。",
+          2: "RSA暗号は「素因数分解」の難しさを利用しており、ショアのアルゴリズムによって実用的な時間で解読される恐れがあるため、耐量子暗号への移行が進められています。",
+          3: "「耐量子暗号」は量子計算でも解けない数学的暗号方式、「量子暗号（量子鍵配送）」は量子の性質を使って盗聴（光子の変化・消失）を検出できる仕組みという違いがあります。"
+        },
+        explanation: "第12回 p.16・18・19 の超重要まとめ：\n・N = 10⁸ の探索：古典は平均 N/2 = 5×10⁷ 回 vs グローバーはおよそ √N = 10⁴ 回（5,000倍高速！）。\n・RSA暗号（素因数分解の難しさ）← ショアのアルゴリズムが脅威 → 対策として「耐量子暗号」の開発が進行中。\n・量子暗号（量子鍵配送＋ワンタイムパッド）：第三者が盗み見ると光子が変化・消失するため盗聴を検出できる！"
+      }
+    ];
+
+    /* =====================================================================
+       4. 進捗管理（localStorage: MANALABホームと自動連携）
+       ===================================================================== */
+    const STORAGE_KEY = "physics_10_11_progress_v1";
+
+    function loadProgress() {
+      const emptyEssays = { A: "", B: "", C: "", D: "", E: "", F: "" };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            mainBest: null,
+            extraBest: null,
+            mcSolved: [],
+            essays: { ...emptyEssays },
+            essaysCompleted: []
+          };
+        }
+        const p = JSON.parse(raw);
+        return {
+          mainBest: typeof p.mainBest === "number" ? p.mainBest : null,
+          extraBest: typeof p.extraBest === "number" ? p.extraBest : null,
+          mcSolved: Array.isArray(p.mcSolved) ? p.mcSolved : [],
+          essays: p.essays && typeof p.essays === "object" ? { ...emptyEssays, ...p.essays } : { ...emptyEssays },
+          essaysCompleted: Array.isArray(p.essaysCompleted) ? p.essaysCompleted : []
+        };
+      } catch (e) {
+        return { mainBest: null, extraBest: null, mcSolved: [], essays: { ...emptyEssays }, essaysCompleted: [] };
+      }
+    }
+
+    let progress = loadProgress();
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+      updateOverallStatus();
+    }
+
+    function updateOverallStatus() {
+      const mainTotal = Object.keys(CLOZE_SETS.main.blanks).length;
+      const extraTotal = Object.keys(CLOZE_SETS.extra.blanks).length;
+      const m = progress.mainBest !== null ? `${progress.mainBest}/${mainTotal}` : "未採点";
+      const ex = progress.extraBest !== null ? `${progress.extraBest}/${extraTotal}` : "未採点";
+      const mc = `${progress.mcSolved.length}/${MC_QUESTIONS.length}`;
+      const es = `${progress.essaysCompleted.length}/${ESSAY_PROBLEMS.length}`;
+      document.getElementById("overallStatus").textContent =
+        `大問1: ${m} ／ 追加穴埋め: ${ex} ／ 記述3語句クリア: ${es} ／ 計算4択: ${mc}`;
+    }
+
+    /* =====================================================================
+       5. 大問1 穴埋め描画・採点・リセット
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderClozeSet(setKey) {
+      const cfg = CLOZE_SETS[setKey];
+      Object.entries(cfg.templates).forEach(([qKey, tpl]) => {
+        const el = document.getElementById(cfg.containerIds[qKey]);
+        const html = escapeHtml(tpl)
+          .replace(/\n/g, "<br />")
+          .replace(/\{(\d+)\}/g, (_, numStr) => {
+            const b = cfg.blanks[numStr];
+            const optsHtml = b.options
+              .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+              .join("");
+            return `
+              <span class="blank-wrap" id="blankWrap_${numStr}">
+                <span class="blank-num">${b.label}</span>
+                <select id="blankSel_${numStr}" class="blank-select" aria-label="空欄${b.label}の選択">
+                  <option value="">選択してください</option>
+                  ${optsHtml}
+                </select>
+                <span id="blankTag_${numStr}" class="blank-answer-tag hidden"></span>
+              </span>
+            `;
+          });
+        el.innerHTML = html;
+      });
+    }
+
+    function gradeClozeSet(setKey) {
+      const cfg = CLOZE_SETS[setKey];
+      const keys = Object.keys(cfg.blanks);
+      const total = keys.length;
+      let correctCount = 0;
+      const wrongItems = [];
+
+      keys.forEach((k) => {
+        const b = cfg.blanks[k];
+        const sel = document.getElementById(`blankSel_${k}`);
+        const tag = document.getElementById(`blankTag_${k}`);
+        const val = sel.value;
+        const isCorrect = val === b.answer;
+
+        sel.classList.remove("is-correct", "is-wrong");
+        tag.classList.remove("hidden", "ok", "ng");
+
+        if (isCorrect) {
+          correctCount++;
+          sel.classList.add("is-correct");
+          tag.classList.add("ok");
+          tag.textContent = "✓ 正解";
+        } else {
+          sel.classList.add("is-wrong");
+          tag.classList.add("ng");
+          tag.textContent = `✕ 正解：${b.answer}`;
+          wrongItems.push({ num: k, blank: b, chosen: val });
+        }
+      });
+
+      // スコア保存（最高点記録）＋ MANALAB SRS/学習ログ同期
+      if (setKey === "main") {
+        progress.mainBest = progress.mainBest === null ? correctCount : Math.max(progress.mainBest, correctCount);
+      } else {
+        progress.extraBest = progress.extraBest === null ? correctCount : Math.max(progress.extraBest, correctCount);
+      }
+      saveProgress();
+      if (window.ManalabCore) {
+        window.ManalabCore.recordReview("ph", `cloze_${setKey}`, {
+          isCorrect: correctCount === total,
+          confidence: correctCount === total ? "high" : "mid",
+          title: setKey === "main" ? "大問1 穴埋め基本（①〜⑪）" : "大問1 追加穴埋め（⑫〜㉔）",
+          unit: setKey
+        });
+      }
+
+      // ヘッダーピル＆結果ボックス更新
+      const pill = document.getElementById(cfg.scorePillId);
+      pill.textContent = `${correctCount} / ${total} 問正解`;
+      pill.className = `score-pill ${correctCount === total ? "perfect" : "graded"}`;
+
+      const box = document.getElementById(cfg.gradeBoxId);
+      box.className = `grade-summary ${correctCount === total ? "perfect" : ""}`;
+      document.getElementById(cfg.gradeScoreId).textContent = `${correctCount} / ${total} 問正解`;
+      document.getElementById(cfg.gradeMsgId).textContent =
+        correctCount === total
+          ? "🎉 全問正解！この範囲はバッチリです！"
+          : `間違えた ${wrongItems.length} 空欄の解説を確認して、もう一度挑戦しましょう！`;
+
+      const wrongContainer = document.getElementById(cfg.wrongDetailsId);
+      wrongContainer.innerHTML = "";
+
+      const allItems = keys.map((k, idx) => {
+        const b = cfg.blanks[k];
+        const sel = document.getElementById(`blankSel_${k}`);
+        const val = sel ? sel.value : "";
+        const isCorrect = val === b.answer;
+        const chosenLabel = val ? val : "（未選択）";
+        const specificWhy = !isCorrect
+          ? (val && b.wrongReasons && b.wrongReasons[val]
+              ? b.wrongReasons[val]
+              : "空欄が未選択でした。前後の文脈とキーワードを確認して選びましょう。")
+          : "";
+        return {
+          number: b.label || (idx + 1),
+          isCorrect,
+          unanswered: !val,
+          tag: setKey === "main" ? "大問1 基本穴埋め" : "大問1 追加予想",
+          prompt: `空欄 ${b.label}（選択肢：${(b.options || []).join(" / ")}）`,
+          userAnswer: chosenLabel,
+          correctAnswer: b.answer,
+          wrongReason: specificWhy,
+          explanation: b.explanation
+        };
+      });
+
+      if (window.ManalabSuite && typeof window.ManalabSuite.renderExamResult === "function") {
+        window.ManalabSuite.renderExamResult(wrongContainer, {
+          subject: "ph",
+          modeLabel: setKey === "main" ? "大問1 基本穴埋め（①〜⑪）" : "大問1 追加予想穴埋め（⑫〜㉔）",
+          total,
+          correct: correctCount,
+          message:
+            correctCount === total
+              ? "🎉 全空欄パーフェクト！すべての空欄の根拠も下の『今回の解答結果』からいつでも確認できます。"
+              : `全 ${total} 空欄のうち ${correctCount} 空欄正解！下の「不正解・未回答のみ」で解説を確認して解き直しましょう。`,
+          actions: [
+            ...(wrongItems.length > 0
+              ? [{ label: `🔥 間違えた ${wrongItems.length} 空欄だけやり直す`, variant: "danger", onClick: () => retryWrongCloze(setKey) }]
+              : []),
+            { label: "🔄 すべてリセットして再挑戦", onClick: () => resetClozeSet(setKey) }
+          ],
+          items: allItems
+        });
+      }
+
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetClozeSet(setKey) {
+      const cfg = CLOZE_SETS[setKey];
+      Object.keys(cfg.blanks).forEach((k) => {
+        const sel = document.getElementById(`blankSel_${k}`);
+        const tag = document.getElementById(`blankTag_${k}`);
+        sel.value = "";
+        sel.classList.remove("is-correct", "is-wrong");
+        tag.classList.add("hidden");
+        tag.textContent = "";
+      });
+      const pill = document.getElementById(cfg.scorePillId);
+      pill.textContent = `未採点（全${Object.keys(cfg.blanks).length}空欄）`;
+      pill.className = "score-pill";
+      document.getElementById(cfg.gradeBoxId).classList.add("hidden");
+    }
+
+    /* =====================================================================
+       6. 大問2 記述問題（選択切替・リアルタイム指定語句チェック・並列比較）
+       ===================================================================== */
+    let activeEssayId = "A";
+    let showModelFlag = false;
+
+    function getActiveEssay() {
+      return ESSAY_PROBLEMS.find((p) => p.id === activeEssayId) || ESSAY_PROBLEMS[0];
+    }
+
+    function renderEssaySelector() {
+      const wrap = document.getElementById("essaySelector");
+      wrap.innerHTML = "";
+      const doneSet = new Set(progress.essaysCompleted);
+      ESSAY_PROBLEMS.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `essay-tab-btn ${p.id === activeEssayId ? "active" : ""}`;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", p.id === activeEssayId ? "true" : "false");
+        btn.innerHTML = `
+          <div class="essay-tab-top">
+            <span>${escapeHtml(p.label)}</span>
+            <span>${doneSet.has(p.id) ? "✓ 3語句クリア" : "指定3語句"}</span>
+          </div>
+          <div class="essay-tab-title">${escapeHtml(p.shortTitle)}</div>
+        `;
+        btn.onclick = () => selectEssay(p.id);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function selectEssay(id) {
+      activeEssayId = id;
+      showModelFlag = false;
+      renderEssayArea();
+    }
+
+    function renderEssayArea() {
+      const p = getActiveEssay();
+      renderEssaySelector();
+
+      document.getElementById("essayActiveBadge").textContent = `問題${p.id} を選択中`;
+      document.getElementById("essayPromptText").textContent = p.prompt;
+
+      const ta = document.getElementById("essayTextarea");
+      ta.value = progress.essays[p.id] || "";
+
+      document.getElementById("essayCompareWrap").classList.toggle("hidden", !showModelFlag);
+      document.getElementById("btnToggleModel").textContent = showModelFlag
+        ? "🙈 解答例を閉じる"
+        : "📖 解答例を表示（自分の解答と並べて比較）";
+
+      updateKeywordCheck();
+      if (showModelFlag) renderEssayComparison();
+    }
+
+    function updateKeywordCheck() {
+      const p = getActiveEssay();
+      const text = document.getElementById("essayTextarea").value || "";
+      progress.essays[p.id] = text;
+
+      const bar = document.getElementById("essayKeywordBar");
+      let usedCount = 0;
+      const badgesHtml = p.keywords
+        .map((kw) => {
+          const used = text.includes(kw);
+          if (used) usedCount++;
+          return `<span class="kw-badge ${used ? "used" : ""}">${used ? "✓ 使用済み" : "○ 未使用"}：${escapeHtml(kw)}</span>`;
+        })
+        .join("");
+
+      const allOk = usedCount === p.keywords.length;
+      bar.innerHTML = `
+        <span class="kw-label">指定語句：</span>
+        ${badgesHtml}
+        <span class="kw-status-text ${allOk ? "all-ok" : ""}">
+          ${allOk ? "🎉 全3語句を使用済み！" : `${usedCount} / ${p.keywords.length} 語句使用`}
+        </span>
+      `;
+
+      document.getElementById("essayCharCount").textContent = `文字数：${text.trim().length} 文字`;
+
+      const doneSet = new Set(progress.essaysCompleted);
+      if (allOk && text.trim().length >= 25) {
+        doneSet.add(p.id);
+      }
+      progress.essaysCompleted = Array.from(doneSet);
+      saveProgress();
+      renderEssaySelector();
+
+      if (showModelFlag) renderEssayComparison();
+    }
+
+    function highlightKeywordsHtml(rawText, keywords) {
+      let html = escapeHtml(rawText || "");
+      keywords.forEach((kw) => {
+        const escKw = escapeHtml(kw);
+        html = html.split(escKw).join(`<span class="kw-highlight">${escKw}</span>`);
+      });
+      return html;
+    }
+
+    function renderEssayComparison() {
+      const p = getActiveEssay();
+      const myText = (document.getElementById("essayTextarea").value || "").trim();
+      const missing = p.keywords.filter((kw) => !myText.includes(kw));
+      const usedCount = p.keywords.length - missing.length;
+
+      const alertEl = document.getElementById("essayMissingAlert");
+      if (myText.length === 0) {
+        alertEl.classList.remove("hidden");
+        alertEl.innerHTML = `<strong>💡 ヒント：</strong>まだ解答が未入力です。まずは自分の言葉で書いてから模範解答と比べると記憶に定着しやすくなります！`;
+      } else if (missing.length > 0) {
+        alertEl.classList.remove("hidden");
+        alertEl.innerHTML = `<strong>⚠️ 未収録の指定語句があります：</strong>「${missing.map(escapeHtml).join("」「")}」がまだ解答に含まれていません。すべての指定語句を盛り込んでブラッシュアップしましょう！`;
+      } else {
+        alertEl.classList.add("hidden");
+      }
+
+      document.getElementById("compareMyCount").textContent = `${usedCount} / ${p.keywords.length} 語句使用`;
+      document.getElementById("compareMyText").innerHTML = myText
+        ? highlightKeywordsHtml(myText, p.keywords)
+        : `<span style="color:var(--text-muted);">（まだ入力されていません）</span>`;
+      document.getElementById("compareModelText").innerHTML = highlightKeywordsHtml(p.modelAnswer, p.keywords);
+      document.getElementById("essayPointBox").innerHTML = `<strong>★ 採点・高評価のポイント：</strong>${escapeHtml(p.point)}`;
+    }
+
+    function toggleModelAnswer() {
+      showModelFlag = !showModelFlag;
+      document.getElementById("essayCompareWrap").classList.toggle("hidden", !showModelFlag);
+      document.getElementById("btnToggleModel").textContent = showModelFlag
+        ? "🙈 解答例を閉じる"
+        : "📖 解答例を表示（自分の解答と並べて比較）";
+      if (showModelFlag) {
+        renderEssayComparison();
+        document.getElementById("essayCompareWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function clearCurrentEssay() {
+      const p = getActiveEssay();
+      document.getElementById("essayTextarea").value = "";
+      progress.essays[p.id] = "";
+      progress.essaysCompleted = progress.essaysCompleted.filter((id) => id !== p.id);
+      updateKeywordCheck();
+    }
+
+    document.getElementById("essayTextarea").addEventListener("input", updateKeywordCheck);
+
+    /* =====================================================================
+       7. 大問3 計算・4択予想問題（誤答ピンポイント解説付き）
+       ===================================================================== */
+    let mcState = {}; // { [id]: selectedIdx }
+
+    function renderMcQuiz() {
+      const wrap = document.getElementById("mcContainer");
+      wrap.innerHTML = "";
+
+      let correctCount = 0;
+      MC_QUESTIONS.forEach((q, qIdx) => {
+        const chosen = mcState[q.id];
+        const answered = chosen !== undefined;
+        const isCorrect = answered && chosen === q.correctIndex;
+        if (isCorrect) correctCount++;
+
+        const card = document.createElement("article");
+        card.className = "mc-card";
+
+        const choicesHtml = q.choices
+          .map((c, idx) => {
+            let cls = "mc-btn";
+            if (answered) {
+              if (idx === q.correctIndex) cls += " is-correct";
+              else if (idx === chosen && !isCorrect) cls += " is-wrong";
+              else cls += " is-dimmed";
+            }
+            return `<button type="button" class="${cls}" ${answered ? "disabled" : ""} onclick="answerMc('${q.id}', ${idx})">(${idx + 1}) ${escapeHtml(c)}</button>`;
+          })
+          .join("");
+
+        let feedbackHtml = "";
+        if (answered) {
+          const wrongWhy = !isCorrect && q.wrongReasons && q.wrongReasons[chosen]
+            ? `<div class="wrong-why" style="margin-top:8px;"><strong>💡 なぜ (${chosen + 1}) は間違いなのか：</strong>${escapeHtml(q.wrongReasons[chosen])}</div>`
+            : "";
+          feedbackHtml = `
+            <div class="mc-feedback ${isCorrect ? "correct" : "wrong"}">
+              <div style="font-weight:800; margin-bottom:4px;">
+                ${isCorrect ? "✅ 正解！" : `❌ 不正解（あなたの回答：(${chosen + 1}) ${escapeHtml(q.choices[chosen])} ／ 正解：(${q.correctIndex + 1}) ${escapeHtml(q.choices[q.correctIndex])}）`}
+              </div>
+              ${wrongWhy}
+              <div style="margin-top:6px; white-space:pre-line;"><strong>📖 わかりやすい解説：</strong><br />${escapeHtml(q.explanation)}</div>
+              ${window.ManalabDiagrams ? window.ManalabDiagrams.getDiagramHtml("ph", q.id, q.tag) : ""}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="section-kicker" style="margin:0; background:#F0FDFA; border-color:#99F6E4; color:#0F766E;">Q${qIdx + 1} • ${escapeHtml(q.tag)}</span>
+          </div>
+          <p class="mc-prompt">${escapeHtml(q.prompt)}</p>
+          ${q.hint ? `<div class="mc-hint">${escapeHtml(q.hint)}</div>` : ""}
+          <div class="ph-mc-ar-slot"></div>
+          <div class="mc-choices">${choicesHtml}</div>
+          ${feedbackHtml}
+          <div class="ph-mc-post-slot"></div>
+        `;
+        if (window.ManalabSuite) {
+          const arBar = ManalabSuite.createActiveRecallBar({
+            subject: "ph",
+            itemId: q.id,
+            title: q.tag,
+            unit: "mc",
+            initialConfidence: phMcConfidence[q.id] || "mid",
+            onConfidenceChange: (c) => { phMcConfidence[q.id] = c; }
+          });
+          if (answered) arBar.lockControls();
+          card.querySelector(".ph-mc-ar-slot").appendChild(arBar);
+          if (answered) {
+            card.querySelector(".ph-mc-post-slot").appendChild(ManalabSuite.createPostAnswerPanel({
+              subject: "ph",
+              itemId: q.id,
+              title: q.tag,
+              unit: "mc",
+              isCorrect,
+              srsResult: phMcSrsResult[q.id] || null
+            }));
+          }
+        }
+        wrap.appendChild(card);
+      });
+
+      const pill = document.getElementById("mcScorePill");
+      pill.textContent = `${correctCount} / ${MC_QUESTIONS.length} 問正解`;
+      pill.className = `score-pill ${correctCount === MC_QUESTIONS.length ? "perfect" : ""}`;
+    }
+
+    let phMcConfidence = {};
+    let phMcSrsResult = {};
+
+    function retryWrongCloze(setKey) {
+      const cfg = CLOZE_SETS[setKey];
+      let cleared = 0;
+      Object.keys(cfg.blanks).forEach((k) => {
+        const sel = document.getElementById(`blankSel_${k}`);
+        const tag = document.getElementById(`blankTag_${k}`);
+        if (sel && sel.classList.contains("is-wrong")) {
+          sel.value = "";
+          sel.classList.remove("is-wrong");
+          if (tag) {
+            tag.classList.add("hidden");
+            tag.textContent = "";
+          }
+          cleared++;
+        }
+      });
+      if (cleared === 0) {
+        if (window.ManalabSuite) ManalabSuite.toast("間違えた空欄はありません（先に採点してください）", "warn");
+      } else {
+        if (window.ManalabSuite) ManalabSuite.toast(`🔥 間違えた ${cleared} 空欄だけリセットしました！`, "success");
+      }
+    }
+
+    let phHalfPreset = { name: "¹⁴C（炭素14）", T: 5730, unit: "年" };
+    function setHalfLifePreset(name, T, unit) {
+      phHalfPreset = { name, T, unit };
+      updatePhysicsLabs();
+    }
+
+    function updatePhysicsLabs() {
+      const nEl = document.getElementById("phHalfN");
+      if (!nEl) return;
+      const n = Number(nEl.value);
+      document.getElementById("phHalfNV").textContent = n.toFixed(2);
+      const remain = Math.pow(0.5, n) * 100;
+      const age = n * phHalfPreset.T;
+      document.getElementById("phRemainVal").textContent = `${remain.toFixed(2)}%`;
+      document.getElementById("phIsoLabel").textContent = phHalfPreset.name.split("（")[0];
+      document.getElementById("phAgeVal").textContent = `${age >= 100 ? Math.round(age).toLocaleString() : age.toFixed(1)} ${phHalfPreset.unit}`;
+
+      const svg = document.getElementById("phDecaySvg");
+      if (svg) {
+        const pts = [];
+        for (let i = 0; i <= 60; i++) {
+          const t = (i / 60) * 6;
+          const x = 34 + (t / 6) * 270;
+          const y = 104 - Math.pow(0.5, t) * 86;
+          pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        }
+        const cx = 34 + (n / 6) * 270;
+        const cy = 104 - Math.pow(0.5, n) * 86;
+        svg.innerHTML = `
+          <line x1="34" y1="16" x2="34" y2="104" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="34" y1="104" x2="306" y2="104" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="34" y1="${104 - 43}" x2="306" y2="${104 - 43}" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+          <text x="4" y="21" font-size="8.5" fill="#64748B">100%</text>
+          <text x="8" y="${104 - 40}" font-size="8.5" fill="#64748B">50%</text>
+          <text x="12" y="106" font-size="8.5" fill="#64748B">0%</text>
+          <text x="274" y="118" font-size="8.5" fill="#64748B">6T</text>
+          <polyline points="${pts.join(" ")}" fill="none" stroke="#EA580C" stroke-width="2.5"/>
+          <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${cx.toFixed(1)}" y2="104" stroke="#F59E0B" stroke-dasharray="3,2"/>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5"/>
+        `;
+      }
+
+      const th = Number(document.getElementById("phQubitTheta").value);
+      document.getElementById("phQubitThetaV").textContent = `${th}°`;
+      const rad = (th * Math.PI) / 180;
+      const alpha = Math.cos(rad);
+      const beta = Math.sin(rad);
+      const p0 = alpha * alpha * 100;
+      const p1 = beta * beta * 100;
+      document.getElementById("phAlphaVal").textContent = alpha.toFixed(3);
+      document.getElementById("phBetaVal").textContent = beta.toFixed(3);
+      document.getElementById("phP0Val").textContent = `${p0.toFixed(1)}%`;
+      document.getElementById("phP1Val").textContent = `${p1.toFixed(1)}%`;
+      document.getElementById("phProb0Bar").style.width = `${p0.toFixed(1)}%`;
+      document.getElementById("phProb1Bar").style.width = `${p1.toFixed(1)}%`;
+    }
+
+    function measureQubitTenTimes() {
+      const th = Number(document.getElementById("phQubitTheta").value);
+      const p0 = Math.pow(Math.cos((th * Math.PI) / 180), 2);
+      const results = Array.from({ length: 10 }, () => (Math.random() < p0 ? 0 : 1));
+      const cnt0 = results.filter((x) => x === 0).length;
+      document.getElementById("phMeasureSummary").textContent = `結果: |0⟩×${cnt0} / |1⟩×${10 - cnt0}`;
+      document.getElementById("phMeasureDots").innerHTML = results
+        .map((v) => `<span class="q-dot ${v === 0 ? "zero" : "one"}">|${v}⟩</span>`)
+        .join("");
+    }
+
+    function answerMc(qId, idx) {
+      if (mcState[qId] !== undefined) return;
+      mcState[qId] = idx;
+      const q = MC_QUESTIONS.find((x) => x.id === qId);
+      const isCorrect = !!(q && idx === q.correctIndex);
+      if (isCorrect) {
+        const set = new Set(progress.mcSolved);
+        set.add(qId);
+        progress.mcSolved = Array.from(set);
+        saveProgress();
+      }
+      if (q && window.ManalabCore) {
+        phMcSrsResult[qId] = window.ManalabCore.recordReview("ph", qId, {
+          isCorrect,
+          confidence: phMcConfidence[qId] || "high",
+          title: q.tag,
+          unit: "mc"
+        });
+      }
+      renderMcQuiz();
+    }
+
+    function resetMcQuiz() {
+      mcState = {};
+      phMcSrsResult = {};
+      renderMcQuiz();
+    }
+
+    /* =====================================================================
+       7.5 大問4・エクストラステージ予想問題（未出題トピック厳選10問）
+       ===================================================================== */
+    const PH_EXTRA_QUESTIONS = [
+      {
+        id: "ph-ex01",
+        tag: "第10回：原子と原子核のスケール比",
+        prompt: "原子の大きさ（約 10⁻¹⁰ m = 0.1 nm）と原子核の大きさ（約 10⁻¹⁵ m = 1 fm）の比較として正しいものはどれか？",
+        choices: [
+          "原子の直径は原子核の約10万倍（10⁵倍）であり、原子を東京ドームに例えると原子核は中心のビー玉（約1mm）程度で、原子の中身はほとんどスカスカの空間である",
+          "原子と原子核の大きさはほぼ同じ（約2倍程度）であり、電子は原子核にぴったり張り付いている",
+          "原子核のほうが原子全体より10万倍大きく、その中に電子が埋まっている",
+          "原子の大きさは肉眼で見える 1 mm 程度、原子核は 1 μm 程度である"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "10⁻¹⁰ m ÷ 10⁻¹⁵ m = 10⁵（10万倍）という桁違いの差があります。",
+          2: "原子核は原子の中心にある極小の核です。",
+          3: "0.1 nm（10⁻¹⁰ m）は可視光波長（約 500 nm）より数千倍も小さく肉眼や光学顕微鏡では見えません。"
+        },
+        explanation: "第10回講義の冒頭で扱われるスケール感覚です。10⁻¹⁰ m（0.1 nm）と 10⁻¹⁵ m（1 fm）の半径比は 10⁵ = 10万倍、体積比では (10⁵)³ = 10¹⁵（1000兆倍）になります。それなのに原子の質量の99.9%以上が極小の原子核に集中しています。"
+      },
+      {
+        id: "ph-ex02",
+        tag: "第10回：ド・ブロイ波長と電子顕微鏡",
+        prompt: "物質の波動性（ド・ブロイ波長 λ = h / p）を応用した「電子顕微鏡」が、従来の光学顕微鏡よりもはるかに細かい原子・分子スケールを観察できる理由として正しいものはどれか？",
+        choices: [
+          "高速に加速した電子は運動量 p が大きくなり、ド・ブロイ波長 λ = h / p が可視光より桁違いに短くなるため、光の回折限界を超えて高い分解能が得られる",
+          "電子は光と違って波の性質を一切持たない完全な粒だから回折しない",
+          "電子の質量は光の100倍重いため、どんなレンズでも倍率が無限大になる",
+          "電子顕微鏡ではサンプルを1000℃に加熱して発光させて観察するため"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "電子も波の性質（ド・ブロイ波）を持つため回折します。ただし波長 λ を極めて短くできるのが強みです。",
+          2: "分解能を決めるのはレンズ倍率ではなく、観察に用いる波の「波長 λ」の短さです。",
+          3: "高温加熱ではなく、電場・磁場レンズで加速・収束した電子線を当てて観察します。"
+        },
+        explanation: "顕微鏡で見分けられる最小の大きさ（分解能）は使う波の波長 λ 程度が限界です。可視光は λ ≈ 400〜700 nm ですが、高電圧で加速した電子のド・ブロイ波長 λ = h/(mv) は 0.01 nm 以下にも短くできるため、ウイルスや原子配列まで直接観察できます。"
+      },
+      {
+        id: "ph-ex03",
+        tag: "第10回：クーロン斥力と核力の到達距離",
+        prompt: "太陽中心部（約1500万℃）で陽子同士が核融合反応を起こす際、古典力学では超えられない障壁と、超えたあとに陽子同士を強く結びつける力の組み合わせとして正しいものはどれか？",
+        choices: [
+          "長距離で働く静電気の「クーロン斥力（障壁）」をトンネル効果ですり抜けると、約 1 fm の極近距離でだけ圧倒的に強く働く「核力（強い力）」が勝って結合する",
+          "万有引力が障壁となり、遠心力によって陽子同士が結合する",
+          "核力が長距離で反発力として働き、クーロン力が極近距離で引力として働く",
+          "太陽中心部の温度は1億℃をはるかに超えるため、トンネル効果は一切不要である"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "陽子同士の静電気的な反発力（クーロン斥力）は重力より約 10³⁶ 倍も大きく、重力は直接の障壁ではありません。",
+          2: "逆です。クーロン力は同符号の陽子同士で反発（斥力）、核力は極短距離（約 1〜2 fm）で働く強力な引力です。",
+          3: "1500万℃の熱運動エネルギーだけではクーロン障壁の高さに全く足りず、量子力学的トンネル効果があって初めて太陽は輝き続けられます。"
+        },
+        explanation: "陽子(+)同士は離れているとクーロン斥力で激しく反発し合います。しかし量子力学的トンネル効果によってわずかな確率で距離 1 fm 程度まで近づくと、近距離限定の「核力（強い力）」がクーロン斥力を上回って結合し、さらにβ崩壊を経て重陽子（陽子1＋中性子1）が誕生します。"
+      },
+      {
+        id: "ph-ex04",
+        tag: "第10回：LEDの発光色とバンドギャップ",
+        prompt: "pn接合に順方向電圧をかけて電子とホール（正孔）を再結合させて発光させるLED（発光ダイオード）において、発光する光の色（波長 λ）を決める物理量と「青色LED」の意義として正しいものはどれか？",
+        choices: [
+          "半導体の「バンドギャップエネルギー E_g」（E_g = hc / λ）が大きいほど波長の短い光（赤→緑→青）が出て、光の三原色が揃う青色LEDの実現により白色LED照明が可能になった",
+          "LEDに流す電流の大きさだけで赤から青まで自由に色が変わる",
+          "バンドギャップが小さいほどエネルギーの高い青色や紫外線が出る",
+          "逆方向電圧をかけると空乏層が消滅して最も明るく発光する"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "電流を増やすと明るさ（光量）は増えますが、発光波長（色）は半導体材料固有のバンドギャップ E_g で決まります。",
+          2: "光のエネルギーは E = hc/λ なので、波長の短い青色ほど「大きい」バンドギャップ（約 2.7〜3.4 eV、GaN系）が必要です。",
+          3: "逆方向電圧では空乏層が広がって電流が流れません。発光するのは「順方向電圧」で空乏層が狭まり再結合が起きるときです。"
+        },
+        explanation: "LEDでは電子が伝導帯から価電子帯（ホール）へ落ちるとき、バンドギャップ E_g に等しいエネルギーの光子を放出します（E_g = hν = hc/λ）。赤・緑よりエネルギーが大きい青色LEDには高品質な窒化ガリウム（GaN）結晶が不可欠で、この実現が2014年ノーベル物理学賞となり、現代の白色LED照明・ディスプレイを支えています。"
+      },
+      {
+        id: "ph-ex05",
+        tag: "第11回：放射線の種類と透過力・遮蔽材",
+        prompt: "代表的な4種類の放射線（α線・β線・γ線・中性子線）の正体と、それを遮蔽するために必要なものの組み合わせとして正しいものはどれか？",
+        choices: [
+          "α線（ヘリウム4原子核）＝紙1枚 ／ β線（高速電子）＝薄いアルミ板 ／ γ線（高エネルギー電磁波）＝厚い鉛や鉄 ／ 中性子線＝水やコンクリートなど水素を多く含む物質",
+          "α線＝厚い鉛が必要 ／ γ線＝紙1枚で完全に止まる",
+          "β線は電磁波であり、γ線は陽子の流れである",
+          "中性子線は強い正電荷を持つため、紙1枚で最も簡単に止まる"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "α線は質量と電荷（+2）が大きく周囲を激しく電離してすぐエネルギーを失うため紙1枚で止まりますが、電荷ゼロの電磁波であるγ線は透過力が非常に強く鉛などが必要です。",
+          2: "β線は高速の「電子」、γ線は波長の極めて短い「電磁波」です。",
+          3: "中性子は電荷が0のため原子の電子と相互作用せず透過力が極めて高く、質量の近い水素原子核（水・パラフィン・コンクリート）との衝突で減速・吸収します。"
+        },
+        explanation: "放射線の「透過力」と「電離作用」はほぼ逆の関係になります。α線は透過力が最も弱い（紙1枚）反面、体内に入ったときの局所的な電離作用は非常に大きいです。γ線は厚い鉛・鉄、中性子線は水やコンクリートで遮蔽します。"
+      },
+      {
+        id: "ph-ex06",
+        tag: "第11回：宇宙線ミューオンとピラミッド透視",
+        prompt: "エジプトのクフ王のピラミッド内部の未知の空間を発見した「ミューオンラジオグラフィ」において、高空で生成された宇宙線ミューオン（寿命わずか約 2.2 マイクロ秒）が地表まで到達し巨大建造物を透過できる理由はどれか？",
+        choices: [
+          "光速に近い速度で飛ぶミューオンはアインシュタインの特殊相対性理論による「時間の遅れ」で寿命が延び、さらに電子の約200倍重いため物質中で止まりにくく高い透過力を持つため",
+          "ミューオンは光より100倍速く移動するため、寿命が来る前に到着するため",
+          "ミューオンはピラミッドの石材だけを通り抜ける特殊な電磁波だから",
+          "ミューオンは永久に崩壊しない安定粒子だから"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "いかなる物質も真空中の光速 c を超えることはできません。",
+          2: "ミューオンは電磁波ではなく、電子の仲間（レプトン）の素粒子です。",
+          3: "ミューオンの静止寿命は約 2.2 μs であり不安定粒子ですが、光速に近い運動によるローレンツ因子で寿命が数十倍に伸びて地表まで届きます。"
+        },
+        explanation: "静止寿命 2.2 μs のミューオンは光速で飛んでも本来約 660 m しか進めず、高度 15 km の上空から地表には届きません。しかし光速に極めて近い速度ゆえの「相対論的時間遅れ」で地表に到達し、高い透過力でピラミッドや火山のマグマ溜まりをX線写真のように透視（ラジオグラフィ）できます。"
+      },
+      {
+        id: "ph-ex07",
+        tag: "第11回：炭素14年代測定の適用限界とウラン法",
+        prompt: "遺跡の年代を調べる「放射性炭素（¹⁴C）年代測定法（半減期 約5730年）」で、約6500万年前の恐竜化石の年代を直接測ることができない理由と、古い地層・地球の年齢測定に使う手法の組み合わせはどれか？",
+        choices: [
+          "¹⁴C は約5〜6万年（半減期の約10倍）を過ぎると残存量が 1/1000 以下となり検出限界を下回るため測定不可。数億〜数十億年スケールには半減期が長いウラン（²³⁸U：約45億年）などを用いる",
+          "恐竜の時代には地球上に炭素原子そのものが存在しなかったため",
+          "¹⁴C の半減期は100億年と長すぎて、数万年程度の変化が小さすぎるため",
+          "ウランは生物の骨にしか含まれず、岩石には含まれないため"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "炭素（¹²Cなど）は存在していましたが、化石中にあった放射性同位体 ¹⁴C が6500万年の間に完全に崩壊し尽くして残っていないのが理由です。",
+          2: "¹⁴C の半減期は約5730年と（地質学的には）短いため、縄文土器やミイラなど数百年〜約5万年前の有機物測定に特化しています。",
+          3: "ウランは岩石中のジルコン鉱物などに含まれ、地球の年齢（約46億年）の測定に使われます。"
+        },
+        explanation: "放射年代測定では、測りたい年代と「同程度のオーダーの半減期」を持つ放射性同位体を選びます。¹⁴C（半減期5730年）は5万年程度でほぼ消えてしまうため人類史・考古学用、²³⁸U（半減期約45億年）やカリウム-アルゴン法は恐竜時代・地球誕生など地質学スケールに用います。"
+      },
+      {
+        id: "ph-ex08",
+        tag: "第11回：鉄の壁と s過程 vs r過程",
+        prompt: "恒星内部の核融合反応が「鉄（⁵⁶Fe）」の合成で止まる理由と、鉄より重い金（Au）やウラン（U）などの重元素が作られる2つのプロセス（s過程・r過程）の違いとして正しいものはどれか？",
+        choices: [
+          "鉄原子核（⁵⁶Fe）は核子1個あたりの結合エネルギーが最大で最も安定なため核融合でエネルギーを取り出せなくなる。鉄より重い元素は、赤色巨星でゆっくり中性子を捕獲する「s過程」と、中性子星合体・超新星爆発で急速に中性子を捕獲する「r過程」で作られる",
+          "鉄より重い元素はすべてビッグバン直後の3分間で一気につくられた",
+          "s過程は「super（超高速）」、r過程は「rare（ゆっくり）」の略である",
+          "鉄より重い元素は陽子同士を常温で核融合させて作られる"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "ビッグバン直後の数分間で作られたのはほぼ水素・ヘリウム・わずかなリチウムのみです。",
+          2: "s = slow（ゆっくり：β崩壊を待ちながら進む）、r = rapid（急速：β崩壊する暇もなく中性子を連続捕獲する）の略です！",
+          3: "鉄より重い核は陽子数（正電荷）が大きくクーロン斥力が巨大なため、電荷ゼロの「中性子捕獲」によって合成されます。"
+        },
+        explanation: "鉄（⁵⁶Fe）は全原子核の中で最も安定な「エネルギーの底」にあるため、恒星の核融合は鉄で終了します。そこから先（金・白金・ウランなど）は電荷を持たずクーロン斥力を受けない中性子を捕獲する s過程（slow）と r過程（rapid）によって合成されます。特に中性子星合体による r過程は金やウランの主要な起源です。"
+      },
+      {
+        id: "ph-ex09",
+        tag: "第12回：ニュートリノ振動と質量の証拠",
+        prompt: "日本のスーパーカミオカンデ（2015年ノーベル物理学賞・梶田隆章博士）で観測された「ニュートリノ振動」が物理学の標準模型を覆す大発見となった最大の理由は何か？",
+        choices: [
+          "飛行中にニュートリノの種類（電子・ミュー・タウ型）が周期的に入れ替わる現象（振動）は、ニュートリノに「ゼロでないわずかな質量」がある場合にしか起こり得ないことを証明したため",
+          "ニュートリノが光速の2倍で飛んでいることを証明したため",
+          "ニュートリノが原子核の中でプラスの電荷を持っていることを証明したため",
+          "ニュートリノがスーパーカミオカンデの純水を瞬時に沸騰させることを発見したため"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "ニュートリノの速度は光速以下です。",
+          2: "ニュートリノ（neutrino＝中性微子）は電荷がゼロです。",
+          3: "純水中の電子や原子核と稀に衝突した際に出る微弱な「チェレンコフ光」を光電子増倍管で検出します。"
+        },
+        explanation: "従来の素粒子標準模型では「ニュートリノの質量は厳密に0」と仮定されていました。しかし量子力学では、異なる質量固有状態の重ね合わせによる位相差から「ニュートリノ振動」が生じるには質量差（つまり質量 ≠ 0）が不可欠です。大気ニュートリノの上下非対称性の発見は、ニュートリノに質量がある動かぬ証拠となりました。"
+      },
+      {
+        id: "ph-ex10",
+        tag: "第12回：量子暗号 vs 耐量子計算機暗号（PQC）",
+        prompt: "ショアのアルゴリズムによるRSA暗号解読の脅威に備える2つの次世代暗号「量子暗号（QKD / BB84等）」と「耐量子計算機暗号（PQC）」の本質的な違いとして正しいものはどれか？",
+        choices: [
+          "量子暗号は「盗聴（観測）すると量子状態が壊れる」という物理法則で盗聴を検知して鍵配送する技術であり、耐量子暗号は量子コンピュータでも効率的に解けない数学的問題（格子問題など）に基づき現行のインターネットやPCで動作する暗号である",
+          "量子暗号は普通のWi-Fiルータのソフトウェア更新だけで使え、耐量子暗号は専用の光ファイバと光子検出器が必要である",
+          "どちらもショアのアルゴリズムをそのまま暗号化に流用した同じ技術である",
+          "耐量子暗号は盗聴されると自動的にファイルが物理消滅する暗号である"
+        ],
+        correctIndex: 0,
+        wrongReasons: {
+          1: "逆です！専用ハードウェア（単一光子源・専用光ファイバ等）が必要なのが「量子暗号」、現行のPC/スマホのソフトウェアで導入できるのが「耐量子計算機暗号（PQC）」です。",
+          2: "ショアのアルゴリズムは現行RSA暗号を「解読する側」の量子アルゴリズムです。",
+          3: "盗聴の物理的検知（観測による状態変化）は量子暗号（QKD）の特徴です。"
+        },
+        explanation: "第12回講義の超頻出対比ポイントです！\n・量子暗号（QKD：量子鍵配送）：量子力学の「観測すると状態が変化する・複製不可能定理」により、原理的に盗聴を必ず検知可能（ただし専用光学機器が必要）。\n・耐量子計算機暗号（PQC）：格子問題など量子コンピュータでも高速に解けない数学問題に基づく次世代アルゴリズム。現行のインターネット通信（HTTPS等）にそのまま移行可能です。"
+      }
+    ];
+
+    let phExtraState = {};
+    let phExtraConf = {};
+    let phExtraSrs = {};
+    let phExtraStartedAt = Date.now();
+
+    function renderPhExtraQuiz() {
+      const container = document.getElementById("phExtraContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      let correctCount = 0;
+
+      PH_EXTRA_QUESTIONS.forEach((q, qIdx) => {
+        const picked = phExtraState[q.id];
+        const answered = picked !== undefined;
+        const isCorrect = answered && picked === q.correctIndex;
+        if (isCorrect) correctCount++;
+
+        const card = document.createElement("div");
+        card.className = "mc-card";
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="badge" style="background:rgba(217,119,6,0.14);color:#B45309;border:1px solid #FCD34D;">EX 問${qIdx + 1} ・ ${escapeHtml(q.tag)}</span>
+            ${answered ? `<span style="font-size:0.78rem;font-weight:800;color:${isCorrect ? "#059669" : "#DC2626"};">${isCorrect ? "✓ 正解" : "✕ 不正解"}</span>` : ""}
+          </div>
+          <div style="font-weight:800;font-size:0.95rem;margin-bottom:10px;line-height:1.6;">${escapeHtml(q.prompt)}</div>
+          <div id="phExAr_${q.id}" style="margin-bottom:10px;"></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${q.choices.map((c, cIdx) => {
+              let cls = "mc-btn";
+              if (answered) {
+                if (cIdx === q.correctIndex) cls += " is-correct correct";
+                else if (cIdx === picked) cls += " is-wrong wrong";
+                else cls += " is-dimmed";
+              }
+              return `<button type="button" class="${cls}" ${answered ? "disabled" : ""} onclick="answerPhExtra('${q.id}', ${cIdx})">(${cIdx + 1}) ${escapeHtml(c)}</button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div class="feedback-box ${isCorrect ? "correct" : "wrong"}" style="margin-top:10px;padding:11px 13px;border-radius:10px;">
+              ${!isCorrect && q.wrongReasons && q.wrongReasons[picked] ? `<div style="margin-bottom:6px;font-size:0.82rem;"><strong>⚠️ 誤答ポイント：</strong>${escapeHtml(q.wrongReasons[picked])}</div>` : ""}
+              <div style="font-size:0.84rem;line-height:1.65;"><strong>💡 なぜこの答えになるのか（解説）：</strong>${escapeHtml(q.explanation)}</div>
+              ${window.ManalabDiagrams ? window.ManalabDiagrams.getDiagramHtml("ph", q.id, q.tag) : ""}
+            </div>
+            <div id="phExPost_${q.id}" style="margin-top:8px;"></div>
+          ` : ""}
+        `;
+        container.appendChild(card);
+
+        if (window.ManalabSuite) {
+          const arSlot = document.getElementById(`phExAr_${q.id}`);
+          if (arSlot) {
+            const bar = ManalabSuite.createActiveRecallBar({
+              subject: "ph",
+              itemId: q.id,
+              title: q.tag,
+              unit: "extra",
+              initialConfidence: phExtraConf[q.id] || "high",
+              onConfidenceChange: (conf) => { phExtraConf[q.id] = conf; }
+            });
+            if (answered) bar.lockControls();
+            arSlot.appendChild(bar);
+          }
+          if (answered) {
+            const postSlot = document.getElementById(`phExPost_${q.id}`);
+            if (postSlot) {
+              postSlot.appendChild(ManalabSuite.createPostAnswerPanel({
+                subject: "ph",
+                itemId: q.id,
+                title: q.tag,
+                unit: "extra",
+                isCorrect,
+                srsResult: phExtraSrs[q.id]
+              }));
+            }
+          }
+        }
+      });
+
+      const pill = document.getElementById("phExtraScorePill");
+      if (pill) {
+        pill.textContent = `${correctCount} / ${PH_EXTRA_QUESTIONS.length} 問正解`;
+        pill.className = `score-pill ${correctCount === PH_EXTRA_QUESTIONS.length ? "perfect" : ""}`;
+      }
+    }
+
+    function answerPhExtra(qId, idx) {
+      if (phExtraState[qId] !== undefined) return;
+      if (Object.keys(phExtraState).length === 0) phExtraStartedAt = Date.now();
+      phExtraState[qId] = idx;
+      const q = PH_EXTRA_QUESTIONS.find((x) => x.id === qId);
+      const isCorrect = !!(q && idx === q.correctIndex);
+      if (isCorrect) {
+        const set = new Set(progress.extraSolved || []);
+        set.add(qId);
+        progress.extraSolved = Array.from(set);
+        saveProgress();
+      }
+      if (q && window.ManalabCore) {
+        phExtraSrs[qId] = window.ManalabCore.recordReview("ph", qId, {
+          isCorrect,
+          confidence: phExtraConf[qId] || "high",
+          title: q.tag,
+          unit: "extra"
+        });
+      }
+      renderPhExtraQuiz();
+      if (Object.keys(phExtraState).length === PH_EXTRA_QUESTIONS.length) {
+        showPhExtraSummary();
+      }
+    }
+
+    function showPhExtraSummary() {
+      const box = document.getElementById("phExtraResultBox");
+      if (!box || !window.ManalabSuite || typeof window.ManalabSuite.renderExamResult !== "function") return;
+      box.classList.remove("hidden");
+      const items = PH_EXTRA_QUESTIONS.map((q, idx) => {
+        const picked = phExtraState[q.id];
+        const answered = picked !== undefined;
+        const ok = answered && picked === q.correctIndex;
+        return {
+          id: q.id,
+          number: idx + 1,
+          isCorrect: ok,
+          unanswered: !answered,
+          tag: q.tag,
+          statusTag: phExtraSrs[q.id] ? phExtraSrs[q.id].statusTag : "",
+          prompt: q.prompt,
+          userAnswer: answered ? `(${picked + 1}) ${q.choices[picked]}` : "（未回答）",
+          correctAnswer: `(${q.correctIndex + 1}) ${q.choices[q.correctIndex]}`,
+          wrongReason: !ok && answered && q.wrongReasons ? (q.wrongReasons[picked] || "") : "",
+          explanation: q.explanation
+        };
+      });
+      const correct = items.filter((i) => i.isCorrect).length;
+      const durationSec = Math.max(1, Math.round((Date.now() - phExtraStartedAt) / 1000));
+      window.ManalabSuite.renderExamResult(box, {
+        subject: "ph",
+        modeLabel: "🌟 物理エクストラステージ予想問題（10問）",
+        total: items.length,
+        correct,
+        durationSec,
+        actions: [
+          { label: "🔄 エクストラをリセットして再挑戦", variant: "primary", onClick: resetPhExtraQuiz }
+        ],
+        items
+      });
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetPhExtraQuiz() {
+      phExtraState = {};
+      phExtraConf = {};
+      phExtraSrs = {};
+      phExtraStartedAt = Date.now();
+      const box = document.getElementById("phExtraResultBox");
+      if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+      renderPhExtraQuiz();
+    }
+
+    /* =====================================================================
+       8. 2ステップ切替（STEP1 インプット講義 ⇔ STEP2 予想問題）＆ 赤シート
+       ===================================================================== */
+    let currentStep = "lecture";
+
+    function switchStep(step) {
+      currentStep = step;
+      const isLec = step === "lecture";
+      document.getElementById("panelLecture").classList.toggle("hidden", !isLec);
+      document.getElementById("panelPractice").classList.toggle("hidden", isLec);
+      document.getElementById("jumpLecture").classList.toggle("hidden", !isLec);
+      document.getElementById("jumpPractice").classList.toggle("hidden", isLec);
+
+      const tabLec = document.getElementById("stepTabLecture");
+      const tabPra = document.getElementById("stepTabPractice");
+      tabLec.classList.toggle("active", isLec);
+      tabLec.setAttribute("aria-selected", isLec ? "true" : "false");
+      tabPra.classList.toggle("active", !isLec);
+      tabPra.setAttribute("aria-selected", !isLec ? "true" : "false");
+
+      const quickBtn = document.getElementById("btnQuickSwitch");
+      if (isLec) {
+        quickBtn.textContent = "予想問題へ進む →";
+        quickBtn.onclick = () => switchStep("practice");
+      } else {
+        quickBtn.textContent = "← インプット講義に戻る";
+        quickBtn.onclick = () => switchStep("lecture");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToPractice(anchorSelector) {
+      switchStep("practice");
+      if (anchorSelector) {
+        setTimeout(() => {
+          const el = document.querySelector(anchorSelector);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      }
+    }
+
+    let redSheetOn = false;
+    function toggleRedSheet() {
+      redSheetOn = !redSheetOn;
+      document.body.classList.toggle("redsheet-on", redSheetOn);
+      const btn = document.getElementById("btnRedSheet");
+      btn.classList.toggle("active", redSheetOn);
+      btn.textContent = redSheetOn
+        ? "🔴 赤シート：ON（赤い語句をタップして確認！）"
+        : "🔴 赤シート（重要語句を隠す）：OFF";
+      if (!redSheetOn) {
+        document.querySelectorAll(".key-term.revealed").forEach((el) => el.classList.remove("revealed"));
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!redSheetOn) return;
+      const term = e.target.closest(".key-term");
+      if (term) term.classList.toggle("revealed");
+    });
+
+    /* =====================================================================
+       9. ご褒美シネマティック・エフェクトムービー（Canvas 60fps + Web Audio）
+       ===================================================================== */
+    let rewardSoundEnabled = true;
+    let rewardRafId = null;
+    let rewardRevealTimer = null;
+    let rewardAudioCtx = null;
+    let rewardGoPracticeOnClose = true;
+
+    function toggleRewardSound() {
+      rewardSoundEnabled = !rewardSoundEnabled;
+      document.getElementById("rewardSoundBtn").textContent = rewardSoundEnabled ? "🔊 音 ON" : "🔇 音 OFF";
+    }
+
+    function playRewardFanfare() {
+      if (!rewardSoundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!rewardAudioCtx) rewardAudioCtx = new AudioCtx();
+        if (rewardAudioCtx.state === "suspended") rewardAudioCtx.resume();
+
+        const ctx = rewardAudioCtx;
+        const now = ctx.currentTime;
+
+        // 1) 量子チャージ上昇ライザー (0.0s -> 1.05s)
+        const riser = ctx.createOscillator();
+        const riserGain = ctx.createGain();
+        riser.type = "sawtooth";
+        riser.frequency.setValueAtTime(140, now);
+        riser.frequency.exponentialRampToValueAtTime(880, now + 1.02);
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(320, now);
+        filter.frequency.exponentialRampToValueAtTime(3800, now + 1.02);
+        riserGain.gain.setValueAtTime(0.001, now);
+        riserGain.gain.linearRampToValueAtTime(0.08, now + 0.88);
+        riserGain.gain.exponentialRampToValueAtTime(0.001, now + 1.06);
+        riser.connect(filter);
+        filter.connect(riserGain);
+        riserGain.connect(ctx.destination);
+        riser.start(now);
+        riser.stop(now + 1.08);
+
+        // 2) ブレイクスルー・サブインパクト (1.05s)
+        const boom = ctx.createOscillator();
+        const boomGain = ctx.createGain();
+        boom.type = "sine";
+        boom.frequency.setValueAtTime(150, now + 1.04);
+        boom.frequency.exponentialRampToValueAtTime(38, now + 1.65);
+        boomGain.gain.setValueAtTime(0.24, now + 1.04);
+        boomGain.gain.exponentialRampToValueAtTime(0.001, now + 1.7);
+        boom.connect(boomGain);
+        boomGain.connect(ctx.destination);
+        boom.start(now + 1.04);
+        boom.stop(now + 1.72);
+
+        // 3) 爽快シンセ・ファンファーレアルペジオ (1.06s〜)
+        const notes = [
+          { f: 523.25, t: 1.06, d: 0.45 }, // C5
+          { f: 659.25, t: 1.16, d: 0.45 }, // E5
+          { f: 783.99, t: 1.26, d: 0.45 }, // G5
+          { f: 987.77, t: 1.36, d: 0.50 }, // B5
+          { f: 1046.5, t: 1.48, d: 1.15 }, // C6
+          { f: 1318.5, t: 1.62, d: 1.15 }  // E6
+        ];
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          g.gain.setValueAtTime(0.001, now + n.t);
+          g.gain.linearRampToValueAtTime(0.11, now + n.t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + n.t + n.d);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.05);
+        });
+
+        // 4) リッチな勝利パッド和音 (C major 9th)
+        [261.63, 329.63, 392.0, 587.33].forEach((freq) => {
+          const pad = ctx.createOscillator();
+          const pg = ctx.createGain();
+          pad.type = "sine";
+          pad.frequency.setValueAtTime(freq, now + 1.06);
+          pg.gain.setValueAtTime(0.001, now + 1.06);
+          pg.gain.linearRampToValueAtTime(0.045, now + 1.28);
+          pg.gain.exponentialRampToValueAtTime(0.0008, now + 3.2);
+          pad.connect(pg);
+          pg.connect(ctx.destination);
+          pad.start(now + 1.06);
+          pad.stop(now + 3.25);
+        });
+      } catch (e) {}
+    }
+
+    function playRewardMovie(goPracticeAfter) {
+      rewardGoPracticeOnClose = !!goPracticeAfter;
+      const overlay = document.getElementById("rewardOverlay");
+      const canvas = document.getElementById("rewardCanvas");
+      const bar = document.getElementById("rewardProgressBar");
+      const ctx = canvas.getContext("2d");
+
+      if (rewardRafId) cancelAnimationFrame(rewardRafId);
+      if (rewardRevealTimer) clearTimeout(rewardRevealTimer);
+
+      overlay.removeAttribute("aria-hidden");
+      overlay.classList.remove("revealed");
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+      bar.style.width = "0%";
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resize() {
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      overlay._resizeHandler = resize;
+
+      const W = () => window.innerWidth;
+      const H = () => window.innerHeight;
+      const palette = ["#38BDF8", "#FDBA74", "#F59E0B", "#C4B5FD", "#34D399", "#F472B6", "#FFFFFF"];
+
+      // 収束粒子（Phase 1）
+      const chargeParticles = Array.from({ length: 130 }, () => {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 180 + Math.random() * Math.max(W(), H()) * 0.55;
+        return {
+          angle,
+          dist,
+          speed: 0.045 + Math.random() * 0.055,
+          size: 1.5 + Math.random() * 2.8,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        };
+      });
+
+      // ワープスター（背景常時）
+      const stars = Array.from({ length: 110 }, () => ({
+        x: (Math.random() - 0.5) * W() * 1.4,
+        y: (Math.random() - 0.5) * H() * 1.4,
+        z: 0.2 + Math.random() * 1.8,
+        color: palette[Math.floor(Math.random() * 4)]
+      }));
+
+      // 爆発パーティクル＆コンフェッティ（Phase 2）
+      let burstParticles = [];
+      let shockwaves = [];
+      let burstTriggered = false;
+
+      function triggerBurst() {
+        burstTriggered = true;
+        const cx = W() / 2;
+        const cy = H() / 2;
+        shockwaves = [
+          { r: 10, maxR: Math.max(W(), H()) * 0.72, color: "#38BDF8", width: 8, alpha: 1, speed: 24 },
+          { r: 4, maxR: Math.max(W(), H()) * 0.62, color: "#FB923C", width: 6, alpha: 0.95, speed: 18 },
+          { r: 0, maxR: Math.max(W(), H()) * 0.52, color: "#FDE68A", width: 4, alpha: 0.9, speed: 13 }
+        ];
+        burstParticles = Array.from({ length: 210 }, () => {
+          const a = Math.random() * Math.PI * 2;
+          const v = 3 + Math.random() * 16;
+          return {
+            x: cx,
+            y: cy,
+            vx: Math.cos(a) * v,
+            vy: Math.sin(a) * v,
+            size: 2 + Math.random() * 4.2,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            decay: 0.008 + Math.random() * 0.012,
+            isStreak: Math.random() < 0.45
+          };
+        });
+      }
+
+      playRewardFanfare();
+      const startTime = performance.now();
+      const BURST_TIME = 1050;
+      const BAR_DURATION = 3400;
+
+      rewardRevealTimer = setTimeout(() => {
+        overlay.classList.add("revealed");
+      }, 1220);
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const cx = W() / 2;
+        const cy = H() / 2;
+
+        // トレイル残像付きの深い宇宙背景
+        ctx.fillStyle = elapsed < BURST_TIME ? "rgba(3, 6, 18, 0.28)" : "rgba(3, 6, 18, 0.22)";
+        ctx.fillRect(0, 0, W(), H());
+
+        // プログレスバー更新
+        bar.style.width = `${Math.min(100, (elapsed / BAR_DURATION) * 100)}%`;
+
+        // ワープスター描画
+        const warpSpeed = elapsed < BURST_TIME ? 0.016 : 0.032;
+        stars.forEach((s) => {
+          s.z -= warpSpeed;
+          if (s.z <= 0.05) {
+            s.x = (Math.random() - 0.5) * W() * 1.4;
+            s.y = (Math.random() - 0.5) * H() * 1.4;
+            s.z = 1.9;
+          }
+          const px = cx + s.x / s.z;
+          const py = cy + s.y / s.z;
+          const px2 = cx + s.x / (s.z + warpSpeed * 2.4);
+          const py2 = cy + s.y / (s.z + warpSpeed * 2.4);
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = Math.min(0.85, (2 - s.z) * 0.55);
+          ctx.lineWidth = Math.max(1, (2 - s.z) * 1.4);
+          ctx.beginPath();
+          ctx.moveTo(px2, py2);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+
+        if (elapsed < BURST_TIME) {
+          // ===== Phase 1: 量子コア収束＆3重軌道リング加速 =====
+          const t = elapsed / BURST_TIME; // 0..1
+          const coreR = 12 + t * 44;
+
+          // 収束粒子
+          chargeParticles.forEach((p) => {
+            p.angle += p.speed * (1 + t * 2.4);
+            p.dist *= (1 - 0.038 - t * 0.045);
+            const x = cx + Math.cos(p.angle) * p.dist;
+            const y = cy + Math.sin(p.angle) * p.dist;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(x, y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // 3重ネオン原子軌道リング
+          const ringColors = ["#38BDF8", "#FB923C", "#C4B5FD"];
+          ringColors.forEach((col, i) => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate((i * Math.PI) / 3 + elapsed * 0.004 * (1 + t * 3));
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 2.2;
+            ctx.shadowColor = col;
+            ctx.shadowBlur = 16;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 125 * (1 - t * 0.42), 42 * (1 - t * 0.42), 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // 発光コア
+          const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, coreR * 2.5);
+          grad.addColorStop(0, "#FFFFFF");
+          grad.addColorStop(0.35, "#FDBA74");
+          grad.addColorStop(0.7, "rgba(56, 189, 248, 0.45)");
+          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, coreR * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // ===== Phase 2 & 3: ブレイクスルー爆発＆祝福オーラ =====
+          if (!burstTriggered) triggerBurst();
+
+          // 爆発直後のホワイトフラッシュ
+          const sinceBurst = elapsed - BURST_TIME;
+          if (sinceBurst < 260) {
+            const flashAlpha = Math.max(0, 1 - sinceBurst / 260) * 0.85;
+            ctx.fillStyle = `rgba(255, 250, 235, ${flashAlpha})`;
+            ctx.fillRect(0, 0, W(), H());
+          }
+
+          // 多重ショックウェーブ
+          shockwaves.forEach((sw) => {
+            sw.r += sw.speed;
+            sw.speed *= 0.96;
+            sw.alpha = Math.max(0, 1 - sw.r / sw.maxR);
+            if (sw.alpha > 0.01) {
+              ctx.save();
+              ctx.strokeStyle = sw.color;
+              ctx.globalAlpha = sw.alpha;
+              ctx.lineWidth = sw.width;
+              ctx.shadowColor = sw.color;
+              ctx.shadowBlur = 22;
+              ctx.beginPath();
+              ctx.arc(cx, cy, sw.r, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+
+          // 爆発パーティクル＆ストリーク
+          burstParticles.forEach((p) => {
+            const prevX = p.x;
+            const prevY = p.y;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.975;
+            p.vy *= 0.975;
+            p.vy += 0.04; // わずかな重力で華やかに舞う
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) return;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            if (p.isStreak) {
+              ctx.strokeStyle = p.color;
+              ctx.lineWidth = p.size * 0.7;
+              ctx.beginPath();
+              ctx.moveTo(prevX, prevY);
+              ctx.lineTo(p.x, p.y);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = p.color;
+              ctx.shadowColor = p.color;
+              ctx.shadowBlur = 8;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+
+          // 継続的なキラキラ量子パーティクルを補充
+          if (Math.random() < 0.45) {
+            burstParticles.push({
+              x: Math.random() * W(),
+              y: H() + 10,
+              vx: (Math.random() - 0.5) * 1.6,
+              vy: -(1.8 + Math.random() * 3.2),
+              size: 1.5 + Math.random() * 2.5,
+              color: palette[Math.floor(Math.random() * palette.length)],
+              alpha: 0.9,
+              decay: 0.006,
+              isStreak: false
+            });
+          }
+          if (burstParticles.length > 320) {
+            burstParticles = burstParticles.filter((p) => p.alpha > 0);
+          }
+        }
+
+        rewardRafId = requestAnimationFrame(frame);
+      }
+
+      rewardRafId = requestAnimationFrame(frame);
+    }
+
+    function closeRewardMovie(goToPracticeFlag) {
+      const overlay = document.getElementById("rewardOverlay");
+      if (!overlay || !overlay.classList.contains("active")) return;
+      overlay.classList.remove("active", "revealed");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (rewardRafId) {
+        cancelAnimationFrame(rewardRafId);
+        rewardRafId = null;
+      }
+      if (rewardRevealTimer) {
+        clearTimeout(rewardRevealTimer);
+        rewardRevealTimer = null;
+      }
+      if (overlay._resizeHandler) {
+        window.removeEventListener("resize", overlay._resizeHandler);
+        overlay._resizeHandler = null;
+      }
+      if (goToPracticeFlag) {
+        switchStep("practice");
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("rewardOverlay").classList.contains("active")) {
+        closeRewardMovie(false);
+      }
+    });
+
+    /* =====================================================================
+       10. 初期描画 ＆ ハッシュ/クエリ対応
+       ===================================================================== */
+    renderClozeSet("main");
+    renderClozeSet("extra");
+    renderEssayArea();
+    renderMcQuiz();
+    renderPhExtraQuiz();
+    updateOverallStatus();
+    updatePhysicsLabs();
+
+    (function initStepFromUrl() {
+      const hash = window.location.hash;
+      const params = new URLSearchParams(window.location.search);
+      if (
+        params.get("step") === "practice" ||
+        ["#sec-cloze-main", "#sec-cloze-extra", "#sec-essay", "#sec-mc", "#sec-extra"].includes(hash)
+      ) {
+        goToPractice(hash || null);
+      }
+    })();
+  </script>
+</body>
+</html>
